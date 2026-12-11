@@ -1,0 +1,759 @@
+\documentclass[12pt,a4paper]{article}
+\input{cmg_preamble}
+\title{Causal Modular Geometry: Complete Papers (Parts I--IX)}
+\author{Seer09}
+\date{\today}
+\begin{document}
+\maketitle
+\tableofcontents
+
+\part{Part I: Proven Ingredients}
+\section{Modular theory and the KMS condition}
+Let $\mathcal M$ be a von Neumann algebra in standard form on $\mathcal H$ with cyclic separating vector $\Omega$ and state $\omega(\cdot)=\langle\Omega,\cdot\,\Omega\rangle$. Tomita--Takesaki theory provides a positive self-adjoint modular operator $\Delta_\omega$ and antiunitary modular conjugation $J$ such that the modular automorphism group is $\sigma_t^\omega(A)=\Delta_\omega^{it}A\Delta_\omega^{-it}$, and $J\mathcal M J=\mathcal M'$. The state satisfies the KMS condition at inverse temperature $-1$ with respect to $\sigma^\omega$ (sign conventions vary): correlation functions $F(t)=\omega(A\sigma_t(B))$ extend analytically to the strip $0<\operatorname{Im}t<1$ with boundary relation $F(t+i)=\omega(\sigma_t(B)A)$.
+
+For a finite-dimensional Gibbs state $\rho_\beta=e^{-\beta H}/Z$ this becomes elementary and exact. With material flow $\alpha_s(A)=e^{isH}Ae^{-isH}$,
+\begin{equation}
+\sigma_\lambda(A)=\rho_\beta^{i\lambda}A\rho_\beta^{-i\lambda}
+=e^{-i\beta\lambda H}Ae^{i\beta\lambda H}=\alpha_{-\beta\lambda}(A).
+\label{eq:modscale}
+\end{equation}
+Thus dimensionless modular time $\lambda$ and laboratory time $s$ differ by the local exchange rate $\beta=1/T$. In infinite-dimensional local algebras (type III), $\rho_A$ does not exist as a trace-class operator; $\Delta_\omega$ and relative entropy replace density matrices and von Neumann entropy. The entanglement/modular Hamiltonian is then formal, $K_A=-\log\Delta$ in the relative sense, and only relative entropies are finite. CMG uses $\sigma^\omega$ and relative entropy throughout, never assuming a finite local Hilbert-space factorization in the continuum.
+
+The first law of entanglement is the derivative of relative entropy: for a smooth variation $\delta\rho_A$,
+\begin{equation}
+\delta S_A=\operatorname{Tr}(\delta\rho_A K_A)=\delta\langle K_A\rangle,
+\end{equation}
+whenever the quantities are defined (finite dimensions, or renormalized relative entropy in QFT). Under local equilibrium $K_A\simeq\beta(H_A-F)$ this is Clausius' relation $\delta S_A=\delta Q/T$. Numerically, on an 8-qubit transverse-field Ising chain, $dS_A/d\beta=-1.4431600922$ vs $\operatorname{Tr}((d\rho_A/d\beta)K_A)=-1.4431601050$ (relative error $8.9\times10^{-9}$).
+
+\section{Bisognano--Wichmann and Unruh temperature}
+For the vacuum of a Wightman QFT restricted to the right Rindler wedge $W_R=\{x>x^0\}$ (in $1+1$D; analogous in higher dimensions), the Bisognano--Wichmann theorem states that the modular group acts geometrically as Lorentz boosts preserving $W_R$, and $J$ implements PCT. Corollaries: (i) the wedge vacuum is a KMS state at inverse temperature $2\pi$ with respect to boost parameter; (ii) a uniformly accelerated observer with proper acceleration $a$ sees temperature
+\begin{equation}
+T_U=\frac{\hbar a}{2\pi c k_B}.
+\end{equation}
+The theorem requires Wightman axioms/hypoellipticity assumptions; it is not a statement about arbitrary lattice models. CMG uses it as the continuum target: a lattice scaling limit is relativistic only if its wedge modular flows converge to boosts (Paper~V tests this numerically in free models).
+
+Related structure used later: for a spherical region in a CFT vacuum, Casini--Huerta--Myers showed the modular Hamiltonian is local,
+\begin{equation}
+K_{\rm ball}=2\pi\int_{|\mathbf x|<R}\frac{R^2-r^2}{2R}\,T_{00}(\mathbf x)\,d^{d-1}x+\text{const},
+\end{equation}
+defining a local inverse-temperature profile $\beta(\mathbf x)$ vanishing at the entangling surface. For intervals in $1+1$D CFTs and their thermal deformations, analogous explicit weights hold and are tested in Paper~V.
+
+\section{Malament reconstruction and causal sets}
+Malament's theorem: in a distinguishing spacetime, the causal order determines the conformal metric uniquely, and the Alexandrov topology coincides with manifold topology. Causal-set kinematics (Bombelli--Lee--Meyer--Sorkin) adds counting: for a Poisson sprinkling at density $\rho$, the number $N(I)$ of elements in an Alexandrov interval $I(p,q)$ estimates its volume, $N\approx\rho V$, with $V=\pi\tau^4/24$ in 4D ($\tau$ = proper time). Longest-chain length in $I$ estimates $\tau$ in tick units. Dimension estimators (Myrheim--Meyer relation fraction, longest-chain scaling, midpoint estimators) invert these statistics; they are proven for sprinklings into known spacetimes and used intrinsically here only through their scaling limits.
+
+Hypotheses matter: without distinguishing/continuum-limit assumptions, a poset need not approximate any spacetime (counterexamples: disjoint unions, face posets of arbitrary complexes, anisotropic lattices). CMG therefore states manifold-likeness as explicit hypotheses (homogeneity, estimator consistency), not as consequences of finiteness.
+
+\section{Jacobson and Faulkner: gravity from entropy}
+Jacobson (1995) assumes $\delta Q=T\,dS$ with $S=\eta A$ on all local Rindler horizons, $T=\kappa/2\pi$, $\delta Q$ the heat flux seen by accelerated observers. Raychaudhuri focusing relates $\delta A$ to Ricci curvature; equality for all null directions yields
+\[
+R_{ab}-\tfrac12Rg_{ab}+\Lambda g_{ab}=\frac{2\pi}{\eta}T_{ab},
+\]
+with $\Lambda$ an integration constant. $\eta=1/(4G)$ recovers Einstein's equation; $\eta$ itself is the entropy density, a microphysical input (Paper~VII). Jacobson's entanglement-equilibrium version (2016) shows stationarity of vacuum entanglement at fixed volume is equivalent to the Einstein equation at first order for conformal fields (nonconformal case modulo a stated conjecture).
+
+Faulkner--Guica--Hartman--Myers--Van Raamsdonk (2014) prove the holographic linearized version: in a CFT with semiclassical dual, the first law for all ball regions is equivalent to linearized Einstein equations about AdS (with Ryu--Takayanagi $S=A/(4G_N)$), or the corresponding higher-curvature equations for Wald functionals. These are conditional derivations---they assume the area law whose coefficient Paper~VII investigates---not independent proofs of quantum gravity.
+
+\section{Persistence stability}
+For tame functions, Cohen-Steiner--Edelsbrunner--Harer stability bounds diagram distance by function perturbation: $d_{\rm bottle}\le2\|f-g\|_\infty$. For distance-to-sample functions, thinning a sample to Hausdorff distance $\varepsilon$ preserves bars longer than $4\varepsilon$ in the worst case. CMG uses the persistence form of the homology plateau (Paper~VI): long bars are stable under thinning/jitter in practice well beyond worst-case bounds, quantified by measured Hausdorff quantiles and bottleneck distances.
+
+\section{Longest chains, Hammersley process, and KPZ universality}
+Longest increasing subsequences (Ulam's problem) have length $2\sqrt N$ for random permutations, with $N^{1/6}$ Tracy--Widom (GUE) fluctuations in 1+1D directed last-passage percolation. The Hammersley process and KPZ equation give fluctuation exponent $\beta=1/3$ and Tracy--Widom shape statistics in $1+1$ dimensions. In higher spatial dimensions the longest-chain (causal-set height) problem is directed last-passage percolation in $d+1$ dimensions, whose fluctuation exponents decrease with dimension and are not fully settled analytically; our measurements (Part~VIII) find TW-like skewness ($\approx0.22$--$0.26$) in 2D/3D/4D geometries and $\beta\approx0.31$--$0.35$ in 1+1D ensemble tests. Height-field correlations (length $2$--$5\ell$) are the missing analytic input for entropy-density integrals.
+
+\section{Summary of hypotheses and failure modes}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Ingredient & Key hypothesis & Failure mode \\
+\midrule
+Modular/KMS & faithful state, standard form & type-III technicalities \\
+Bisognano--Wichmann & Wightman QFT, wedge duality & lattice models need scaling limit \\
+Malament & distinguishing spacetime & non-manifold posets \\
+Jacobson & $\delta Q=TdS$, $S=\eta A$ local & \(\eta\) microphysics unknown \\
+Stability & tameness, \(\varepsilon\)-density & worst-case bounds loose \\
+Longest chains & Poisson sprinkling & finite-size/log corrections \\
+\bottomrule
+\end{tabular}
+\caption{Proven ingredients, hypotheses, and failure modes.}
+\end{table}
+
+\section{Conclusion}
+Each ingredient is used in CMG only within its stated hypotheses. The conditional theorems of Part~II assemble them; the numerical parts test whether the hypotheses hold in causal-set and lattice models. Where hypotheses fail (raw Hasse graphs, good-cover contractibility, global min-cut entropy), we record the failure explicitly rather than assuming the conclusion.
+
+\section{Derivation details}
+
+\subsection{Modular scaling and KMS}
+For a faithful state $\omega$ with modular operator $\Delta$, the modular group $\sigma_t(A)=\Delta^{it}A\Delta^{-it}$ satisfies $\omega(A\sigma_t(B))$ analytic in $0<\operatorname{Im}t<1$ with boundary value $\omega(\sigma_t(B)A)$: the KMS condition at inverse temperature $-1$ for $\sigma$ (sign conventions vary). For Gibbs $\rho_\beta=e^{-\beta H}/Z$, $\rho_\beta^{i\lambda}=e^{-i\beta\lambda H}$ (up to normalization), giving $\sigma_\lambda=\alpha_{-\beta\lambda}$ exactly. In type-III local algebras $\log\rho_A$ is replaced by the relative modular operator; only relative entropies are finite. The entanglement first law follows by differentiating $S_A=-\operatorname{Tr}\rho_A\log\rho_A$: the term $\operatorname{Tr}(\rho_A\rho_A^{-1}\delta\rho_A)=\operatorname{Tr}\delta\rho_A=0$.
+
+\subsection{Bisognano--Wichmann consequences}
+Wedge modular flow being boosts implies: (i) wedge vacuum is KMS at temperature $1/2\pi$ w.r.t.\ boost parameter; (ii) uniformly accelerated detectors thermalize at $T_U=a/2\pi$ ($\hbar=c=k_B=1$); (iii) PCT $J$ exchanges wedge and complement. For balls in CFTs, conformal mapping to Rindler/hyperbolic space gives the local weight $2\pi(R^2-r^2)/(2R)$ (Casini--Huerta--Myers). These are the continuum targets verified numerically in Part~V.
+
+\subsection{Malament and counting}
+Malament: causal order determines conformal class $[g]$ and topology (Alexandrov). Counting density $\mu$ (events per coordinate volume) fixes $\Omega$ in $g=\Omega^2\tilde g$ via $\sqrt{-g}=\Omega^4\sqrt{-\tilde g}=\mu$. Interval counts estimate volumes: simulation (2D, 250 pairs) gives $\operatorname{corr}(\tau,\sqrt{N_I})=0.9976$, $\operatorname{corr}(\tau,L_{\rm chain})=0.9838$, $\langle N_I/\mathbb E N_I\rangle=1.024\pm0.040$.
+
+\subsection{Jacobson derivation outline}
+Local Rindler horizons: heat flux $\delta Q=\int T_{ab}\chi^ad\Sigma^b$, $T=\kappa/2\pi$, $S=\eta A$. Raychaudhuri at equilibrium kills $\theta^2,\sigma^2$ terms at first order, leaving $\delta A\propto-\int R_{ab}k^ak^b$. Clausius for all horizons forces $R_{ab}k^ak^b=(2\pi/\eta)T_{ab}k^ak^b$ for all null $k$; the algebraic lemma (symmetric tensor determined by null values up to metric term) plus Bianchi/conservation gives Einstein's equation with cosmological constant as integration constant. Faulkner et al.\ prove the linearized holographic analogue.
+
+\section{Extended numerical tables}
+
+\begin{table}[htbp]
+\centering
+{\small
+\begin{tabular}{llll}
+\toprule
+Test & Setting & Outcome & Phase \\
+\midrule
+Modular scaling identity & random observable, 5-qubit TFIM & error \(3.4\times10^{-13}\) & checks \\
+Entanglement first law & 8-qubit TFIM, \(\beta=0.75\) & rel.\ err \(8.9\times10^{-9}\) & checks \\
+\(K_A\) Pauli locality & thermal TFIM, diam.\(\ge2\) & \(<0.005\%\) each & checks \\
+Lieb--Robinson front & TFIM \(N=8\) & front velocity \(\approx2\) sites/unit & checks \\
+Causal interval counts & 2D, 250 pairs & \(1.024\pm0.040\) & checks \\
+Slice spectrum & \(L=3,4\) multi-seed & \(1.81\)--\(1.86\) & 2 \\
+\bottomrule
+\end{tabular}}
+\caption{Finite-model checks (exact identities and lattice numerics).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+Dimension & Estimator & Result & Phase \\
+\midrule
+2D & Ulam intercept & 1.997 & 27 \\
+3D & wide-range fit & 3.141 & 2 \\
+4D & log-corrected & \(\alpha=0.302\) & 5 \\
+Holdout 2D/3D & narrow fits & 1.708 / 2.775 (biased) & 26 \\
+4D relation fraction & fresh seeds & \(\approx0.101\) & 26 \\
+\bottomrule
+\end{tabular}
+\caption{Dimension estimators including holdout diagnostics.}
+\end{table}
+
+\section{Formal statements}
+\begin{definition}[Causal poset, interval, height]
+A causal set is a locally finite poset $(\mathcal P,\prec)$. The interval $[a,b]=\{p:a\preceq p\preceq b\}$; its open interior is $(a,b)$. The height $h(p)$ is the maximum size of a chain ending at $p$. The order complex $\Delta(\mathcal P)$ has simplices = finite chains.
+\end{definition}
+\begin{theorem}[Malament]
+For a distinguishing spacetime $(M,g)$ of dimension $\ge2$, causal order determines the conformal class $[g]$ and manifold topology (Alexandrov topology).
+\end{theorem}
+\begin{theorem}[Bisognano--Wichmann]
+In Wightman QFT, for a Rindler wedge $W$, $\Delta_W^{it}$ implements boosts preserving $W$ and $J_W$ implements PCT.
+\end{theorem}
+\begin{theorem}[Stability]
+For tame functions $f,g$ on a triangulable space,
+\[
+d_{\rm bottle}(\mathrm{Dgm}(f),\mathrm{Dgm}(g))\le2\|f-g\|_\infty .
+\]
+\end{theorem}
+
+\part{Part II: Axioms and Conditional Theorems}
+\section{Axioms}
+\textbf{A1 (Order+counting).} Primitive: locally finite poset $\mathcal P$, counting measure $\mu$; no background manifold.
+\textbf{A2 (Algebra net).} Von Neumann algebras $\mathcal A(I)$ for intervals $I$, isotony, microcausality for incomparable intervals.
+\textbf{A3 (State).} Faithful state $\omega$; probabilities and modular flow from $\omega$.
+\textbf{A4 (Material flow).} Energy-generated $\alpha_s$; local $\beta$ from $\sigma_\lambda=\alpha_{-\beta\lambda}$.
+\textbf{A5 (Slice operators).} Dirac/Laplacian operators on antichain bands (height layers), not raw Hasse graphs.
+\textbf{A6 (Manifold-like scales).} Homogeneity, estimator consistency, thickened-antichain plateau.
+\textbf{A7 (Relativistic fixed point).} Scaling limit with geometric (BW) modular action, spectrum condition, $SL(2,\mathbb C)$ spinor fibers.
+\textbf{A8 (Generalized entropy).} $S_{\rm gen}=S_{\rm Wald}+S_{\rm out}$; $\eta$ from counting.
+
+\section{Exact finite theorems}
+\begin{lemma}[Modular scaling]
+For $\rho_\beta=e^{-\beta H}/Z$, $\sigma_\lambda=\alpha_{-\beta\lambda}$ exactly.
+\end{lemma}
+\begin{proof}
+$\rho_\beta^{i\lambda}=e^{-i\beta\lambda H}$ up to normalization; conjugation gives $\alpha_{-\beta\lambda}$.
+\end{proof}
+\begin{lemma}[First law]
+$\delta S_A=\operatorname{Tr}(\delta\rho_AK_A)$ for $K_A=-\log\rho_A$.
+\end{lemma}
+\begin{proof}
+Differentiate $S_A=-\operatorname{Tr}\rho_A\log\rho_A$; the second term vanishes by $\operatorname{Tr}\delta\rho_A=0$.
+\end{proof}
+\begin{lemma}[Cone]
+A finite poset with least (greatest) element has contractible order complex.
+\end{lemma}
+\begin{proof}
+Every simplex can be coned by adjoining the least (greatest) element.
+\end{proof}
+\begin{lemma}[No-signaling]
+If $[\mathcal A(I),\mathcal A(J)]=0$ for incomparable $I,J$, local unitaries in $\mathcal A(I)$ leave reduced states on $\mathcal A(J)$ invariant.
+\end{lemma}
+\begin{proof}
+$\omega(u^*Bu)=\omega(B)$ for $u\in\mathcal A(I)$, $B\in\mathcal A(J)$ by commutation.
+\end{proof}
+
+\section{Conditional metric theorem}
+\begin{theorem}[Order+counting $\Rightarrow$ metric, conditional]
+Assume continuum-limit order dimension $4$, distinguishing topology, and counting density $\mu$. Then Malament reconstruction gives the conformal class and $\mu$ fixes the volume density, hence a Lorentzian metric $g_{ab}$; light cones are causal boundaries.
+\end{theorem}
+Hypotheses fail for: total orders (dimension $1$), antichains (no order), disjoint unions, and anisotropic lattices (no single metric).
+
+\section{Scaling-limit criterion}
+\begin{theorem}[Conditional Lorentz emergence]
+Assume a Buchholz--Verch scaling limit exists as an AQFT net satisfying locality, spectrum condition, and BW geometric modular action for wedges/diamonds. Then the limit is Poincaré covariant (double cover $SL(2,\mathbb C)$ on spinor sectors), with PCT and spin-statistics from modular theory.
+\end{theorem}
+Counterexamples: anisotropic Dirac velocities $v_x\ne v_y$ (no single light cone), Lifshitz $z\ne1$ (no Lorentz), thermal baths (preferred frame). The XX model verifies the hypotheses (Part~V); general interacting verification is open.
+
+\section{Persistence plateau lemma}
+\begin{lemma}[Nerve stability, conditional]
+If thickened-antichain stars attach along contractible intersections, homology is unchanged under thickening (nerve theorem + elementary expansions).
+\end{lemma}
+Raw star intersections in random causets are *not* contractible ($b_1\approx1$ persists), so the correct form uses persistence stability: $\varepsilon$-dense samples have diagrams within $2\varepsilon$ bottleneck distance. Given a continuum slice limit, the plateau is a theorem (Part~VI).
+
+\section{Entropy-equilibrium theorem}
+Under Jacobson hypotheses ($\delta Q=TdS$, $S=\eta A$ on all local horizons), Einstein's equation follows with $\eta$ as entropy density (Part~VII). Faulkner's holographic version gives linearized equations from ball first laws assuming Ryu--Takayanagi. The coefficient $\eta$ is not derived by these theorems; it is microphysical input measured in Part~VII.
+
+\section{Counterexamples (necessity of hypotheses)}
+\begin{itemize}
+\item Face poset of $S^2\vee S^3$: homology in degrees $2,3$; no single dimension. Purity/homogeneity are necessary.
+\item Total order: contractible complex, relation fraction $1$; dimension estimators degenerate.
+\item Anisotropic lattice fermions: distinct directional velocities; no emergent Lorentz cone.
+\item Hasse-diagram graphs: small-world (distance correlation $\approx0.33$ with proper time); slice graphs are required instead.
+\item Global cover min-cut: bottleneck fluctuations dominate (slope $\approx0.4$); surface-specific cuts are required.
+\end{itemize}
+
+\section{Conclusion}
+CMG's theorems are conditional in exactly stated ways. Each hypothesis is either proven in a model (free fields), assumed from a named external theorem (Malament, stability, Bethe ansatz), or measured numerically (homogeneity, plateau, coefficients). No step is hidden.
+
+\section{Hypothesis verification matrix}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+Hypothesis & XX model & $\pi$-flux & XXZ \\
+\midrule
+Locality & exact (lattice) & exact & exact (ED) \\
+Spectrum & positive (free) & positive & positive (ED) \\
+BW geometric flow & verified $1.008$ & slope linear near cut & via Bethe $v$ \\
+Lorentz cone & \(v_F=2\) rescaled & isotropic \(v\to2\) & \(v(\Delta)\) Bethe \\
+\bottomrule
+\end{tabular}
+\caption{Scaling-limit hypotheses by model. XX: analytic + numeric; \(\pi\)-flux: numeric; XXZ: Bethe input + twist checks.}
+\end{table}
+
+\section{Counterexamples in detail}
+\textbf{Lifshitz scaling.} Dispersion $\omega\propto k^z$ with $z\ne1$ has no Lorentz group (boosts would require $z=1$); e.g.\ $\omega=k^2$ lattice models scale to Lifshitz fixed points, not relativistic QFTs.
+\textbf{Thermal rest frame.} A heat bath at temperature $1/\beta$ selects a preferred frame via its stress tensor $T_{ab}\propto u_au_b$; global Lorentz invariance is broken to rotations, though modular flow remains geometric locally with thermal deformation (Part~V).
+\textbf{Anisotropic nonlinear dispersion.} $\omega^2=v_x^2k_x^2+v_y^2k_y^2$ alone is Lorentzian after coordinate rescaling, but $k$-dependent velocity corrections $\omega^2=v^2k^2+\alpha k^4+\dots$ with direction-dependent $\alpha$ break boosts at high energy; emergent Lorentz symmetry requires the IR fixed point where such corrections are irrelevant.
+\textbf{Non-manifold posets.} Face posets of wedged complexes, disjoint unions, and total orders satisfy A1--A4 but violate A6 homogeneity; dimension/homology conclusions fail, showing A6 is necessary.
+\textbf{Hasse graphs.} Raw cover graphs are small-world (distance correlation $0.33$ with proper time); A5 slice construction is necessary.
+
+\section{Proof status summary}
+Exact: finite modular scaling, first law, cone lemma, no-signaling. Theorem-backed conditional: metric reconstruction, slice convergence, persistence plateau, entropy-equilibrium. Numerical: BW flow, velocities, dimension, homology, coefficients (Parts~IV--VIII). Open: general interacting scaling-limit verification, intrinsic plateau proof, analytic $\eta$.
+
+\section{Formal conditional theorems}
+\begin{theorem}[Scaling-limit criterion]
+Let a lattice net have a Buchholz--Verch scaling limit satisfying locality, spectrum condition, and BW geometric modular action for wedges/diamonds. Then the limit is a Lorentz-covariant AQFT on $(M,g)$ with $SL(2,\mathbb C)$ spinor sectors.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Scaling limit gives a net over Alexandrov intervals of the limiting conformal structure (Malament + counting fixes scale). BW action identifies modular groups with boosts; spectrum + locality give Wightman/AQFT reconstruction with PCT and spin-statistics. Hypotheses are verified in free models (Part~V); necessity is shown by Lifshitz/anisotropic counterexamples.
+\end{proof}
+\begin{theorem}[Persistence plateau, conditional]
+Given a continuum slice limit and $\varepsilon$-dense samples in slice graph metric, bars of length $>4\varepsilon$ persist under thinning (stability theorem).
+\end{theorem}
+\begin{theorem}[Cone lemma]
+Interval order complexes are contractible.
+\end{theorem}
+\begin{proof}
+Least/greatest elements cone every simplex.
+\end{proof}
+
+\part{Part III: Numerical Methods}
+\section{Causal-set generation}
+Points are sampled uniformly (Poisson count) in spacetime regions: 2D/3D/4D Alexandrov diamonds $\{p:0\prec p\prec q,\ |x|\le\min(t,T-t)\}$ by rejection from bounding boxes (acceptance $\pi/24\approx0.13$ in 4D, $1/2$ in 2D light-cone coordinates), and flat periodic boxes $\mathbb R\times T^{d}$ for slice tests. Densities $\rho$ are quoted in $\ell_0=\rho^{-1/d}$ units. Comparability is $ \Delta t\ge|\Delta\mathbf x|$ (Euclidean spatial norm, wrap-around on tori).
+
+\section{Heights and dimension estimators}
+Longest-chain heights $h(p)$ are computed by dynamic programming sorted by $t$ ($O(N^2)$ vectorized; BIT prefix-max acceleration $O(N\log N)$ in 1+1D light-cone coordinates). Estimators: (i) longest chain in the full interval, $L_{\max}(N)$; (ii) comparable-pair fraction (BIT counting); (iii) interval counts $N(I)$ for random timelike pairs. Fits use wide $N$ ranges with fluctuation/log corrections; narrow-range fits are known to be biased and are reported only as holdout diagnostics.
+
+\section{Slice graphs and spectra}
+Height layers $h=k$ define antichain bands. Spatial edges join consecutive points in $x$-order within a layer (2D) or $k$-nearest neighbors by spatial distance (3D/4D, KDTree); temporal edges join nearest points in adjacent layers. Normalized graph Laplacians give heat traces via full eigendecomposition (small) or Hutchinson trace estimation with lazy random walks (large): $\widehat{p_t}=N^{-1}\operatorname{Tr}P^t$ averaged over Rademacher probes. Spectral dimension from $\log p_t$ vs $\log t$ slopes in pre-saturation windows.
+
+\section{Homology and persistence}
+Interval slices: thickened-antichain nerve complexes from past/future stars $U_a=\{p:\ p\preceq a\text{ or }a\preceq p\}$ within an $r$-thickening (height units), homology by GF(2) boundary ranks ($b_0$ by DSU, $b_1$ by $\partial_2$ rank with bitset elimination). Periodic slices: \v{C}ech complexes from graph-distance balls and Ripser Vietoris--Rips persistence (maxdim $2$--$3$, thresholds $1.3$--$1.6$, bars filtered by persistence $>0.03$). Bottleneck distances by threshold bipartite matching (Hopcroft--Karp via scipy) with diagonal matching at persistence$/2$.
+
+\section{Min-cuts}
+Dinic's algorithm (unit capacities) on stacked graphs and cover graphs. Surface-specific cuts contract layers $\le k$ (source) and $\ge k+1$ (sink) with infinite-capacity terminals; undirected edges are doubled directed pairs.
+
+\section{Free-fermion modular Hamiltonians}
+For quadratic fermions, $C_{ij}=\langle c_i^\dagger c_j\rangle$ from occupied single-particle modes; subsystem $K_{\rm single}=\log[(1-C_A)/C_A]$ via eigendecomposition (eigenvalues clipped at $10^{-12}$). Thermal states use Fermi weights $f(\varepsilon)=1/(e^{\beta\varepsilon}+1)$. Kernel velocity: $v=-2\sum_{d\ {\rm odd}} d\,K_{j_0,j_0+d}\sin(d\pi/2)$ at interval centre. Wavepacket flow: $\psi(\tau)=e^{i\tau K}\psi_0$ via eigendecomposition of $K$ ($L\le240$ dense).
+
+\section{Exact diagonalization (XXZ)}
+Spin Hamiltonians built in the $S^z$ basis (bit representation, sparse COO): flip-flop off-diagonals $1/2$, diagonal $\Delta S^zS^z/4$ terms. Ground states by Lanczos (`eigsh`, SA). Reduced density matrices by reshaping the state vector; modular Hamiltonians $K=-\log\rho_A$ by eigendecomposition. Twist stiffness from periodic boundary phase $\phi$ (boundary bond phases $e^{\pm i\phi}$), curvature fit over $\phi\in[-0.4,0.4]$. Pauli-support locality via tensor partial traces with interleaved \((i_k,o_k)\) axes (bug found and fixed in audit: row/col axes are not pre-interleaved by `reshape`).
+
+\section{Palm Monte Carlo}
+Integrals over relative separations sampled by importance/uniform proposals in $\ell_0$ units ($\rho=1$): $\Delta t$ uniform, $\Delta\mathbf x$ uniform in balls of radius $\Delta t$ (flat) or independent shell pairs (diamond). Conditional tables $P(\Delta h=1\mid\cdot)$ are estimated from realized causet pairs (all-pairs or comparable-conditioned denominators as stated). Shell volumes in diamonds use the top-cap integral $V(\tau\le\tau_0)=V_{\rm diam}-V_{\rm cap}(\tau_0)$, $V_{\rm cap}(\tau_0)=\int_0^{r_{\max}}4\pi r^2[(T-r)-\sqrt{\tau_0^2+r^2}]dr$, $r_{\max}=(T^2-\tau_0^2)/(2T)$---not the similar-diamond formula $\pi\Delta\tau^4/24$ (error factor $\approx9$ in $V^2$, found in audit).
+
+\section{Reproducibility and seeds}
+Every headline number states its seed set; holdout batteries (Phase 26) use seeds never used for fitting. Scripts are numbered by phase in this directory; \texttt{README.md} maps entry points and \texttt{CMG\_status.md} is the audit trail. Random number streams are NumPy PCG64 with explicit seeds throughout.
+
+\section{Algorithm specifications}
+
+\textbf{Sprinkling.} Diamond: sample $t\sim U[0,T]$, $\mathbf x\sim U[-T/2,T/2]^d$, accept if $|\mathbf x|\le\min(t,T-t)$ (acceptance $\pi/24$ in 4D). Periodic box: $t\sim U[0,T]$, $\mathbf x\sim U[0,C)^d$ with torus distance $\min(|\Delta x|,C-|\Delta x|)$ per coordinate. Counts are Poisson or fixed-$N$ as stated per experiment.
+
+\textbf{Heights.} Sort by $t$; $h(p)=1+\max\{h(q):q\prec p\}$ by dynamic programming ($O(N^2)$ vectorized, $O(N\log N)$ BIT in 1+1D light-cone coordinates with $u=t+x$, $v=t-x$ product order).
+
+\textbf{Slice graphs.} Height layers $h=k$; spatial edges by $k$-nearest neighbors in spatial coordinates (or consecutive $x$-order in 2D, gap $<6\times$ median); temporal edges to nearest spatial neighbor in adjacent layers. Normalized adjacency $S=D^{-1/2}AD^{-1/2}$; lazy walk $P=(I+S)/2$; heat traces by Hutchinson probes ($R=24$--$64$ Rademacher vectors) or dense eigendecomposition for $N\le300$.
+
+\textbf{Homology/persistence.} Nerve simplices from star intersections represented as Python integer bitmasks; GF(2) ranks by bitset Gaussian elimination. Ripser (Vietoris--Rips, \texttt{distance\_matrix}, \texttt{maxdim} $1$--$3$, thresholds $1.3$--$1.6$, bars filtered at persistence $>0.03$). Bottleneck by binary-search threshold matching (Hopcroft--Karp via scipy).
+
+\textbf{Spin ED.} Bit-basis Hamiltonians (dim $2^N$, $N\le20$): diagonal $S^zS^z$ terms and flip-flop off-diagonals built by vectorized bit operations; ground/excited states by Lanczos (`eigsh`, SA). Twist: boundary bond phases $e^{\pm i\phi}$. Reduced density matrices by reshape $(2^L,2^{N-L})$; modular Hamiltonians by eigendecomposition with eigenvalue clipping at $10^{-12}$--$10^{-14}$.
+
+\textbf{Palm Monte Carlo.} Pairs sampled uniform in balls/shells in $\ell_0$ units ($\rho=1$); weights from empirical conditional tables (step/linear/log-linear interpolation as stated) or Gaussian height models; shell volumes by top-cap quadrature (not similar-diamond volumes).
+
+\section{Parameter summary}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+Experiment family & Sizes & Densities & Seeds \\
+\midrule
+2D dimension & \(N=250\)--\(8000\) & \(\rho_{uv}=120\) & 2--5 per point \\
+3D dimension & \(N=314\)--\(2513\) & \(\rho=150\) & 1--5 \\
+4D dimension & \(N=358\)--\(30000\) & \(\rho=25\)--\(70\) & 1--5 \\
+XX modular & \(N=200\)--\(3000\), \(L=40\)--\(240\) & half-filling & deterministic \\
+$\pi$-flux & \(24\times16\)--\(32\) & half-filling & deterministic \\
+XXZ ED & \(N=12\)--\(20\) & \(\Delta=0,0.5,1\) & deterministic \\
+Causal homology & \(N\approx10^3\)--\(3\times10^3\) & \(\rho=60\)--\(120\) & 2--5 \\
+\bottomrule
+\end{tabular}
+\caption{Typical parameter ranges (see per-phase scripts for exact seeds).}
+\end{table}
+
+\section{Algorithmic specifications}
+\textbf{Sprinkling.} Diamond: rejection-sample $t\sim U[0,T]$, $\mathbf x\sim U[-T/2,T/2]^d$, accept iff $|\mathbf x|\le\min(t,T-t)$. Periodic box: $t\sim U[0,T]$, $\mathbf x\sim U[0,C)^d$ with torus distance.
+\textbf{Heights.} DP sorted by $t$: $h(p)=1+\max\{h(q):q\prec p\}$ ($O(N^2)$ vectorized; BIT prefix-max $O(N\log N)$ in 1+1D light-cone coordinates).
+\textbf{Slice graph.} Layers $h=k$; spatial $k$NN edges (KDTree, torus distance where periodic); temporal nearest-neighbor edges between consecutive layers; normalized adjacency $S=D^{-1/2}AD^{-1/2}$, lazy walk $P=(I+S)/2$.
+\textbf{Homology.} GF(2) boundary ranks via bitsets (Python integers); Ripser Vietoris--Rips with stated thresholds; bottleneck by binary-search bipartite matching.
+\textbf{ED.} Bit-basis sparse Hamiltonians; Lanczos (`eigsh`) for ground/excited states; twist phases on boundary bonds; reduced density matrices by tensor reshape with interleaved $(i_k,o_k)$ axes.
+\textbf{Palm MC.} Uniform/importance samples in $\ell_0$ units ($\rho=1$); empirical conditional tables with step/linear/log-linear interpolation as stated; shell volumes by top-cap quadrature.
+
+\part{Part IV: Dimension and Spectral Emergence}
+\section{Estimators}
+For an interval with $N$ sprinkled points: longest chain $L_{\max}(N)\sim c_d N^{1/d}$ (with corrections); comparable fraction $F=N_{\rm comp}/\binom N2\to F_d$ (scale-invariant constant per dimension: measured $0.51,0.23,0.10$ for $d=2,3,4$); interval counts $N(I)\approx\rho V(I)$ recover proper times ($\operatorname{corr}=0.9976$ in 2D).
+
+\section{2D results}
+Wide-range ($N=250$--$8000$): $L/\sqrt N$ rises $1.72\to1.89$; pure-power fit gives $d=1.886$ (biased). Ulam-corrected fit $L/\sqrt N=a+bN^{-1/3}$ gives $a=1.997$, $b=-1.727$---the exact asymptotic constant $2$. Holdout 3-point fit gives $1.708$ (narrow-range bias demonstrated).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_dim2.pdf}
+\caption{2D Ulam-corrected scaling (Phase 27).}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+$N$ & $\langle L_{\max}\rangle$ & \(L/\sqrt N\) & seeds \\
+\midrule
+250 & 28.0 & 1.771 & 30, 26 \\
+500 & 38.5 & 1.722 & 39, 38 \\
+1000 & 55.5 & 1.755 & 57, 54 \\
+2000 & 87.0 & 1.945 & 87, 87 \\
+4000 & 120.5 & 1.905 & 120, 121 \\
+8000 & 169.0 & 1.889 & 168, 170 \\
+\bottomrule
+\end{tabular}
+\caption{2D longest chains (Phase 27; values are per-seed maxima).}
+\end{table}
+
+\section{3D results}
+Wide-range fits ($T=2$--$7$, $\rho=150$) give $d_{\rm chain}=3.141$ with comparable fraction $0.2295\pm0.0030$. Fixed-shape wide-\(N\) runs ($N=500$--$20000$, \(T=5\)) give ratio \(L/N^{1/3}\approx2.0\) at large \(N\) with a small-\(N\) transient (\(\alpha\approx0.31\) in a fixed-\(1/3\) log fit). Holdout narrow fits give \(2.775\), again showing range bias.
+
+\section{4D results}
+Wide-\(N\) (fixed shape): \(L\approx N^{1/4}(\ln N)^{0.302}\), corrected ratio \(0.976\)--\(1.010\) for \(N=2000\)--\(30000\). Multi-seed means at fixed density: \(L/N^{1/4}=1.72,1.90,1.89,1.95\) for \(T=3,4,5,6\), approaching constancy. Comparable fraction \(\approx0.100\) stable across seeds and densities.
+
+\section{Slice spectra}
+Stacked-slice graphs (height layers, spatial nearest edges within layers, temporal nearest edges between layers) have mean degree \(\approx4.9\) and one component. Heat-trace return probabilities fit spectral dimensions \(1.807\pm0.042\) (\(L=3\)) and \(1.860\pm0.047\) (\(L=4\)) over three seeds each (Phase 2). By contrast, full comparability/Hasse graphs mix in \(\lesssim40\) lazy-walk steps (return probability saturates at \(1/N\)), giving spurious dimensions \(3.6\)--\(4.5\): the slice construction is essential.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_sliced.pdf}
+\caption{Slice spectral dimensions per seed (Phase 2).}
+\end{figure}
+
+\section{Discussion}
+Dimension emerges only after fluctuation corrections are modeled: pure-power fits on narrow ranges systematically underestimate \(d\). With corrections, three independent estimator families (chain scaling, relation fraction, interval counting) agree in each dimension. This consistency is the operational content of ``manifold-like'': any one estimator alone can be fooled by transients (holdout), the triple cannot simultaneously over wide ranges.
+
+\section{Estimator definitions}
+Longest-chain estimator: fit $\log L_{\max}=a+\beta\log N$ (pure) or $L_{\max}=c_dN^{1/d}(\ln N)^{\alpha_d}$ (corrected); dimension $d=1/\beta$ in pure fits, $d$ fixed in corrected fits with $\alpha_d$ measured. Relation fraction: $F=N_{\rm comp}/\binom N2$ with $N_{\rm comp}$ counted by BIT sweeps. Slice spectral dimension: $p_t\sim t^{-d_s/2}$ from lazy-walk return probabilities $\widehat{p_t}=N^{-1}\operatorname{Tr}P^t$ (Hutchinson probes), fitted in pre-saturation windows ($p_t\gg1/N$).
+
+\part{Part V: Bisognano--Wichmann Flow and Lorentz Tests}
+\section{The XX scaling limit}
+Half-filled XX chain modes $\phi_m(j)=\sqrt{2/(N+1)}\sin(\pi mj/(N+1))$ give correlator convergence $C_N(r)\to\sin(\pi r/2)/(\pi r)$ with $O(1/N)$ errors ($2.58\times10^{-3}$ at $N=200$ to $1.56\times10^{-4}$ at $N=3200$). Near $k_F=\pi/2$, $\varepsilon(k)=-2\cos k$ linearizes with $v_F=2$; Fermi-point splitting yields chiral Dirac fields with $(2\pi i x)^{-1}$ correlators. This is the relativistic fixed point whose modular flow is tested below.
+
+\section{Kernel velocity}
+The centre-row dispersion slope $v=-2\sum_{d\ {\rm odd}}d\,K_{j_0,j_0+d}\sin(d\pi/2)$ must equal $\pi R$ for an interval of half-length $R$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+$L$ & $v_{\rm kernel}$ & $\pi R$ & ratio \\
+\midrule
+40 & 62.84 & 62.83 & 1.000 \\
+80 & 126.59 & 125.66 & 1.007 \\
+120 & 191.39 & 188.50 & 1.015 \\
+240 & 400.16 & 376.99 & 1.061 \\
+\bottomrule
+\end{tabular}
+\caption{vs interval length at fixed \(N=1000\) (Phase 17).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+\(N\) (\(L=240\)) & \(v_{\rm kernel}\) & ratio \\
+\midrule
+1000 & 400.16 & 1.061 \\
+2000 & 383.44 & 1.017 \\
+3000 & 380.18 & 1.008 \\
+\bottomrule
+\end{tabular}
+\caption{vs total size (Phase 18): finite-fraction effect removed as \(L/N\to0\).}
+\end{table}
+
+Site-localized packets split into both Fermi-point branches as expected; smooth single-branch packets ($\sigma=7$, $L=80$) track $x(\tau)=R\tanh(\operatorname{artanh}(x_0/R)-\pi\tau)$ within $\approx8\%$ with negligible dispersion, and velocity ratios collapse in $\sigma/R$ across $L=80,120,240$ ($0.50,0.83,0.97$--$1.01$ at $\sigma/R=0.05,0.10,0.175$--$0.25$). Hermite-window coarse-graining reduces modular leakage from $0.888$ (top-hat) to $0.158$ (4 modes/block); projected dynamics tracks full mean position to $<0.1$ site. Bare bond-coefficient fits to the parabolic boost weight fail ($24$--$32\%$ residual): the derivative kernel, not bare bonds, is the correct lattice observable.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_bw_traj.pdf}
+\caption{Wavepacket trajectory vs continuum modular flow (Phase 4).}
+\end{figure}
+
+\section{Thermal deformation}
+Finite-temperature kernel velocities obey $v(\beta)=v_F\beta\tanh(\pi R/(v_F\beta))$ to $<0.2\%$ for all finite $\beta$ tested ($\beta=1$--$80$, $R=40$, $v_F=2$), interpolating between $\pi R$ (vacuum) and $v_F\beta$ (thermal). This is the CFT interval weight at centre: with thermal length $\xi=v_F\beta$, $v_{\rm kernel}=\xi\tanh(\pi R/\xi)$ (Phase 29).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_thermal.pdf}
+\caption{Thermal kernel velocity (Phase 29 data).}
+\end{figure}
+
+\section{2+1D: \(\pi\)-flux Dirac lattice}
+Dispersion $E=2\sqrt{\cos^2k_x+\cos^2k_y}$ is isotropic near $(\pi/2,\pi/2)$ ($v\to2$, $<0.1\%$ anisotropy at $k=0.1$). Half-plane modular bond weights are linear in depth near the cut ($t(d)/d\approx2.87$ for $d\le4$), stable across $L_y=16$--$32$ (slopes $2.759,2.752,2.749$), and cross over thermally (slopes $2.58,1.88,0.75,0.13,0.02$ at $\beta=20,10,5,2,1$). Kernel locality: mean $|K|$ falls $10.9\to0.32\to0.077$ at separations $1,3,5$.
+
+\section{Interacting velocities: XXZ twist stiffness}
+Periodic $N=16$--$20$ chains with boundary twist $\phi$: $\rho_s=N E''(0)$ from $E(\phi)$ curvature, $S^z=1$ gap $\Delta E_1$, $v=\sqrt{2N\Delta E_1\rho_s}$:
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lllll}
+\toprule
+$\Delta$ & $\rho_s$ & $\Delta E_1$ & $v$ & Bethe \\
+\midrule
+0 & 0.320 & 0.0985 & 1.005 & 1.000 \\
+0.5 & 0.312 & 0.1699 & 1.304 & 1.299 \\
+1.0 & 0.283 & 0.2702 & 1.564 & 1.571 \\
+\bottomrule
+\end{tabular}
+\caption{XXZ velocities ($N=16$; $N=20$ values $1.302,1.564$).}
+\end{table}
+
+Open-chain gap extrapolation is log-correction dominated and is not used. Modular operator spreading in XXZ (ED, $N=18$--$20$) is $\Delta$-independent at accessible sizes with no interacting anomaly detected.
+
+\section{Conclusion}
+BW geometric modular action, its thermal deformation, and emergent Lorentz velocities are verified in two free models and constrained in an interacting model. The general criterion (locality + spectrum + BW in the scaling limit \(\Rightarrow\) Lorentz AQFT) is stated in Paper~II; verifying its hypotheses for general interacting lattice models remains open.
+
+\section{Formal statements}
+\begin{theorem}[XX scaling limit]
+Half-filled XX correlators converge $O(1/N)$ to $\sin(\pi r/2)/(\pi r)$; Fermi-point splitting gives chiral Dirac fields with $(2\pi i x)^{-1}$ correlators and linear dispersion $\varepsilon=\pm|q|$ ($v=1$ after time rescaling).
+\end{theorem}
+\begin{theorem}[Thermal kernel velocity, CFT prediction]
+For interval half-length $R$ and thermal length $\xi=v_F\beta$, $v_{\rm kernel}=\xi\tanh(\pi R/\xi)$; limits $\pi R$ (vacuum) and $v_F\beta$ (thermal).
+\end{theorem}
+\begin{theorem}[Twist velocity, Luttinger relations]
+$\rho_s=vK/\pi$ and $\Delta E_{S^z=1}=\pi v/(2KN)$ give $v=\sqrt{2N\Delta E_1\rho_s}$; Bethe ansatz $v(\Delta)=\frac{\pi}{2}\frac{\sin\mu}{\mu}$, $\Delta=\cos\mu$.
+\end{theorem}
+
+\section{Modular spreading at \(N=20\)}
+For XXZ $\Delta=0.5$ at $N=20$ (subsystem $L=10$), Hilbert--Schmidt weight of $S^z_4(\tau)$ within radius $0$ falls $1\to0.811$ ($\tau=0.25$) $\to0.75$ ($\tau=2$), slower than at $N=18$ (centre farther from the cut, modular velocity $\propto$ distance from cut), with the same saturation behaviour (Phase 74). No interacting anomaly is observed.
+
+\part{Part VI: Homology and Persistence}
+\section{Constructions}
+For an inextendible antichain $A$ (intrinsic analogue of a Cauchy surface) and thickening radius $r$ in height units, stars $U_a=\{p:\ p\preceq a\text{ or }a\preceq p\}$ within the thickened subposet define a nerve complex; homology is computed by GF(2) boundary ranks. Periodic slices use \v{C}ech complexes of graph-distance balls and Ripser Vietoris--Rips persistence. Bottleneck distances use threshold bipartite matching with diagonal allocation at persistence$/2$.
+
+\section{Interval and circle slices}
+Interval 2D slices: nerve homology reaches $(b_0,b_1)=(1,0)$ at $r=1$--$2$ height units (seeds 902--904) and remains stable; thinning to $25\%$ preserves the plateau (onset $r=2$ at keep fractions $1,\tfrac12,\tfrac14$). Periodic $S^1$ slices (past-symmetric-difference \v{C}ech): $(1,1)$ plateaus at $R/d_1\approx3.4$--$5$ for all seeds (extending to $8$ in 2/3 seeds), collapsing at large radius as expected.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Seed & \((b_0,b_1)\) at \(R/d_1=1.6,1.9,2.2,2.5,2.9,3.4\) & Phase \\
+\midrule
+555 & (13,1) (2,5) (2,6) (1,3) (1,0) (1,0) & 11 \\
+556 & (17,0) (5,3) (2,6) (1,4) (1,0) (1,0) & 11 \\
+557 & (6,1) (1,5) (1,4) (1,2) (1,0) (1,0) & 11 \\
+\bottomrule
+\end{tabular}
+\caption{Dense \(S^1\) \v{C}ech homology (\(M=64\)).}
+\end{table}
+
+\section{Higher-dimensional slices}
+3D interval slices (2D spatial balls) plateau at $(1,0)$ from $r\approx8$ height units (transient $b_1=1$ in one seed). Spatial $T^2$ (3D spacetime): Ripser persistence on stacked-graph distance gives two dominant $H_1$ bars (gap ratio $2.40$ at $\rho=120$, $k=10$) and one dominant $H_2$ bar (gap $2.06$); spatial-distance persistence is cleaner still ($H_1$ gap $\approx3.5$). Spatial $T^3$ (4D spacetime, 420-point subsample): top bars are $(0.615,0.591,0.561)$ in $H_1$, $(0.325,0.295,0.285)$ in $H_2$, $0.238$ in $H_3$ --- the expected $(3,3,1)$ signature present but weakly separated at this density.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_persist.pdf}
+\caption{\(T^2\) persistence bars, dense configuration (Phase 13).}
+\end{figure}
+
+\section{Stability: Hausdorff, bottleneck, jitter}
+Thinning Hausdorff distances (graph metric): mean $\varepsilon=0.38$--$0.44$ ($p=\tfrac12$), $0.58$--$0.59$ ($p=\tfrac14$), $0.68$--$0.72$ ($p=\tfrac18$); medians $0.043,0.171,0.265$. Bottleneck distances: nested masks $0.181,0.242,0.319$; independent masks $0.094,0.172$; jitter ($\sigma=0.3$--$1.0\,\ell$) $0.064$--$0.081$. Worst-case stability ($4\varepsilon$) exceeds bar lengths, yet top bars shift by $\le0.13$ --- typical-case stability beyond worst-case guarantees, with separation lost exactly where $4\varepsilon_{\rm median}$ crosses bar lengths.
+
+\section{Good-cover failure}
+Order complexes of random rectangles have $(b_0,b_1)=(1,0)$ in only $27$--$47\%$ of trials at occupations $10$--$40$ (mean $b_1\approx1.1$), despite $b_0=1$ in $87$--$93\%$. Literal nerve-lemma contractibility therefore fails; the plateau is a persistence phenomenon (scale-separated bars), consistent with Major--Rideout--Surya recovery under faithful embedding and with the stability theorem given a continuum limit.
+
+\section{Conclusion}
+Intrinsic homology recovery works in the persistence formulation across dimensions $2$--$4$ and topologies interval/$S^1$/$T^2$/$T^3$ (the last weakly separated). The remaining input is a proof that homogeneity implies the required scale separation in general---the intrinsic converse of the embedding theorem.
+
+\section{Formal statements}
+\begin{definition}[Thickened nerve]
+For inextendible antichain $A$ and radius $r$ (height units), $A^{(r)}=\{p:d(p,A)\le r\}$ with $d$ = height-difference to $A$ over comparable pairs; stars $U_a=\{p\in A^{(r)}:p\preceq a\text{ or }a\preceq p\}$; nerve simplices are finite sets with nonempty intersection.
+\end{definition}
+\begin{theorem}[Stability]
+$d_{\rm bottle}(\mathrm{Dgm}(f),\mathrm{Dgm}(g))\le2\|f-g\|_\infty$ for tame $f,g$; hence $>4\varepsilon$ bars persist under $\varepsilon$-Hausdorff thinning.
+\end{theorem}
+\begin{lemma}[Cone]
+Interval order complexes are contractible.
+\end{lemma}
+\begin{proof}
+Least element cones every simplex.
+\end{proof}
+
+\section{Denser \(T^3\) persistence}
+At higher density ($\rho=160$, 500-point Ripser subsample, threshold $1.3$), the top $H_1$ persistences are $0.652,0.590,0.580$ versus next $0.430$ (gap ratio $1.35$), and $H_2$ top bars are $0.376,0.372,0.364$ versus $0.325$ (Phase 74). The expected $(3,3,1)$ longest-bar pattern is present with improved $H_1$ separation; $H_3$ requires larger thresholds.
+
+\part{Part VII: Microscopic Entropy Density}
+\section{Jacobson route and the meaning of \(\eta\)}
+Jacobson's derivation (Paper~I) leaves $\eta$ as entropy density input. CMG measures $\eta$ by counting: boundary links per unit area times entropy per link. The microscopic rule must be fixed before $\eta$ becomes a number; we test candidate rules and reject those without area scaling.
+
+\section{Rejected prescriptions}
+Total cover links crossing a spacelike midline scale with volume (log-log slope $2.05$ in 2D), not area: long near-null links across the whole slab dominate. Global past$\to$future cover min-cuts scale sublinearly (slope $0.40$ over $L=3$--$5$, large fluctuations): corner bottlenecks dominate. Per-interface cover crossings total $\approx42$--$57$ links per $A/\ell_0^2$ with $\Delta h$ peaked at $3$; only $13.6\%$ of cover pairs have $\Delta h=1$. Height-1 links are the canonical per-interface carriers.
+
+\section{Height-1 coefficients}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+Geometry & \(r/\ell_0\) & coeff./interface & seeds \\
+\midrule
+Diamond \(T=9\) & 4.91 & 1.93, 2.03 & 2 \\
+Diamond \(T=12\) & 4.91 & 1.95, 2.03 & 2 \\
+Flat box & 2.05--5.11 & 1.13--1.76 & 2 \\
+Flat density scan & 3--4 & 1.27--1.86 & 3 densities \\
+\bottomrule
+\end{tabular}
+\caption{Height-1 boundary coefficients (Phases 21, 23, 25).}
+\end{table}
+Cutoff convergence: coefficients saturate by spatial cutoff $4\ell_0$ (flat: $2.21$ at $r=1.2\ell_0$-units, $1.68$ at \(1.6\) in Phase 20 normalization). Tick proper times are $\Delta\tau\approx0.75$--$0.81\,\ell_0$ in both geometries; per-\(\Delta\tau\) coefficients agree within \(\approx3\%\) at matched radii (\(2.39\) diamond vs \(2.33\) flat). Slab-thickness scaling is linear in the number of layers (per-layer coefficient \(\approx1.49\) converged in 4D stacked graphs); the microscopic \(\Delta h=1\) prescription is the canonical choice.
+
+\section{Puncture counting}
+For $SU(2)$ punctures with degeneracy $2j+1$ and area $a_j=8\pi\gamma\ell_P^2\sqrt{j(j+1)}$, fixed-area entropy maximization gives $p_j\propto(2j+1)e^{-\lambda a_j}$ and $\eta=\lambda+(\ln Z)/\langle a\rangle$, maximized over $\lambda$. Numerically $\eta(\gamma)=0.0685168/\gamma$ nats/$\ell_P^2$; $\eta=1/4$ gives $\gamma_*=0.274067$ (dominant $j=\tfrac12,1,\tfrac32$ probabilities $0.450,0.263,0.143$). The $j=\tfrac12$-only truncation gives $\gamma=\ln2/(\pi\sqrt3)=0.127384$. Ensemble dependence matches known LQG counting subtleties ($0.2375$--$0.2741$).
+
+\section{Palm integral attempts}
+Palm formulations factorize as comparability $\times$ void $\times$ $P(\Delta h=1\mid\text{features})$. Lessons: (i) diamond shell volumes require the top-cap integral, not $\pi(\tau_2^4-\tau_1^4)/24$ (error factor $\approx6.3$ in $V_1V_2$); (ii) $\Delta h=1$ implies empty interval $m=0$ exactly, but only $13.9\%$ of $m=0$ comparable pairs have $\Delta h=1$ (side chains dominate); (iii) joint conditioning on \((\Delta t,|\Delta\mathbf x|)\) with step binning gives $1.50$ per layer vs direct $1.42$ (flat); (iv) synthetic correlated-Gaussian height fields give $2.26$ (diamond parameters), within \(\approx15\%\). Direct counting remains the reliable evaluation route.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figs/fig_palm.pdf}
+\caption{Palm variants vs direct counting (Phase 36--73 summary).}
+\end{figure}
+
+\section{Conclusion}
+Microscopic entropy density is pinned numerically to rule-dependent values. With height-1 links carrying $s_1=k_B\ln2$: $\eta\approx1.39\,k_B/\ell_0^2$ (diamond, $C_1\simeq2.0$), i.e.\ $G\approx0.180\,c^3\ell_0^2/\hbar$ and $\ell_0\approx2.35\,\ell_P$. An independent determination of $\ell_0$ (or $s_1$) from a fundamental theory would turn this into a prediction of $G$.
+
+\section{Formal statements}
+\begin{theorem}[Jacobson, conditional]
+If $\delta Q=T\,dS$ with $S=\eta A$ holds on all local Rindler horizons, then $R_{ab}-\frac12Rg_{ab}+\Lambda g_{ab}=(2\pi/\eta)T_{ab}$.
+\end{theorem}
+\begin{proposition}[Puncture saddle]
+At fixed area, entropy maximization gives $p_j\propto(2j+1)e^{-\lambda a_j}$ and $\eta=\lambda+(\ln Z)/\langle a\rangle$, maximized over $\lambda$; numerically $\eta(\gamma)=0.0685168/\gamma$ (nats/$\ell_P^2$) for $a_j=8\pi\gamma\ell_P^2\sqrt{j(j+1)}$.
+\end{proposition}
+\begin{lemma}[Empty-interval necessity]
+$\Delta h=1$ for comparable $p\prec q$ implies $I(p,q)=\emptyset$; converse fails (only $13.9\%$ of empty-interval comparable pairs have $\Delta h=1$).
+\end{lemma}
+
+\section{Full-slab Palm integral}
+Integrating the joint empirical $P(\Delta h=1\mid\Delta\tau_{\rm vertex},|\Delta\mathbf x|,\Delta\tau_{pq})$ over the full mid-diamond slab with correct hyperboloid volume ($V_{\rm slab}=4873\,\ell_0^4$ from the top-cap integral) gives $1.39$ per interface vs direct $1.93$ (Phase 74), within $\approx28\%$ and consistent with the corrected shell estimates of Phase 68.
+
+\part{Part VIII: Height Field and KPZ Fluctuations}
+\section{Height field definition and shape}
+For a sprinkling in a continuum region, $h(p)$ is the longest chain ending at $p$. Shape theorems (Hammersley/Bollob\'as) give $h(p)\approx\kappa\rho^{1/d}\tau(p)$ with $\kappa\approx1.35$ (flat, typical points), $\approx1.27$ (diamond slope fit), and extreme-value prefactors near $2$ for interval endpoints. Residuals $r_p=h(p)-\kappa\rho^{1/d}\tau(p)$ have std $\approx0.60$ (flat) and $0.73$ (diamond) height units.
+
+\section{Correlations}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Separation \(/\ell_0\) & Flat corr. & Diamond corr. \\
+\midrule
+\(<1\) & 0.406 & 0.733 \\
+1--2 & 0.281 & 0.483 \\
+2--3 & 0.158 & 0.307 \\
+3--5 & 0.050 & 0.160 \\
+5--8 & $-0.052$ & 0.001 \\
+\bottomrule
+\end{tabular}
+\caption{Height-residual correlations (Phases 38, 40).}
+\end{table}
+Correlation lengths are $\approx2$--$3\,\ell_0$ (flat) and $\approx3$--$5\,\ell_0$ (diamond). Local density around layer points is unenhanced ($70.5$ vs $71.2$ neighbours within $2\ell_0$ for layer vs shell points): chain threading is a property of the height functional, not of point clustering.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_heightcorr.pdf}
+\caption{Height-residual correlations by geometry.}
+\end{figure}
+
+\section{Conditional height differences}
+For comparable pairs, $\langle\Delta h\rangle\approx\kappa\Delta\tau_{\rm vertex}+0.25$ (diamond, all $\Delta\tau_{pq}$ bins) and $\Delta h$ is governed by $\Delta t$ in flat geometry. $P(\Delta h=1\mid\text{comparable},\Delta\tau/\ell\in[0.5,1))$ is $0.308$ (flat) vs independent-Gaussian estimate $0.444$; conditioned on empty interval $m=0$, $P(\Delta h=1)$ is $13.9\%$ overall, falling $0.263\to0.069$ as $\Delta\tau_{pq}/\ell$ grows $0$--$0.5\to1$--$2$. $\Delta h=1$ implies $m=0$ exactly; side chains dominate otherwise.
+
+\section{Fluctuation scaling}
+Spatial residuals in the 3+1D flat box saturate (std $0.45\to0.66$ over $t=0$--$12$) under periodic confinement. Ensemble point-to-point fluctuations in 1+1D ($300$ seeds, $T\le20$, BIT-accelerated) give growth exponent $\beta=0.305$ ($T\ge4$) to $0.352$ ($T\ge2$), consistent with KPZ $1/3$; skewness is mostly positive ($0.1$--$0.5$), consistent with Tracy--Widom within noise. The 2+1D ensemble is inconclusive at accessible sizes (fit $\beta\approx0.68$ with large seed noise at small heights).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_kpz.pdf}
+\caption{Ensemble height fluctuations vs \(T\) (Phase 50 data).}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+\(T\) & mean \(H\) & std & skew \\
+\midrule
+2 & 13.80 & 1.396 & 0.366 \\
+4 & 27.64 & 1.967 & 0.385 \\
+6 & 41.30 & 2.145 & 0.106 \\
+8 & 55.48 & 2.602 & 0.210 \\
+10 & 69.37 & 2.530 & 0.245 \\
+12 & 83.27 & 2.853 & 0.526 \\
+16 & 111.50 & 3.065 & 0.144 \\
+20 & 139.38 & 3.118 & $-0.019$ \\
+\bottomrule
+\end{tabular}
+\caption{1+1D ensemble fluctuations (Phase 50).}
+\end{table}
+
+\section{Role in the \(\eta\) integral}
+Palm evaluations require exactly these statistics: void probability (exact for Poisson), $P(\Delta h=1\mid m=0,\Delta t,|\Delta\mathbf x|)$ (measured, Phase 73), and height correlations (measured here). With them, flat Palm estimates land within $\approx6$--$15\%$ of direct counting; diamond Palm requires additionally the layer-density factor from fluctuation-thickened level sets. A first-principles derivation from directed last-passage percolation (KPZ fixed point) is the remaining analytic step.
+
+\section{Formal statements}
+\begin{definition}[Height field]
+$h(p)=\max\{|C|:C\text{ chain ending at }p\}$. Residuals $r_p=h(p)-\kappa\rho^{1/d}\tau(p)$ with $\kappa$ from regression; correlations $\operatorname{corr}(r_p,r_q)$ binned by separation $|\mathbf x_p-\mathbf x_q|/\ell_0$.
+\end{definition}
+\begin{conjecture}[KPZ class, 1+1D]
+Point-to-point height fluctuations scale as $T^{1/3}$ with Tracy--Widom GUE statistics (skewness $0.224$). Ensemble data: exponent $0.31$--$0.35$, skewness $\approx0.22$--$0.26$ in both geometries (finite-size).
+\end{conjecture}
+
+\part{Part IX: Appendices}
+\section{Jacobson derivation in full}
+Consider a local Rindler horizon generated by null vector $k^a$ with affine parameter $\lambda$, expansion $\theta$, shear $\sigma_{ab}$. An accelerated observer just inside measures heat flux $\delta Q=\int_H T_{ab}\chi^a\,d\Sigma^b$ where $\chi^a$ is the approximate boost Killing field, $\chi^a=\kappa\lambda k^a$ on the horizon. Unruh temperature $T=\kappa/2\pi$ ($\hbar=c=k_B=1$) and Clausius $\delta Q=T\,dS$ with $S=\eta A$ give, per unit $\lambda$ interval,
+\[
+\int T_{ab}k^b\,dA = \frac{\kappa}{2\pi}\,\eta\int\theta\,dA .
+\]
+Raychaudhuri: $\dot\theta=-\tfrac12\theta^2-\sigma^2-R_{ab}k^ak^b$. At equilibrium ($\theta=\sigma=0$ initially, first order), $\delta A\propto-\int R_{ab}k^ak^b$. Equality for all local horizons (all points, all null directions, all boosts) forces $R_{ab}k^ak^b=(2\pi/\eta)T_{ab}k^ak^b$ for all null $k$. A symmetric tensor vanishing on all null vectors is proportional to the metric; conservation $\nabla^aT_{ab}=0$ plus Bianchi identity then yields $R_{ab}-\frac12Rg_{ab}+\Lambda g_{ab}=(2\pi/\eta)T_{ab}$ with $\Lambda$ constant. Setting $\eta=1/(4G)$ recovers Einstein's equation. The derivation assumes local equilibrium, area entropy, and validity of Clausius on arbitrarily small horizons---CMG's contribution is measuring $\eta$ microscopically (Part~VII).
+
+\section{Finite-temperature interval weight}
+For a CFT$_2$ interval $[-R,R]$ at temperature with thermal length $\xi$ ($v=1$ units), conformal mapping to the thermal cylinder gives modular weight
+\[
+w(x)=2\xi\,
+\frac{\sinh(\pi(R-x)/\xi)\sinh(\pi(R+x)/\xi)}{\sinh(2\pi R/\xi)},
+\qquad w(0)=\xi\tanh(\pi R/\xi).
+\]
+Limits: $\xi\to\infty$: $w(x)\to\pi(R^2-x^2)/R$ (vacuum boost weight); $\xi\to0$: $w(0)\to\xi$ (thermal $K\approx\beta H$). Lattice kernel velocity with $\xi=v_F\beta$ matches measurements to $<0.2\%$ (Part~V).
+
+\section{Spin-puncture saddle}
+Maximize $S/k_B=\sum_jn_j\ln(2j+1)+\sum_jn_j\ln N-\sum_jn_j\ln n_j$ subject to $\sum_jn_ja_j=A$, $N=\sum_jn_j$. Lagrange conditions give $n_j=N(2j+1)e^{-\lambda a_j}/Z$, $Z=\sum_j(2j+1)e^{-\lambda a_j}$, and $S/k_B=\lambda A+N\ln Z$. Hence $\eta=\lambda+(\ln Z)/\langle a\rangle$ (nats per unit area), maximized over $\lambda$. With $a_j=8\pi\gamma\ell_P^2\sqrt{j(j+1)}$, scaling $\lambda=\mu/(8\pi\gamma)$ shows $\eta_{\max}(\gamma)=C/\gamma$ with $C=0.0685168$ (numerically), so $\eta=1/4$ gives $\gamma_*=4C=0.274067$. Dominant spins at the saddle: $j=\tfrac12,1,\tfrac32$ with probabilities $0.450,0.263,0.143$.
+
+\section{Nerve stability proof}
+\begin{lemma}[Cone]
+A finite poset with least element has contractible order complex (cone on the remainder).
+\end{lemma}
+\begin{lemma}[Stability attachment]
+If $Y=X\cup C$ is a simplicial complex with $C$ and $X\cap C$ contractible and nonempty, then $X\hookrightarrow Y$ is a homotopy equivalence (homotopy pushout along a cofibration; Mayer--Vietoris).
+\end{lemma}
+Induction over attached stars gives plateau invariance while attachments remain interval-like. Raw causet stars violate contractibility (Part~VI); the persistence formulation replaces this lemma by Cohen-Steiner stability: bottleneck distance $\le2\|f-g\|_\infty$ for tame functions, applied to distance-to-sample functions with Hausdorff parameter $\varepsilon$.
+
+\section{Counterexample gallery}
+\begin{itemize}
+\item \textbf{Face poset of $S^2\vee S^3$}: order complex homology in degrees $2,3$; no single dimension. Homogeneity/purity hypotheses are necessary.
+\item \textbf{Total order / antichain}: contractible / discrete complexes; estimators degenerate ($d=1$ / undefined).
+\item \textbf{Anisotropic lattices}: $v_x\ne v_y$; no emergent Lorentz cone without isotropization.
+\item \textbf{Lifshitz fixed points}: $z\ne1$ scaling; no relativistic limit.
+\item \textbf{Raw Hasse graphs}: small-world; unweighted distance correlation $0.33$ with proper time.
+\item \textbf{Global cover min-cut}: slope $\approx0.40$, bottleneck-dominated; surface-specific cuts required.
+\item \textbf{Rectangle order complexes}: $b_1\approx1$ persists at occupation $40$; good-cover fails.
+\end{itemize}
+
+\section{Full script compendium}
+\input{compendium}
+
+\section{Data tables (headline values)}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Quantity & Value & Phase \\
+\midrule
+2D Ulam intercept & 1.997 & 27 \\
+3D chain dimension & 3.141 & 2 \\
+4D log exponent \(\alpha\) & 0.302 & 5 \\
+Slice \(d_s\) (2D) & 1.81--1.86 & 2 \\
+BW kernel ratio & 1.008 (\(N=3000\)) & 18 \\
+Thermal formula max err. & \(<0.2\%\) & 29 \\
+XXZ velocities & 1.005 / 1.304 / 1.564 & 65--66 \\
+Height-1 coeff. (diamond) & \(\approx2.0\) & 21 \\
+Height-1 coeff. (flat) & \(\approx1.42\) & 23 \\
+Puncture \(\gamma_*\) & 0.274067 & eta \\
+KPZ exponent (1+1D) & 0.31--0.35 & 50 \\
+\bottomrule
+\end{tabular}
+\caption{Headline numerical values (see Parts IV--VIII for full tables).}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{bw-p1} Bisognano, Wichmann, \emph{Nuovo Cimento A} (1975); \emph{J. Math. Phys.} (1976).
+\bibitem{malament-p1} Malament, \emph{J. Math. Phys.} (1977).
+\bibitem{blms-p1} Bombelli, Lee, Meyer, Sorkin, Space-time as a causal set, \emph{Phys. Rev. Lett.} (1987).
+\bibitem{jac95-p1} Jacobson, \emph{Phys. Rev. Lett.} (1995).
+\bibitem{jac16-p1} Jacobson, \emph{Phys. Rev. Lett.} (2016).
+\bibitem{fghm-p1} Faulkner et al., \emph{JHEP} (2014).
+\bibitem{cseh-p1} Cohen-Steiner, Edelsbrunner, Harer, \emph{Discrete Comput. Geom.} (2007).
+\bibitem{ks-p1} Kesten, in \emph{Probability on Discrete Structures} (Springer, 2004).
+\bibitem{bv-p2} Buchholz, Verch, Scaling algebras and scaling limits (2001).
+\bibitem{bw-p2} Bisognano, Wichmann (1975/76).
+\bibitem{malament-p2} Malament (1977).
+\bibitem{jac95-p2} Jacobson (1995).
+\bibitem{fghm-p2} Faulkner et al. (2014).
+\bibitem{cseh-p2} Cohen-Steiner, Edelsbrunner, Harer (2007).
+\bibitem{mrs-p3} Major, Rideout, Surya (2007, 2009).
+\bibitem{cseh-p3} Cohen-Steiner, Edelsbrunner, Harer (2007).
+\bibitem{dinic-p3} Dinic, Algorithm for solution of a problem of maximum flow in networks (1970).
+\bibitem{ripser-p3} Bauer, Ripser: efficient computation of Vietoris--Rips persistence barcodes (2021).
+\bibitem{ulam-p4} Ulam, Monte Carlo problems (1961); Hammersley (1972) [longest increasing subsequences].
+\bibitem{myr-p4} Myrheim, Statistical mechanics of causal sets (1978); Meyer (2005) [dimension estimators].
+\bibitem{blms-p4} Bombelli et al. (1987).
+\bibitem{bw-p5} Bisognano, Wichmann (1975/76).
+\bibitem{bv-p5} Buchholz, Verch (2001).
+\bibitem{haldane-p5} Haldane, Luttinger liquid theory of Heisenberg model (1981) [XXZ Bethe-ansatz velocity].
+\bibitem{mrs07-p6} Major, Rideout, Surya, \emph{J. Math. Phys.} \textbf{48}, 032501 (2007).
+\bibitem{mrs09-p6} Major, Rideout, Surya, \emph{Class. Quantum Grav.} \textbf{26}, 175008 (2009).
+\bibitem{cseh-p6} Cohen-Steiner, Edelsbrunner, Harer, \emph{Discrete Comput. Geom.} (2007).
+\bibitem{ripser-p6} Bauer, Ripser (2021).
+\bibitem{jac95-p7} Jacobson, \emph{Phys. Rev. Lett.} \textbf{75}, 1260 (1995).
+\bibitem{sv-p7} Strominger, Vafa, Microscopic origin of the Bekenstein-Hawking entropy, \emph{Phys. Lett. B} (1996).
+\bibitem{kaul-p7} Kaul, Majumdar, Logarithmic correction to BH entropy (2000) [puncture counting ensembles].
+\bibitem{ks-p8} Kesten (2004) [first/last passage percolation].
+\bibitem{kpz-p8} Kardar, Parisi, Zhang, \emph{Phys. Rev. Lett.} (1986).
+\bibitem{tw-p8} Tracy, Widom, Level-spacing distributions (1994).
+\bibitem{jac95-p9} Jacobson (1995).
+\bibitem{cseh-p9} Cohen-Steiner, Edelsbrunner, Harer (2007).
+\bibitem{mrs07-p9} Major, Rideout, Surya (2007).
+\bibitem{ks-p9} Kesten (2004).
+\end{thebibliography}
+\end{document}

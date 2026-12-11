@@ -1,0 +1,108 @@
+\documentclass[12pt,a4paper]{article}
+\input{cmg_preamble}
+\title{Causal Modular Geometry, Part V:\\ Bisognano--Wichmann Flow and Lorentz Emergence Tests}
+\author{Seer09}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test Bisognano--Wichmann geometric modular action in lattice models. In the XX chain, kernel velocity converges to the continuum boost value \(\pi R\) (ratio \(1.008\) at \(N=3000\)), wavepackets follow conformal trajectories, velocity ratios collapse in \(\sigma/R\), and the finite-temperature form \(v_F\beta\tanh(\pi R/(v_F\beta))\) holds to \(<0.2\%\). A \(\pi\)-flux Dirac lattice confirms IR isotropy and linear near-cut modular weight in 2+1D, including its thermal crossover. XXZ velocities from periodic twist stiffness agree with Bethe ansatz below \(0.5\%\). Together with the XX scaling-limit derivation (Paper~I), these verify the scaling-limit hypotheses in free models and constrain them in an interacting model.
+\end{abstract}
+
+\section{The XX scaling limit}
+Half-filled XX chain modes $\phi_m(j)=\sqrt{2/(N+1)}\sin(\pi mj/(N+1))$ give correlator convergence $C_N(r)\to\sin(\pi r/2)/(\pi r)$ with $O(1/N)$ errors ($2.58\times10^{-3}$ at $N=200$ to $1.56\times10^{-4}$ at $N=3200$). Near $k_F=\pi/2$, $\varepsilon(k)=-2\cos k$ linearizes with $v_F=2$; Fermi-point splitting yields chiral Dirac fields with $(2\pi i x)^{-1}$ correlators. This is the relativistic fixed point whose modular flow is tested below.
+
+\section{Kernel velocity}
+The centre-row dispersion slope $v=-2\sum_{d\ {\rm odd}}d\,K_{j_0,j_0+d}\sin(d\pi/2)$ must equal $\pi R$ for an interval of half-length $R$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+$L$ & $v_{\rm kernel}$ & $\pi R$ & ratio \\
+\midrule
+40 & 62.84 & 62.83 & 1.000 \\
+80 & 126.59 & 125.66 & 1.007 \\
+120 & 191.39 & 188.50 & 1.015 \\
+240 & 400.16 & 376.99 & 1.061 \\
+\bottomrule
+\end{tabular}
+\caption{vs interval length at fixed \(N=1000\) (Phase 17).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+\(N\) (\(L=240\)) & \(v_{\rm kernel}\) & ratio \\
+\midrule
+1000 & 400.16 & 1.061 \\
+2000 & 383.44 & 1.017 \\
+3000 & 380.18 & 1.008 \\
+\bottomrule
+\end{tabular}
+\caption{vs total size (Phase 18): finite-fraction effect removed as \(L/N\to0\).}
+\end{table}
+
+Site-localized packets split into both Fermi-point branches as expected; smooth single-branch packets ($\sigma=7$, $L=80$) track $x(\tau)=R\tanh(\operatorname{artanh}(x_0/R)-\pi\tau)$ within $\approx8\%$ with negligible dispersion, and velocity ratios collapse in $\sigma/R$ across $L=80,120,240$ ($0.50,0.83,0.97$--$1.01$ at $\sigma/R=0.05,0.10,0.175$--$0.25$). Hermite-window coarse-graining reduces modular leakage from $0.888$ (top-hat) to $0.158$ (4 modes/block); projected dynamics tracks full mean position to $<0.1$ site. Bare bond-coefficient fits to the parabolic boost weight fail ($24$--$32\%$ residual): the derivative kernel, not bare bonds, is the correct lattice observable.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_bw_traj.pdf}
+\caption{Wavepacket trajectory vs continuum modular flow (Phase 4).}
+\end{figure}
+
+\section{Thermal deformation}
+Finite-temperature kernel velocities obey $v(\beta)=v_F\beta\tanh(\pi R/(v_F\beta))$ to $<0.2\%$ for all finite $\beta$ tested ($\beta=1$--$80$, $R=40$, $v_F=2$), interpolating between $\pi R$ (vacuum) and $v_F\beta$ (thermal). This is the CFT interval weight at centre: with thermal length $\xi=v_F\beta$, $v_{\rm kernel}=\xi\tanh(\pi R/\xi)$ (Phase 29).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_thermal.pdf}
+\caption{Thermal kernel velocity (Phase 29 data).}
+\end{figure}
+
+\section{2+1D: \(\pi\)-flux Dirac lattice}
+Dispersion $E=2\sqrt{\cos^2k_x+\cos^2k_y}$ is isotropic near $(\pi/2,\pi/2)$ ($v\to2$, $<0.1\%$ anisotropy at $k=0.1$). Half-plane modular bond weights are linear in depth near the cut ($t(d)/d\approx2.87$ for $d\le4$), stable across $L_y=16$--$32$ (slopes $2.759,2.752,2.749$), and cross over thermally (slopes $2.58,1.88,0.75,0.13,0.02$ at $\beta=20,10,5,2,1$). Kernel locality: mean $|K|$ falls $10.9\to0.32\to0.077$ at separations $1,3,5$.
+
+\section{Interacting velocities: XXZ twist stiffness}
+Periodic $N=16$--$20$ chains with boundary twist $\phi$: $\rho_s=N E''(0)$ from $E(\phi)$ curvature, $S^z=1$ gap $\Delta E_1$, $v=\sqrt{2N\Delta E_1\rho_s}$:
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lllll}
+\toprule
+$\Delta$ & $\rho_s$ & $\Delta E_1$ & $v$ & Bethe \\
+\midrule
+0 & 0.320 & 0.0985 & 1.005 & 1.000 \\
+0.5 & 0.312 & 0.1699 & 1.304 & 1.299 \\
+1.0 & 0.283 & 0.2702 & 1.564 & 1.571 \\
+\bottomrule
+\end{tabular}
+\caption{XXZ velocities ($N=16$; $N=20$ values $1.302,1.564$).}
+\end{table}
+
+Open-chain gap extrapolation is log-correction dominated and is not used. Modular operator spreading in XXZ (ED, $N=18$--$20$) is $\Delta$-independent at accessible sizes with no interacting anomaly detected.
+
+\section{Conclusion}
+BW geometric modular action, its thermal deformation, and emergent Lorentz velocities are verified in two free models and constrained in an interacting model. The general criterion (locality + spectrum + BW in the scaling limit \(\Rightarrow\) Lorentz AQFT) is stated in Paper~II; verifying its hypotheses for general interacting lattice models remains open.
+
+\section{Formal statements}
+\begin{theorem}[XX scaling limit]
+Half-filled XX correlators converge $O(1/N)$ to $\sin(\pi r/2)/(\pi r)$; Fermi-point splitting gives chiral Dirac fields with $(2\pi i x)^{-1}$ correlators and linear dispersion $\varepsilon=\pm|q|$ ($v=1$ after time rescaling).
+\end{theorem}
+\begin{theorem}[Thermal kernel velocity, CFT prediction]
+For interval half-length $R$ and thermal length $\xi=v_F\beta$, $v_{\rm kernel}=\xi\tanh(\pi R/\xi)$; limits $\pi R$ (vacuum) and $v_F\beta$ (thermal).
+\end{theorem}
+\begin{theorem}[Twist velocity, Luttinger relations]
+$\rho_s=vK/\pi$ and $\Delta E_{S^z=1}=\pi v/(2KN)$ give $v=\sqrt{2N\Delta E_1\rho_s}$; Bethe ansatz $v(\Delta)=\frac{\pi}{2}\frac{\sin\mu}{\mu}$, $\Delta=\cos\mu$.
+\end{theorem}
+
+\section{Modular spreading at \(N=20\)}
+For XXZ $\Delta=0.5$ at $N=20$ (subsystem $L=10$), Hilbert--Schmidt weight of $S^z_4(\tau)$ within radius $0$ falls $1\to0.811$ ($\tau=0.25$) $\to0.75$ ($\tau=2$), slower than at $N=18$ (centre farther from the cut, modular velocity $\propto$ distance from cut), with the same saturation behaviour (Phase 74). No interacting anomaly is observed.
+
+\begin{thebibliography}{9}
+\bibitem{bw} Bisognano, Wichmann (1975/76).
+\bibitem{bv} Buchholz, Verch (2001).
+\bibitem{haldane} Haldane, Luttinger liquid theory of Heisenberg model (1981) [XXZ Bethe-ansatz velocity].
+\end{thebibliography}
+\end{document}

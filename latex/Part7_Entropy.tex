@@ -1,0 +1,69 @@
+\documentclass[12pt,a4paper]{article}
+\input{cmg_preamble}
+\title{Causal Modular Geometry, Part VII:\\ Microscopic Entropy Density}
+\author{Seer09}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine candidate microscopic entropy densities for CMG. Surface-specific stacked-graph min-cuts obey area laws and equal crossing counts; global cover crossings (volume law) and global min-cuts (slope $\approx0.4$) are rejected. Height-1 causet links give converged coefficients $\approx2.0$ per interface (diamond) and $\approx1.42$ (flat) in units of $A/\ell_0^2$, invariant under density scaling. Spin-puncture counting gives $\eta(\gamma)=0.0685168/\gamma$ nats/$\ell_P^2$ (independent ensemble), hence $\gamma_*=0.274067$ at $\eta=1/4$. Palm-integral evaluations reproduce direct counting to $\approx15$--$30\%$ once shell volumes, conditioning, and layer selection are handled correctly; the residual analytic input is the longest-chain height-field distribution.
+\end{abstract}
+
+\section{Jacobson route and the meaning of \(\eta\)}
+Jacobson's derivation (Paper~I) leaves $\eta$ as entropy density input. CMG measures $\eta$ by counting: boundary links per unit area times entropy per link. The microscopic rule must be fixed before $\eta$ becomes a number; we test candidate rules and reject those without area scaling.
+
+\section{Rejected prescriptions}
+Total cover links crossing a spacelike midline scale with volume (log-log slope $2.05$ in 2D), not area: long near-null links across the whole slab dominate. Global past$\to$future cover min-cuts scale sublinearly (slope $0.40$ over $L=3$--$5$, large fluctuations): corner bottlenecks dominate. Per-interface cover crossings total $\approx42$--$57$ links per $A/\ell_0^2$ with $\Delta h$ peaked at $3$; only $13.6\%$ of cover pairs have $\Delta h=1$. Height-1 links are the canonical per-interface carriers.
+
+\section{Height-1 coefficients}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+Geometry & \(r/\ell_0\) & coeff./interface & seeds \\
+\midrule
+Diamond \(T=9\) & 4.91 & 1.93, 2.03 & 2 \\
+Diamond \(T=12\) & 4.91 & 1.95, 2.03 & 2 \\
+Flat box & 2.05--5.11 & 1.13--1.76 & 2 \\
+Flat density scan & 3--4 & 1.27--1.86 & 3 densities \\
+\bottomrule
+\end{tabular}
+\caption{Height-1 boundary coefficients (Phases 21, 23, 25).}
+\end{table}
+Cutoff convergence: coefficients saturate by spatial cutoff $4\ell_0$ (flat: $2.21$ at $r=1.2\ell_0$-units, $1.68$ at \(1.6\) in Phase 20 normalization). Tick proper times are $\Delta\tau\approx0.75$--$0.81\,\ell_0$ in both geometries; per-\(\Delta\tau\) coefficients agree within \(\approx3\%\) at matched radii (\(2.39\) diamond vs \(2.33\) flat). Slab-thickness scaling is linear in the number of layers (per-layer coefficient \(\approx1.49\) converged in 4D stacked graphs); the microscopic \(\Delta h=1\) prescription is the canonical choice.
+
+\section{Puncture counting}
+For $SU(2)$ punctures with degeneracy $2j+1$ and area $a_j=8\pi\gamma\ell_P^2\sqrt{j(j+1)}$, fixed-area entropy maximization gives $p_j\propto(2j+1)e^{-\lambda a_j}$ and $\eta=\lambda+(\ln Z)/\langle a\rangle$, maximized over $\lambda$. Numerically $\eta(\gamma)=0.0685168/\gamma$ nats/$\ell_P^2$; $\eta=1/4$ gives $\gamma_*=0.274067$ (dominant $j=\tfrac12,1,\tfrac32$ probabilities $0.450,0.263,0.143$). The $j=\tfrac12$-only truncation gives $\gamma=\ln2/(\pi\sqrt3)=0.127384$. Ensemble dependence matches known LQG counting subtleties ($0.2375$--$0.2741$).
+
+\section{Palm integral attempts}
+Palm formulations factorize as comparability $\times$ void $\times$ $P(\Delta h=1\mid\text{features})$. Lessons: (i) diamond shell volumes require the top-cap integral, not $\pi(\tau_2^4-\tau_1^4)/24$ (error factor $\approx6.3$ in $V_1V_2$); (ii) $\Delta h=1$ implies empty interval $m=0$ exactly, but only $13.9\%$ of $m=0$ comparable pairs have $\Delta h=1$ (side chains dominate); (iii) joint conditioning on \((\Delta t,|\Delta\mathbf x|)\) with step binning gives $1.50$ per layer vs direct $1.42$ (flat); (iv) synthetic correlated-Gaussian height fields give $2.26$ (diamond parameters), within \(\approx15\%\). Direct counting remains the reliable evaluation route.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figs/fig_palm.pdf}
+\caption{Palm variants vs direct counting (Phase 36--73 summary).}
+\end{figure}
+
+\section{Conclusion}
+Microscopic entropy density is pinned numerically to rule-dependent values. With height-1 links carrying $s_1=k_B\ln2$: $\eta\approx1.39\,k_B/\ell_0^2$ (diamond, $C_1\simeq2.0$), i.e.\ $G\approx0.180\,c^3\ell_0^2/\hbar$ and $\ell_0\approx2.35\,\ell_P$. An independent determination of $\ell_0$ (or $s_1$) from a fundamental theory would turn this into a prediction of $G$.
+
+\section{Formal statements}
+\begin{theorem}[Jacobson, conditional]
+If $\delta Q=T\,dS$ with $S=\eta A$ holds on all local Rindler horizons, then $R_{ab}-\frac12Rg_{ab}+\Lambda g_{ab}=(2\pi/\eta)T_{ab}$.
+\end{theorem}
+\begin{proposition}[Puncture saddle]
+At fixed area, entropy maximization gives $p_j\propto(2j+1)e^{-\lambda a_j}$ and $\eta=\lambda+(\ln Z)/\langle a\rangle$, maximized over $\lambda$; numerically $\eta(\gamma)=0.0685168/\gamma$ (nats/$\ell_P^2$) for $a_j=8\pi\gamma\ell_P^2\sqrt{j(j+1)}$.
+\end{proposition}
+\begin{lemma}[Empty-interval necessity]
+$\Delta h=1$ for comparable $p\prec q$ implies $I(p,q)=\emptyset$; converse fails (only $13.9\%$ of empty-interval comparable pairs have $\Delta h=1$).
+\end{lemma}
+
+\section{Full-slab Palm integral}
+Integrating the joint empirical $P(\Delta h=1\mid\Delta\tau_{\rm vertex},|\Delta\mathbf x|,\Delta\tau_{pq})$ over the full mid-diamond slab with correct hyperboloid volume ($V_{\rm slab}=4873\,\ell_0^4$ from the top-cap integral) gives $1.39$ per interface vs direct $1.93$ (Phase 74), within $\approx28\%$ and consistent with the corrected shell estimates of Phase 68.
+
+\begin{thebibliography}{9}
+\bibitem{jac95} Jacobson, \emph{Phys. Rev. Lett.} \textbf{75}, 1260 (1995).
+\bibitem{sv} Strominger, Vafa, Microscopic origin of the Bekenstein-Hawking entropy, \emph{Phys. Lett. B} (1996).
+\bibitem{kaul} Kaul, Majumdar, Logarithmic correction to BH entropy (2000) [puncture counting ensembles].
+\end{thebibliography}
+\end{document}

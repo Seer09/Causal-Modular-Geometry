@@ -1,0 +1,132 @@
+\documentclass[12pt,a4paper]{article}
+\input{cmg_preamble}
+\title{Causal Modular Geometry, Part II:\\ Axioms and Conditional Theorems}
+\author{Seer09}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+We state the CMG axioms and prove the conditional emergence theorems they support: finite modular scaling and entanglement first law (exact), metric reconstruction from order plus counting (Malament + volume), slice spectral convergence (conditional on scaling limits), persistence-form homology plateau (conditional on continuum slice limit, via stability), and entropy-equilibrium derivation of Einstein's equation (Jacobson hypotheses). Counterexamples---anisotropic and Lifshitz lattices, face posets of wedged complexes, total orders, thermal rest frames---show each hypothesis is necessary. The scaling-limit criterion (Buchholz--Verch + Bisognano--Wichmann + spectrum) is formulated precisely.
+\end{abstract}
+
+\section{Axioms}
+\textbf{A1 (Order+counting).} Primitive: locally finite poset $\mathcal P$, counting measure $\mu$; no background manifold.
+\textbf{A2 (Algebra net).} Von Neumann algebras $\mathcal A(I)$ for intervals $I$, isotony, microcausality for incomparable intervals.
+\textbf{A3 (State).} Faithful state $\omega$; probabilities and modular flow from $\omega$.
+\textbf{A4 (Material flow).} Energy-generated $\alpha_s$; local $\beta$ from $\sigma_\lambda=\alpha_{-\beta\lambda}$.
+\textbf{A5 (Slice operators).} Dirac/Laplacian operators on antichain bands (height layers), not raw Hasse graphs.
+\textbf{A6 (Manifold-like scales).} Homogeneity, estimator consistency, thickened-antichain plateau.
+\textbf{A7 (Relativistic fixed point).} Scaling limit with geometric (BW) modular action, spectrum condition, $SL(2,\mathbb C)$ spinor fibers.
+\textbf{A8 (Generalized entropy).} $S_{\rm gen}=S_{\rm Wald}+S_{\rm out}$; $\eta$ from counting.
+
+\section{Exact finite theorems}
+\begin{lemma}[Modular scaling]
+For $\rho_\beta=e^{-\beta H}/Z$, $\sigma_\lambda=\alpha_{-\beta\lambda}$ exactly.
+\end{lemma}
+\begin{proof}
+$\rho_\beta^{i\lambda}=e^{-i\beta\lambda H}$ up to normalization; conjugation gives $\alpha_{-\beta\lambda}$.
+\end{proof}
+\begin{lemma}[First law]
+$\delta S_A=\operatorname{Tr}(\delta\rho_AK_A)$ for $K_A=-\log\rho_A$.
+\end{lemma}
+\begin{proof}
+Differentiate $S_A=-\operatorname{Tr}\rho_A\log\rho_A$; the second term vanishes by $\operatorname{Tr}\delta\rho_A=0$.
+\end{proof}
+\begin{lemma}[Cone]
+A finite poset with least (greatest) element has contractible order complex.
+\end{lemma}
+\begin{proof}
+Every simplex can be coned by adjoining the least (greatest) element.
+\end{proof}
+\begin{lemma}[No-signaling]
+If $[\mathcal A(I),\mathcal A(J)]=0$ for incomparable $I,J$, local unitaries in $\mathcal A(I)$ leave reduced states on $\mathcal A(J)$ invariant.
+\end{lemma}
+\begin{proof}
+$\omega(u^*Bu)=\omega(B)$ for $u\in\mathcal A(I)$, $B\in\mathcal A(J)$ by commutation.
+\end{proof}
+
+\section{Conditional metric theorem}
+\begin{theorem}[Order+counting $\Rightarrow$ metric, conditional]
+Assume continuum-limit order dimension $4$, distinguishing topology, and counting density $\mu$. Then Malament reconstruction gives the conformal class and $\mu$ fixes the volume density, hence a Lorentzian metric $g_{ab}$; light cones are causal boundaries.
+\end{theorem}
+Hypotheses fail for: total orders (dimension $1$), antichains (no order), disjoint unions, and anisotropic lattices (no single metric).
+
+\section{Scaling-limit criterion}
+\begin{theorem}[Conditional Lorentz emergence]
+Assume a Buchholz--Verch scaling limit exists as an AQFT net satisfying locality, spectrum condition, and BW geometric modular action for wedges/diamonds. Then the limit is Poincaré covariant (double cover $SL(2,\mathbb C)$ on spinor sectors), with PCT and spin-statistics from modular theory.
+\end{theorem}
+Counterexamples: anisotropic Dirac velocities $v_x\ne v_y$ (no single light cone), Lifshitz $z\ne1$ (no Lorentz), thermal baths (preferred frame). The XX model verifies the hypotheses (Part~V); general interacting verification is open.
+
+\section{Persistence plateau lemma}
+\begin{lemma}[Nerve stability, conditional]
+If thickened-antichain stars attach along contractible intersections, homology is unchanged under thickening (nerve theorem + elementary expansions).
+\end{lemma}
+Raw star intersections in random causets are *not* contractible ($b_1\approx1$ persists), so the correct form uses persistence stability: $\varepsilon$-dense samples have diagrams within $2\varepsilon$ bottleneck distance. Given a continuum slice limit, the plateau is a theorem (Part~VI).
+
+\section{Entropy-equilibrium theorem}
+Under Jacobson hypotheses ($\delta Q=TdS$, $S=\eta A$ on all local horizons), Einstein's equation follows with $\eta$ as entropy density (Part~VII). Faulkner's holographic version gives linearized equations from ball first laws assuming Ryu--Takayanagi. The coefficient $\eta$ is not derived by these theorems; it is microphysical input measured in Part~VII.
+
+\section{Counterexamples (necessity of hypotheses)}
+\begin{itemize}
+\item Face poset of $S^2\vee S^3$: homology in degrees $2,3$; no single dimension. Purity/homogeneity are necessary.
+\item Total order: contractible complex, relation fraction $1$; dimension estimators degenerate.
+\item Anisotropic lattice fermions: distinct directional velocities; no emergent Lorentz cone.
+\item Hasse-diagram graphs: small-world (distance correlation $\approx0.33$ with proper time); slice graphs are required instead.
+\item Global cover min-cut: bottleneck fluctuations dominate (slope $\approx0.4$); surface-specific cuts are required.
+\end{itemize}
+
+\section{Conclusion}
+CMG's theorems are conditional in exactly stated ways. Each hypothesis is either proven in a model (free fields), assumed from a named external theorem (Malament, stability, Bethe ansatz), or measured numerically (homogeneity, plateau, coefficients). No step is hidden.
+
+\section{Hypothesis verification matrix}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+Hypothesis & XX model & $\pi$-flux & XXZ \\
+\midrule
+Locality & exact (lattice) & exact & exact (ED) \\
+Spectrum & positive (free) & positive & positive (ED) \\
+BW geometric flow & verified $1.008$ & slope linear near cut & via Bethe $v$ \\
+Lorentz cone & \(v_F=2\) rescaled & isotropic \(v\to2\) & \(v(\Delta)\) Bethe \\
+\bottomrule
+\end{tabular}
+\caption{Scaling-limit hypotheses by model. XX: analytic + numeric; \(\pi\)-flux: numeric; XXZ: Bethe input + twist checks.}
+\end{table}
+
+\section{Counterexamples in detail}
+\textbf{Lifshitz scaling.} Dispersion $\omega\propto k^z$ with $z\ne1$ has no Lorentz group (boosts would require $z=1$); e.g.\ $\omega=k^2$ lattice models scale to Lifshitz fixed points, not relativistic QFTs.
+\textbf{Thermal rest frame.} A heat bath at temperature $1/\beta$ selects a preferred frame via its stress tensor $T_{ab}\propto u_au_b$; global Lorentz invariance is broken to rotations, though modular flow remains geometric locally with thermal deformation (Part~V).
+\textbf{Anisotropic nonlinear dispersion.} $\omega^2=v_x^2k_x^2+v_y^2k_y^2$ alone is Lorentzian after coordinate rescaling, but $k$-dependent velocity corrections $\omega^2=v^2k^2+\alpha k^4+\dots$ with direction-dependent $\alpha$ break boosts at high energy; emergent Lorentz symmetry requires the IR fixed point where such corrections are irrelevant.
+\textbf{Non-manifold posets.} Face posets of wedged complexes, disjoint unions, and total orders satisfy A1--A4 but violate A6 homogeneity; dimension/homology conclusions fail, showing A6 is necessary.
+\textbf{Hasse graphs.} Raw cover graphs are small-world (distance correlation $0.33$ with proper time); A5 slice construction is necessary.
+
+\section{Proof status summary}
+Exact: finite modular scaling, first law, cone lemma, no-signaling. Theorem-backed conditional: metric reconstruction, slice convergence, persistence plateau, entropy-equilibrium. Numerical: BW flow, velocities, dimension, homology, coefficients (Parts~IV--VIII). Open: general interacting scaling-limit verification, intrinsic plateau proof, analytic $\eta$.
+
+\section{Formal conditional theorems}
+\begin{theorem}[Scaling-limit criterion]
+Let a lattice net have a Buchholz--Verch scaling limit satisfying locality, spectrum condition, and BW geometric modular action for wedges/diamonds. Then the limit is a Lorentz-covariant AQFT on $(M,g)$ with $SL(2,\mathbb C)$ spinor sectors.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Scaling limit gives a net over Alexandrov intervals of the limiting conformal structure (Malament + counting fixes scale). BW action identifies modular groups with boosts; spectrum + locality give Wightman/AQFT reconstruction with PCT and spin-statistics. Hypotheses are verified in free models (Part~V); necessity is shown by Lifshitz/anisotropic counterexamples.
+\end{proof}
+\begin{theorem}[Persistence plateau, conditional]
+Given a continuum slice limit and $\varepsilon$-dense samples in slice graph metric, bars of length $>4\varepsilon$ persist under thinning (stability theorem).
+\end{theorem}
+\begin{theorem}[Cone lemma]
+Interval order complexes are contractible.
+\end{theorem}
+\begin{proof}
+Least/greatest elements cone every simplex.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bv} Buchholz, Verch, Scaling algebras and scaling limits (2001).
+\bibitem{bw} Bisognano, Wichmann (1975/76).
+\bibitem{malament} Malament (1977).
+\bibitem{jac95} Jacobson (1995).
+\bibitem{fghm} Faulkner et al. (2014).
+\bibitem{cseh} Cohen-Steiner, Edelsbrunner, Harer (2007).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,161 @@
+\documentclass[12pt,a4paper]{article}
+\input{cmg_preamble}
+\title{Causal Modular Geometry, Part I:\\ Proven Ingredients}
+\author{Seer09}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+This opening part collects the established mathematical results on which Causal Modular Geometry rests, stated precisely enough to be used without appeal to folklore: Tomita--Takesaki modular theory and the KMS condition, the Bisognano--Wichmann theorem and Unruh temperature, Malament reconstruction and causal-set kinematics, Jacobson's thermodynamic derivation of Einstein's equation and the Faulkner et al.\ linearized holographic version, persistence stability, and the Hammersley--Ulam--KPZ theory of longest chains. Each result is stated with hypotheses, followed by the exact way CMG uses it and the ways in which hypotheses can fail.
+\end{abstract}
+\tableofcontents
+
+\section{Modular theory and the KMS condition}
+Let $\mathcal M$ be a von Neumann algebra in standard form on $\mathcal H$ with cyclic separating vector $\Omega$ and state $\omega(\cdot)=\langle\Omega,\cdot\,\Omega\rangle$. Tomita--Takesaki theory provides a positive self-adjoint modular operator $\Delta_\omega$ and antiunitary modular conjugation $J$ such that the modular automorphism group is $\sigma_t^\omega(A)=\Delta_\omega^{it}A\Delta_\omega^{-it}$, and $J\mathcal M J=\mathcal M'$. The state satisfies the KMS condition at inverse temperature $-1$ with respect to $\sigma^\omega$ (sign conventions vary): correlation functions $F(t)=\omega(A\sigma_t(B))$ extend analytically to the strip $0<\operatorname{Im}t<1$ with boundary relation $F(t+i)=\omega(\sigma_t(B)A)$.
+
+For a finite-dimensional Gibbs state $\rho_\beta=e^{-\beta H}/Z$ this becomes elementary and exact. With material flow $\alpha_s(A)=e^{isH}Ae^{-isH}$,
+\begin{equation}
+\sigma_\lambda(A)=\rho_\beta^{i\lambda}A\rho_\beta^{-i\lambda}
+=e^{-i\beta\lambda H}Ae^{i\beta\lambda H}=\alpha_{-\beta\lambda}(A).
+\label{eq:modscale}
+\end{equation}
+Thus dimensionless modular time $\lambda$ and laboratory time $s$ differ by the local exchange rate $\beta=1/T$. In infinite-dimensional local algebras (type III), $\rho_A$ does not exist as a trace-class operator; $\Delta_\omega$ and relative entropy replace density matrices and von Neumann entropy. The entanglement/modular Hamiltonian is then formal, $K_A=-\log\Delta$ in the relative sense, and only relative entropies are finite. CMG uses $\sigma^\omega$ and relative entropy throughout, never assuming a finite local Hilbert-space factorization in the continuum.
+
+The first law of entanglement is the derivative of relative entropy: for a smooth variation $\delta\rho_A$,
+\begin{equation}
+\delta S_A=\operatorname{Tr}(\delta\rho_A K_A)=\delta\langle K_A\rangle,
+\end{equation}
+whenever the quantities are defined (finite dimensions, or renormalized relative entropy in QFT). Under local equilibrium $K_A\simeq\beta(H_A-F)$ this is Clausius' relation $\delta S_A=\delta Q/T$. Numerically, on an 8-qubit transverse-field Ising chain, $dS_A/d\beta=-1.4431600922$ vs $\operatorname{Tr}((d\rho_A/d\beta)K_A)=-1.4431601050$ (relative error $8.9\times10^{-9}$).
+
+\section{Bisognano--Wichmann and Unruh temperature}
+For the vacuum of a Wightman QFT restricted to the right Rindler wedge $W_R=\{x>x^0\}$ (in $1+1$D; analogous in higher dimensions), the Bisognano--Wichmann theorem states that the modular group acts geometrically as Lorentz boosts preserving $W_R$, and $J$ implements PCT. Corollaries: (i) the wedge vacuum is a KMS state at inverse temperature $2\pi$ with respect to boost parameter; (ii) a uniformly accelerated observer with proper acceleration $a$ sees temperature
+\begin{equation}
+T_U=\frac{\hbar a}{2\pi c k_B}.
+\end{equation}
+The theorem requires Wightman axioms/hypoellipticity assumptions; it is not a statement about arbitrary lattice models. CMG uses it as the continuum target: a lattice scaling limit is relativistic only if its wedge modular flows converge to boosts (Paper~V tests this numerically in free models).
+
+Related structure used later: for a spherical region in a CFT vacuum, Casini--Huerta--Myers showed the modular Hamiltonian is local,
+\begin{equation}
+K_{\rm ball}=2\pi\int_{|\mathbf x|<R}\frac{R^2-r^2}{2R}\,T_{00}(\mathbf x)\,d^{d-1}x+\text{const},
+\end{equation}
+defining a local inverse-temperature profile $\beta(\mathbf x)$ vanishing at the entangling surface. For intervals in $1+1$D CFTs and their thermal deformations, analogous explicit weights hold and are tested in Paper~V.
+
+\section{Malament reconstruction and causal sets}
+Malament's theorem: in a distinguishing spacetime, the causal order determines the conformal metric uniquely, and the Alexandrov topology coincides with manifold topology. Causal-set kinematics (Bombelli--Lee--Meyer--Sorkin) adds counting: for a Poisson sprinkling at density $\rho$, the number $N(I)$ of elements in an Alexandrov interval $I(p,q)$ estimates its volume, $N\approx\rho V$, with $V=\pi\tau^4/24$ in 4D ($\tau$ = proper time). Longest-chain length in $I$ estimates $\tau$ in tick units. Dimension estimators (Myrheim--Meyer relation fraction, longest-chain scaling, midpoint estimators) invert these statistics; they are proven for sprinklings into known spacetimes and used intrinsically here only through their scaling limits.
+
+Hypotheses matter: without distinguishing/continuum-limit assumptions, a poset need not approximate any spacetime (counterexamples: disjoint unions, face posets of arbitrary complexes, anisotropic lattices). CMG therefore states manifold-likeness as explicit hypotheses (homogeneity, estimator consistency), not as consequences of finiteness.
+
+\section{Jacobson and Faulkner: gravity from entropy}
+Jacobson (1995) assumes $\delta Q=T\,dS$ with $S=\eta A$ on all local Rindler horizons, $T=\kappa/2\pi$, $\delta Q$ the heat flux seen by accelerated observers. Raychaudhuri focusing relates $\delta A$ to Ricci curvature; equality for all null directions yields
+\[
+R_{ab}-\tfrac12Rg_{ab}+\Lambda g_{ab}=\frac{2\pi}{\eta}T_{ab},
+\]
+with $\Lambda$ an integration constant. $\eta=1/(4G)$ recovers Einstein's equation; $\eta$ itself is the entropy density, a microphysical input (Paper~VII). Jacobson's entanglement-equilibrium version (2016) shows stationarity of vacuum entanglement at fixed volume is equivalent to the Einstein equation at first order for conformal fields (nonconformal case modulo a stated conjecture).
+
+Faulkner--Guica--Hartman--Myers--Van Raamsdonk (2014) prove the holographic linearized version: in a CFT with semiclassical dual, the first law for all ball regions is equivalent to linearized Einstein equations about AdS (with Ryu--Takayanagi $S=A/(4G_N)$), or the corresponding higher-curvature equations for Wald functionals. These are conditional derivations---they assume the area law whose coefficient Paper~VII investigates---not independent proofs of quantum gravity.
+
+\section{Persistence stability}
+For tame functions, Cohen-Steiner--Edelsbrunner--Harer stability bounds diagram distance by function perturbation: $d_{\rm bottle}\le2\|f-g\|_\infty$. For distance-to-sample functions, thinning a sample to Hausdorff distance $\varepsilon$ preserves bars longer than $4\varepsilon$ in the worst case. CMG uses the persistence form of the homology plateau (Paper~VI): long bars are stable under thinning/jitter in practice well beyond worst-case bounds, quantified by measured Hausdorff quantiles and bottleneck distances.
+
+\section{Longest chains, Hammersley process, and KPZ universality}
+Longest increasing subsequences (Ulam's problem) have length $2\sqrt N$ for random permutations, with $N^{1/6}$ Tracy--Widom (GUE) fluctuations in 1+1D directed last-passage percolation. The Hammersley process and KPZ equation give fluctuation exponent $\beta=1/3$ and Tracy--Widom shape statistics in $1+1$ dimensions. In higher spatial dimensions the longest-chain (causal-set height) problem is directed last-passage percolation in $d+1$ dimensions, whose fluctuation exponents decrease with dimension and are not fully settled analytically; our measurements (Part~VIII) find TW-like skewness ($\approx0.22$--$0.26$) in 2D/3D/4D geometries and $\beta\approx0.31$--$0.35$ in 1+1D ensemble tests. Height-field correlations (length $2$--$5\ell$) are the missing analytic input for entropy-density integrals.
+
+\section{Summary of hypotheses and failure modes}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Ingredient & Key hypothesis & Failure mode \\
+\midrule
+Modular/KMS & faithful state, standard form & type-III technicalities \\
+Bisognano--Wichmann & Wightman QFT, wedge duality & lattice models need scaling limit \\
+Malament & distinguishing spacetime & non-manifold posets \\
+Jacobson & $\delta Q=TdS$, $S=\eta A$ local & \(\eta\) microphysics unknown \\
+Stability & tameness, \(\varepsilon\)-density & worst-case bounds loose \\
+Longest chains & Poisson sprinkling & finite-size/log corrections \\
+\bottomrule
+\end{tabular}
+\caption{Proven ingredients, hypotheses, and failure modes.}
+\end{table}
+
+\section{Conclusion}
+Each ingredient is used in CMG only within its stated hypotheses. The conditional theorems of Part~II assemble them; the numerical parts test whether the hypotheses hold in causal-set and lattice models. Where hypotheses fail (raw Hasse graphs, good-cover contractibility, global min-cut entropy), we record the failure explicitly rather than assuming the conclusion.
+
+\section{Derivation details}
+
+\subsection{Modular scaling and KMS}
+For a faithful state $\omega$ with modular operator $\Delta$, the modular group $\sigma_t(A)=\Delta^{it}A\Delta^{-it}$ satisfies $\omega(A\sigma_t(B))$ analytic in $0<\operatorname{Im}t<1$ with boundary value $\omega(\sigma_t(B)A)$: the KMS condition at inverse temperature $-1$ for $\sigma$ (sign conventions vary). For Gibbs $\rho_\beta=e^{-\beta H}/Z$, $\rho_\beta^{i\lambda}=e^{-i\beta\lambda H}$ (up to normalization), giving $\sigma_\lambda=\alpha_{-\beta\lambda}$ exactly. In type-III local algebras $\log\rho_A$ is replaced by the relative modular operator; only relative entropies are finite. The entanglement first law follows by differentiating $S_A=-\operatorname{Tr}\rho_A\log\rho_A$: the term $\operatorname{Tr}(\rho_A\rho_A^{-1}\delta\rho_A)=\operatorname{Tr}\delta\rho_A=0$.
+
+\subsection{Bisognano--Wichmann consequences}
+Wedge modular flow being boosts implies: (i) wedge vacuum is KMS at temperature $1/2\pi$ w.r.t.\ boost parameter; (ii) uniformly accelerated detectors thermalize at $T_U=a/2\pi$ ($\hbar=c=k_B=1$); (iii) PCT $J$ exchanges wedge and complement. For balls in CFTs, conformal mapping to Rindler/hyperbolic space gives the local weight $2\pi(R^2-r^2)/(2R)$ (Casini--Huerta--Myers). These are the continuum targets verified numerically in Part~V.
+
+\subsection{Malament and counting}
+Malament: causal order determines conformal class $[g]$ and topology (Alexandrov). Counting density $\mu$ (events per coordinate volume) fixes $\Omega$ in $g=\Omega^2\tilde g$ via $\sqrt{-g}=\Omega^4\sqrt{-\tilde g}=\mu$. Interval counts estimate volumes: simulation (2D, 250 pairs) gives $\operatorname{corr}(\tau,\sqrt{N_I})=0.9976$, $\operatorname{corr}(\tau,L_{\rm chain})=0.9838$, $\langle N_I/\mathbb E N_I\rangle=1.024\pm0.040$.
+
+\subsection{Jacobson derivation outline}
+Local Rindler horizons: heat flux $\delta Q=\int T_{ab}\chi^ad\Sigma^b$, $T=\kappa/2\pi$, $S=\eta A$. Raychaudhuri at equilibrium kills $\theta^2,\sigma^2$ terms at first order, leaving $\delta A\propto-\int R_{ab}k^ak^b$. Clausius for all horizons forces $R_{ab}k^ak^b=(2\pi/\eta)T_{ab}k^ak^b$ for all null $k$; the algebraic lemma (symmetric tensor determined by null values up to metric term) plus Bianchi/conservation gives Einstein's equation with cosmological constant as integration constant. Faulkner et al.\ prove the linearized holographic analogue.
+
+\section{Extended numerical tables}
+
+\begin{table}[htbp]
+\centering
+{\small
+\begin{tabular}{llll}
+\toprule
+Test & Setting & Outcome & Phase \\
+\midrule
+Modular scaling identity & random observable, 5-qubit TFIM & error \(3.4\times10^{-13}\) & checks \\
+Entanglement first law & 8-qubit TFIM, \(\beta=0.75\) & rel.\ err \(8.9\times10^{-9}\) & checks \\
+\(K_A\) Pauli locality & thermal TFIM, diam.\(\ge2\) & \(<0.005\%\) each & checks \\
+Lieb--Robinson front & TFIM \(N=8\) & front velocity \(\approx2\) sites/unit & checks \\
+Causal interval counts & 2D, 250 pairs & \(1.024\pm0.040\) & checks \\
+Slice spectrum & \(L=3,4\) multi-seed & \(1.81\)--\(1.86\) & 2 \\
+\bottomrule
+\end{tabular}}
+\caption{Finite-model checks (exact identities and lattice numerics).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+Dimension & Estimator & Result & Phase \\
+\midrule
+2D & Ulam intercept & 1.997 & 27 \\
+3D & wide-range fit & 3.141 & 2 \\
+4D & log-corrected & \(\alpha=0.302\) & 5 \\
+Holdout 2D/3D & narrow fits & 1.708 / 2.775 (biased) & 26 \\
+4D relation fraction & fresh seeds & \(\approx0.101\) & 26 \\
+\bottomrule
+\end{tabular}
+\caption{Dimension estimators including holdout diagnostics.}
+\end{table}
+
+\section{Formal statements}
+\begin{definition}[Causal poset, interval, height]
+A causal set is a locally finite poset $(\mathcal P,\prec)$. The interval $[a,b]=\{p:a\preceq p\preceq b\}$; its open interior is $(a,b)$. The height $h(p)$ is the maximum size of a chain ending at $p$. The order complex $\Delta(\mathcal P)$ has simplices = finite chains.
+\end{definition}
+\begin{theorem}[Malament]
+For a distinguishing spacetime $(M,g)$ of dimension $\ge2$, causal order determines the conformal class $[g]$ and manifold topology (Alexandrov topology).
+\end{theorem}
+\begin{theorem}[Bisognano--Wichmann]
+In Wightman QFT, for a Rindler wedge $W$, $\Delta_W^{it}$ implements boosts preserving $W$ and $J_W$ implements PCT.
+\end{theorem}
+\begin{theorem}[Stability]
+For tame functions $f,g$ on a triangulable space,
+\[
+d_{\rm bottle}(\mathrm{Dgm}(f),\mathrm{Dgm}(g))\le2\|f-g\|_\infty .
+\]
+\end{theorem}
+
+\begin{thebibliography}{9}
+\bibitem{bw} Bisognano, Wichmann, \emph{Nuovo Cimento A} (1975); \emph{J. Math. Phys.} (1976).
+\bibitem{malament} Malament, \emph{J. Math. Phys.} (1977).
+\bibitem{blms} Bombelli, Lee, Meyer, Sorkin, Space-time as a causal set, \emph{Phys. Rev. Lett.} (1987).
+\bibitem{jac95} Jacobson, \emph{Phys. Rev. Lett.} (1995).
+\bibitem{jac16} Jacobson, \emph{Phys. Rev. Lett.} (2016).
+\bibitem{fghm} Faulkner et al., \emph{JHEP} (2014).
+\bibitem{cseh} Cohen-Steiner, Edelsbrunner, Harer, \emph{Discrete Comput. Geom.} (2007).
+\bibitem{ks} Kesten, in \emph{Probability on Discrete Structures} (Springer, 2004).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,86 @@
+\documentclass[12pt,a4paper]{article}
+\input{cmg_preamble}
+\title{Causal Modular Geometry, Part VIII:\\ The Height Field: Correlations and KPZ Fluctuations}
+\author{Seer09}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+The longest-chain height field $h(p)$ is the central microscopic object behind CMG density, layering, and entropy counting. We characterize it across geometries: residual correlations over $2$--$5\,\ell_0$, Tracy--Widom-like skewness $\approx0.22$--$0.26$, layer thickness $\approx0.48\,\ell_0$ with link $\Delta t\approx1.39\,\ell_0$, and ensemble growth exponent $\beta\approx0.31$--$0.35$ in 1+1D consistent with KPZ $1/3$. In higher dimensions exponents are inconclusive at accessible sizes. These measured statistics are precisely the input required by analytic Palm integrals for $\eta$ (Paper~VII).
+\end{abstract}
+
+\section{Height field definition and shape}
+For a sprinkling in a continuum region, $h(p)$ is the longest chain ending at $p$. Shape theorems (Hammersley/Bollob\'as) give $h(p)\approx\kappa\rho^{1/d}\tau(p)$ with $\kappa\approx1.35$ (flat, typical points), $\approx1.27$ (diamond slope fit), and extreme-value prefactors near $2$ for interval endpoints. Residuals $r_p=h(p)-\kappa\rho^{1/d}\tau(p)$ have std $\approx0.60$ (flat) and $0.73$ (diamond) height units.
+
+\section{Correlations}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Separation \(/\ell_0\) & Flat corr. & Diamond corr. \\
+\midrule
+\(<1\) & 0.406 & 0.733 \\
+1--2 & 0.281 & 0.483 \\
+2--3 & 0.158 & 0.307 \\
+3--5 & 0.050 & 0.160 \\
+5--8 & $-0.052$ & 0.001 \\
+\bottomrule
+\end{tabular}
+\caption{Height-residual correlations (Phases 38, 40).}
+\end{table}
+Correlation lengths are $\approx2$--$3\,\ell_0$ (flat) and $\approx3$--$5\,\ell_0$ (diamond). Local density around layer points is unenhanced ($70.5$ vs $71.2$ neighbours within $2\ell_0$ for layer vs shell points): chain threading is a property of the height functional, not of point clustering.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_heightcorr.pdf}
+\caption{Height-residual correlations by geometry.}
+\end{figure}
+
+\section{Conditional height differences}
+For comparable pairs, $\langle\Delta h\rangle\approx\kappa\Delta\tau_{\rm vertex}+0.25$ (diamond, all $\Delta\tau_{pq}$ bins) and $\Delta h$ is governed by $\Delta t$ in flat geometry. $P(\Delta h=1\mid\text{comparable},\Delta\tau/\ell\in[0.5,1))$ is $0.308$ (flat) vs independent-Gaussian estimate $0.444$; conditioned on empty interval $m=0$, $P(\Delta h=1)$ is $13.9\%$ overall, falling $0.263\to0.069$ as $\Delta\tau_{pq}/\ell$ grows $0$--$0.5\to1$--$2$. $\Delta h=1$ implies $m=0$ exactly; side chains dominate otherwise.
+
+\section{Fluctuation scaling}
+Spatial residuals in the 3+1D flat box saturate (std $0.45\to0.66$ over $t=0$--$12$) under periodic confinement. Ensemble point-to-point fluctuations in 1+1D ($300$ seeds, $T\le20$, BIT-accelerated) give growth exponent $\beta=0.305$ ($T\ge4$) to $0.352$ ($T\ge2$), consistent with KPZ $1/3$; skewness is mostly positive ($0.1$--$0.5$), consistent with Tracy--Widom within noise. The 2+1D ensemble is inconclusive at accessible sizes (fit $\beta\approx0.68$ with large seed noise at small heights).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_kpz.pdf}
+\caption{Ensemble height fluctuations vs \(T\) (Phase 50 data).}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+\(T\) & mean \(H\) & std & skew \\
+\midrule
+2 & 13.80 & 1.396 & 0.366 \\
+4 & 27.64 & 1.967 & 0.385 \\
+6 & 41.30 & 2.145 & 0.106 \\
+8 & 55.48 & 2.602 & 0.210 \\
+10 & 69.37 & 2.530 & 0.245 \\
+12 & 83.27 & 2.853 & 0.526 \\
+16 & 111.50 & 3.065 & 0.144 \\
+20 & 139.38 & 3.118 & $-0.019$ \\
+\bottomrule
+\end{tabular}
+\caption{1+1D ensemble fluctuations (Phase 50).}
+\end{table}
+
+\section{Role in the \(\eta\) integral}
+Palm evaluations require exactly these statistics: void probability (exact for Poisson), $P(\Delta h=1\mid m=0,\Delta t,|\Delta\mathbf x|)$ (measured, Phase 73), and height correlations (measured here). With them, flat Palm estimates land within $\approx6$--$15\%$ of direct counting; diamond Palm requires additionally the layer-density factor from fluctuation-thickened level sets. A first-principles derivation from directed last-passage percolation (KPZ fixed point) is the remaining analytic step.
+
+\section{Formal statements}
+\begin{definition}[Height field]
+$h(p)=\max\{|C|:C\text{ chain ending at }p\}$. Residuals $r_p=h(p)-\kappa\rho^{1/d}\tau(p)$ with $\kappa$ from regression; correlations $\operatorname{corr}(r_p,r_q)$ binned by separation $|\mathbf x_p-\mathbf x_q|/\ell_0$.
+\end{definition}
+\begin{conjecture}[KPZ class, 1+1D]
+Point-to-point height fluctuations scale as $T^{1/3}$ with Tracy--Widom GUE statistics (skewness $0.224$). Ensemble data: exponent $0.31$--$0.35$, skewness $\approx0.22$--$0.26$ in both geometries (finite-size).
+\end{conjecture}
+
+\begin{thebibliography}{9}
+\bibitem{ks} Kesten (2004) [first/last passage percolation].
+\bibitem{kpz} Kardar, Parisi, Zhang, \emph{Phys. Rev. Lett.} (1986).
+\bibitem{tw} Tracy, Widom, Level-spacing distributions (1994).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,233 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\linespread{1.3}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\title{Causal Modular Geometry III: Entropy Density,\\ Height Fields, and Fluctuation Universality}
+\author{Seer09}
+\date{\today}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study microscopic entropy density in Causal Modular Geometry. Surface-specific cuts in stacked-slice graphs obey area laws, while total cover-link and global min-cut prescriptions fail (volume law / bottleneck noise) and are rejected. Height-1 causet links give a converged coefficient $\approx2.0$ per interface (diamond) and $\approx1.42$ (flat) in units of $A/\ell_0^2$, density-invariant within $\sim25\%$. Spin-puncture counting gives $\eta(\gamma)=0.0685168/\gamma$ in nats/$\ell_P^2$ for the independent-puncture ensemble, hence $\gamma_*=0.274067$ at $\eta=1/4$. Palm-integral evaluations are shown to fail by identified factors (shell-volume formula, height conditioning, longest-chain selection bias); with correct volumes and joint conditioning they land within $\approx15$--$30\%$ of direct counting. Height-field fluctuations are Tracy--Widom-like (skewness $\approx0.22$--$0.26$) with KPZ-consistent growth exponent $\beta\approx0.31$--$0.35$ in 1+1D. The remaining analytic input for $\eta$ is the joint longest-chain height-field distribution.
+\end{abstract}
+
+\section{Entropy from equilibrium}
+Jacobson's derivation assumes $\delta Q=T\,dS$ with $S=\eta A$ on local Rindler horizons, yielding $R_{ab}-\frac12Rg_{ab}+\Lambda g_{ab}=(2\pi/\eta)T_{ab}$. The microscopic question is the value of $\eta$. In CMG, $\eta$ is counting density: boundary links per unit area times entropy per link.
+
+\section{Direct counting}
+Height-1 links are comparable pairs $(p,q)$ with $h(q)=h(p)+1$ ($h$ = longest-chain height). Measured coefficients per interface (units $A/\ell_0^2$):
+\begin{itemize}
+\item Diamond geometry: $1.93$--$2.03$ (converged at $r/\ell_0\approx4.9$ across seeds/$T$; cutoff-converged by $4\ell_0$).
+\item Flat periodic geometry: $\approx1.42$; per proper-time thickness $\approx2.3$ in both geometries at matched radii.
+\item Total cover links are dominated by $\Delta h=2$--$4$ jumps (only $13.6\%$ have $\Delta h=1$): per-interface cover coefficient $\approx42$--$57$, rejected as an entropy rule. Height-1 links are the canonical per-interface carriers.
+\item Global past$\to$future min-cut scales sublinearly (slope $0.40$) and is rejected; surface-specific stacked min-cuts scale linearly and equal crossing counts in all checks.
+\end{itemize}
+Density scaling (flat box, $N=7500$--$30000$ at fixed physical geometry) leaves the coefficient invariant within $\sim25\%$.
+
+\section{Spin-puncture counting}
+Punctures of spin $j$ with degeneracy $2j+1$ and area $a_j=8\pi\gamma\ell_P^2\sqrt{j(j+1)}$, maximized at fixed area, give $p_j\propto(2j+1)e^{-\lambda a_j}$ and $\eta=\lambda+(\ln Z)/\langle a\rangle$ (maximized over $\lambda$). Numerically $\eta(\gamma)=0.0685168/\gamma$ (nats/$\ell_P^2$) for the independent-puncture ensemble, so $\eta=1/4$ gives $\gamma_*=0.274067$ (dominant spins $j=\tfrac12,1,\tfrac32$ with probabilities $0.450,0.263,0.143$). The $j=\tfrac12$-only truncation gives $\gamma=\ln2/(\pi\sqrt3)=0.127384$. Ensemble dependence is the known LQG subtlety; predicting $G$ requires independently fixing $\gamma$ (or $\ell_0$). With height-1 links carrying $s_1=k_B\ln2$ and $C_1\simeq2.0$: $G\approx0.180\,c^3\ell_0^2/\hbar$, i.e.\ $\ell_0\approx2.35\,\ell_P$.
+
+\section{Palm attempts and their failure decomposition}\label{sec:palm}
+Palm integrals over relative separations were evaluated with (i) Gaussian independent height noise, (ii) empirical conditional tables $P(\Delta h=1\mid\Delta\tau_{pq})$, $P(\Delta h=1\mid\Delta t,|\Delta\mathbf x|)$ (step/linear/log-linear interpolation), and (iii) $m=|I(p,q)|$-factorized form (void $\times$ empirical $P(\Delta h=1\mid m=0,\Delta t,|\Delta\mathbf x|)$). Results: flat $1.53$ per layer ($m=0$ factorization, vs direct $1.42$); diamond two-shell $0.83$--$1.08$ after volume correction (vs $1.93$). Failures decompose into: hyperboloid shell-volume formula (factor $\approx6.3$), $\Delta h=1$ conditioning on longest-chain layer membership ($\approx2.9\times$), layer density vs $\tau$-shell count ($\approx2.2\times$), and partners/crossing factors. Height is a global longest-chain functional: $\Delta h=1$ implies $m=0$ exactly, but only $13.9\%$ of $m=0$ comparable pairs have $\Delta h=1$ (side chains dominate).
+
+\section{Height-field statistics}
+Height residuals $h-\kappa\rho^{1/4}\tau$ ($\kappa\approx1.35$ flat, $1.27$ diamond) have std $\approx0.60$--$0.74$ height units and correlations decaying over $2$--$5\,\ell$ ($0.41$--$0.73$ at $<1\ell$). Skewness $\approx0.22$--$0.26$ in both geometries is close to Tracy--Widom GUE ($0.224$). Ensemble point-to-point fluctuations in 1+1D grow with exponent $\beta=0.31$--$0.35$ (300 seeds, $T\le20$), consistent with KPZ $1/3$; 2+1D is inconclusive at accessible sizes. Layer $t$-widths ($\approx0.48\,\ell$) and link separations ($\Delta t\approx1.39\,\ell$, $\Delta\tau\approx0.77\,\ell$) quantify fluctuation thickening beyond sharp-layer approximations.
+
+\section{Conclusion}
+The microscopic entropy density is now pinned numerically to rule-dependent values ($C_1\approx1.4$--$2.0$ per interface in $\ell_0$ units) with the analytic evaluation reduced to one precise input: the joint longest-chain height-field distribution. Direct counting remains the reliable evaluation route.
+
+\section{Extended derivations}
+
+\subsection{Jacobson derivation (sketch)}
+On a local Rindler horizon with surface gravity $\kappa$, Unruh temperature $T=\kappa/2\pi$ and entropy $S=\eta A$ give $\delta Q=T\delta S$. Heat flux $\delta Q=\int_H T_{ab}\chi^a\,d\Sigma^b$ and Raychaudhuri focusing relate $\delta A$ to $\int R_{ab}k^ak^b$ for null generators $k^a$. Equality for all local horizons forces $R_{ab}k^ak^b=(2\pi/\eta)T_{ab}k^ak^b$ for all null $k$, hence $R_{ab}-\frac12Rg_{ab}+\Lambda g_{ab}=(2\pi/\eta)T_{ab}$ by the tensor lemma plus Bianchi identity. With $\eta=1/(4G)$ this is Einstein's equation; $\Lambda$ is an integration constant.
+
+\subsection{Puncture saddle}
+Maximize $S/k_B=\sum_j n_j\ln(2j+1)+\ln[(\sum_jn_j)!/\prod_jn_j!]$ at fixed $A=\sum_jn_ja_j$. Lagrange conditions give $p_j=(2j+1)e^{-\lambda a_j}/Z$ and $S/k_B=\lambda A+N\ln Z$, so $\eta=\lambda+(\ln Z)/\langle a\rangle$ (nats per area), maximized over $\lambda$. Numerically $\eta(\gamma)=0.0685168/\gamma$ in nats/$\ell_P^2$ for $a_j=8\pi\gamma\ell_P^2\sqrt{j(j+1)}$, giving $\gamma_*=0.274067$ at $\eta=1/4$.
+
+\subsection{Height-1 Palm factorization}
+For height-1 links, $\Delta h=1$ implies empty interval $m=|I(p,q)|=0$ exactly, while only $13.9\%$ of $m=0$ comparable pairs have $\Delta h=1$ (side chains dominate). The Palm integrand therefore factorizes as comparability $\times$ void $\times$ $P(\Delta h=1\mid m=0,\Delta t,|\Delta\mathbf x|)$, with void $=\exp(-\rho\pi\Delta\tau^4/24)$ exact for Poisson processes. Evaluated with measured conditional tables this gives $1.53$ per layer (flat) vs direct $1.42$.
+
+\section{Numerical compendium}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figs/fig_palm.pdf}
+\caption{Palm estimates vs direct counting (horizontal reference values in text).}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_heightcorr.pdf}
+\caption{Height-residual correlations vs separation (flat: Phase 38; diamond: Phase 40).}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_kpz.pdf}
+\caption{Ensemble height fluctuations vs $T$ (1+1D, 300 seeds; Phase 50 log-log data in table).}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+Geometry & \(r/\ell_0\) & coeff./interface & Phase \\
+\midrule
+Diamond \(T=9\) & 4.91 & 1.93--2.03 & 21, 69 \\
+Diamond \(T=12\) & 4.91 & 1.95--2.03 & 21 \\
+Flat box & 2.05--5.11 & 1.29--1.58 & 23 \\
+Flat box (density) & 3--4 & 1.27--1.86 & 25 \\
+\bottomrule
+\end{tabular}
+\caption{Height-1 boundary coefficients (selected rows).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+$T$ & mean \(H\) & std & skew \\
+\midrule
+2 & 13.80 & 1.396 & 0.366 \\
+4 & 27.64 & 1.967 & 0.385 \\
+6 & 41.30 & 2.145 & 0.106 \\
+8 & 55.48 & 2.602 & 0.210 \\
+10 & 69.37 & 2.530 & 0.245 \\
+12 & 83.27 & 2.853 & 0.526 \\
+16 & 111.50 & 3.065 & 0.144 \\
+20 & 139.38 & 3.118 & $-0.019$ \\
+\bottomrule
+\end{tabular}
+\caption{Ensemble point-to-point height fluctuations (1+1D, 300 seeds/power-law fit \(\beta=0.31\)--\(0.35\)).}
+\end{table}
+
+\appendix
+\section{Script compendium (Paper III)}
+Key scripts:
+\begin{itemize}
+\item \texttt{phase\_eta.py} (puncture saddle);
+\item \texttt{phase7\_slice\_mincut.py}, \texttt{phase7\_dh.py} (surface cuts, \(\Delta h\) scaling);
+\item \texttt{phase19\_links.py}--\texttt{phase25\_density.py} (height-1 coefficients);
+\item \texttt{phase34\_layers.py}, \texttt{phase35\_heightfluct.py} (layer fluctuations);
+\item \texttt{phase36\_palm.py}--\texttt{phase58\_palm\_diamond2.py} (Palm attempts);
+\item \texttt{phase38\_heightcorr.py}, \texttt{phase40\_diamondcorr.py} (correlations);
+\item \texttt{phase45\_cover.py}, \texttt{phase46\_cover\_interface.py} (cover counting);
+\item \texttt{phase47\_skew.py}--\texttt{phase51\_kpz2p1.py} (KPZ statistics);
+\item \texttt{phase52\_palm\_dt.py}--\texttt{phase57\_palm\_interp.py} (joint-conditioned Palm);
+\item \texttt{phase59\_intermediates.py} (\(m=0\) analysis);
+\item \texttt{phase67\_gaps13.py}, \texttt{phase68\_correction.py} (volume correction);
+\item \texttt{phase70\_synthheight.py}, \texttt{phase71\_synth\_scan.py} (synthetic fields).
+\end{itemize}
+
+\section{Numerical compendia}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+Geometry & \(r/\ell_0\) & coeff./interface & Phase \\
+\midrule
+Diamond \(T=9\) seed 8600 & 2.45 / 3.68 / 4.91 / 6.13 & 1.51 / 2.02 / 1.93 / 0.21 & 21 \\
+Diamond \(T=9\) seed 8601 & 2.45 / 3.68 / 4.91 / 6.13 & 1.54 / 1.77 / 2.03 / 0.60 & 21 \\
+Diamond \(T=12\) seed 8600 & 2.45 / 3.68 / 4.91 / 6.13 & 2.22 / 2.00 / 1.95 / 0.61 & 21 \\
+Diamond \(T=12\) seed 8601 & 2.45 / 3.68 / 4.91 / 6.13 & 1.30 / 2.71 / 2.03 / 0.66 & 21 \\
+Flat seed 8600 & 2.05 / 3.07 / 4.09 / 5.11 & 1.71 / 1.76 / 1.36 / 1.33 & 23 \\
+Flat seed 8601 & 2.05 / 3.07 / 4.09 / 5.11 & 1.13 / 1.40 / 1.21 / 1.43 & 23 \\
+\bottomrule
+\end{tabular}
+\caption{Height-1 boundary coefficients. Largest-radius diamond points are truncated by layer extent.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+Method & Flat & Diamond & Phase \\
+\midrule
+Direct counting (reference) & 1.42 & 1.93--2.03 & 21--23 \\
+Gaussian independent & 2.15 & diverges & 36 \\
+Joint step-binned & 1.50 & 0.99 (corrected) & 57, 68 \\
+\(m=0\)-factorized & 1.53 & --- & 73 \\
+Synthetic Gaussian field & 2.26 & 1.39 (full slab) & 70, 67 \\
+\bottomrule
+\end{tabular}
+\caption{Palm integral variants vs direct counting (per interface).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Separation \(/\ell_0\) & Flat corr. & Diamond corr. \\
+\midrule
+\(<1\) & 0.406 & 0.733 \\
+1--2 & 0.281 & 0.483 \\
+2--3 & 0.158 & 0.307 \\
+3--5 & 0.050 & 0.160 \\
+5--8 & $-0.052$ & 0.001 \\
+\bottomrule
+\end{tabular}
+\caption{Height-residual correlations (Phases 38, 40).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+\(T\) & mean \(H\) & std & skew \\
+\midrule
+2 & 13.80 & 1.396 & 0.366 \\
+4 & 27.64 & 1.967 & 0.385 \\
+6 & 41.30 & 2.145 & 0.106 \\
+8 & 55.48 & 2.602 & 0.210 \\
+10 & 69.37 & 2.530 & 0.245 \\
+12 & 83.27 & 2.853 & 0.526 \\
+16 & 111.50 & 3.065 & 0.144 \\
+20 & 139.38 & 3.118 & $-0.019$ \\
+\bottomrule
+\end{tabular}
+\caption{Ensemble point-to-point height fluctuations, 1+1D (Phase 50; fit \(\beta=0.31\)--\(0.35\)).}
+\end{table}
+
+\appendix
+\section{Script compendium for Paper III}
+\begin{tabular}{p{5.8cm}p{10.0cm}}
+\toprule
+Script & Purpose / key result \\
+\midrule
+\texttt{phase\_eta.py} & puncture saddle \(\gamma_*=0.274067\) \\
+\texttt{phase19\_links.py} & height-1 links, diamond \\
+\texttt{phase20\_cutoff.py} & cutoff convergence \(\ge4\ell\) \\
+\texttt{phase21\_links\_large.py} & larger radii, coeff. \(\approx2.0\) \\
+\texttt{phase23\_flat4d.py} & flat-geometry coefficient \\
+\texttt{phase24\_tick.py} & \(\Delta\tau\) tick comparison \\
+\texttt{phase25\_density.py} & density scaling invariance \\
+\texttt{phase34\_layers.py} & layer thickness statistics \\
+\texttt{phase35\_heightfluct.py} & height residuals \\
+\texttt{phase36\_palm.py}--\texttt{phase58\_palm\_diamond2.py} & Palm attempts (see \S\ref{sec:palm}) \\
+\texttt{phase38\_heightcorr.py} & flat correlations \\
+\texttt{phase40\_diamondcorr.py} & diamond correlations \\
+\texttt{phase45\_cover.py} & full cover counting \\
+\texttt{phase46\_cover\_interface.py} & per-interface covers by \(\Delta h\) \\
+\texttt{phase47\_skew.py} & TW-like skewness \\
+\texttt{phase49\_kpz\_ensemble.py} / \texttt{phase50\_kpz\_fast.py} & KPZ exponent \\
+\texttt{phase59\_intermediates.py} & \(m=0\) necessity test \\
+\texttt{phase70\_synthheight.py} / \texttt{phase71\_synth\_scan.py} & synthetic-field Palm \\
+\bottomrule
+\end{tabular}
+
+\section{Full script compendium}
+\input{compendium}
+\begin{thebibliography}{9}
+\bibitem{jac95} Jacobson, Thermodynamics of spacetime: the Einstein equation of state, \emph{Phys. Rev. Lett.} \textbf{75}, 1260 (1995).
+\bibitem{jac16} Jacobson, Entanglement equilibrium and the Einstein equation, \emph{Phys. Rev. Lett.} \textbf{116}, 201101 (2016).
+\bibitem{ks} Kesten, Aspects of first passage percolation, in \emph{Probability on Discrete Structures} (Springer, 2004).
+\bibitem{bh} Bollob\'as, Riordan, The phase transition in inhomogeneous random graphs, \emph{Random Structures Algorithms} (2002) [longest-chain shape theorems].
+\end{thebibliography}
+\end{document}

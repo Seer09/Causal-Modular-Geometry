@@ -1,0 +1,239 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\linespread{1.3}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\title{Causal Modular Geometry II: Modular Flow,\\ Lorentz Emergence, and Thermal Deformation}
+\author{Seer09}
+\date{\today}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We test the modular-flow core of Causal Modular Geometry in free-field lattice models. For the half-filled XX chain we derive the scaling limit to a massless Dirac field (Riemann-sum correlator convergence, $O(1/N)$) and verify Bisognano--Wichmann geometric modular flow numerically: kernel velocity $\to\pi R$ (ratio $1.008$ at $N=3000$), wavepacket trajectories following the continuum conformal flow, and exact $\sigma/R$ scaling collapse. The finite-temperature kernel velocity matches $v_F\beta\tanh(\pi R/(v_F\beta))$ to $<0.2\%$. A $\pi$-flux Dirac lattice confirms IR Lorentz isotropy and a linear near-cut modular weight in 2+1D. For the interacting XXZ chain, periodic twist stiffness plus $S^z=1$ gap gives velocities $(1.005,1.304,1.564)$ vs Bethe ansatz $(1.000,1.299,1.571)$ for $\Delta=0,0.5,1$. We state the general scaling-limit criterion (Buchholz--Verch + BW + spectrum) and counterexamples showing its hypotheses are necessary.
+\end{abstract}
+
+\section{Scaling limit: the XX derivation}
+Modes $\phi_m(j)=\sqrt{2/(N+1)}\sin(\pi mj/(N+1))$, occupied $m\le N/2$. The Fermi-sea correlator at fixed lattice separation $r$ obeys
+\[
+C_N(r)\longrightarrow \frac1\pi\int_0^{\pi/2}\cos(kr)\,dk=\frac{\sin(\pi r/2)}{\pi r},
+\]
+measured max error $2.58\times10^{-3},1.27\times10^{-3},6.29\times10^{-4},3.13\times10^{-4},1.56\times10^{-4}$ for $N=200,\ldots,3200$. Near $k_F=\pi/2$, $\varepsilon(k)=-2\cos k$ linearizes with $v_F=2$; rescaling time gives a massless Dirac field. Gaussian Hermite-window coarse-graining makes this quantitative at operator level: modular leakage falls $0.888$ (top-hat) $\to0.637,0.291,0.199,0.158$ for $1$--$4$ modes/block, and projected dynamics tracks full mean position to $<0.1$ site.
+
+\section{Kernel velocity and wavepacket trajectories}
+For an interval of half-length $R$, continuum modular flow follows $\dot x=\pi(R^2-x^2)/R$, i.e.\ $x(\tau)=R\tanh(\operatorname{artanh}(x_0/R)-\pi\tau)$ (sign by convention). Lattice tests:
+\begin{itemize}
+\item Kernel velocity from the centre row of $K_{\rm single}$: ratio $v/(\pi R)=1.000,1.007,1.015,1.061$ for $L=40,80,120,240$ at fixed $N=1000$; at fixed $L=240$, ratios $1.061,1.017,1.008$ for $N=1000,2000,3000$ (finite-fraction effect removed).
+\item Smooth Fermi-point wavepackets ($\sigma=7$) track the continuum trajectory within $\approx8\%$ with negligible dispersion; site-delta packets split (both Fermi points) as expected.
+\item Velocity ratio collapses onto a single curve in $\sigma/R$ across $L=80,120,240$: $0.50,0.83,0.97$--$1.01$ at $\sigma/R=0.05,0.10,0.175$--$0.25$.
+\end{itemize}
+Bare nearest-neighbour bond fits to the parabolic boost weight fail quantitatively ($24$--$32\%$ residual); the derivative kernel/flow trajectory is the correct observable (operator renormalization).
+
+\section{Thermal deformation}
+At inverse temperature $\beta$, the measured kernel velocity interpolates exactly between vacuum and thermal limits:
+\[
+v(\beta)=v_F\beta\tanh\!\left(\frac{\pi R}{v_F\beta}\right),
+\]
+matching to $<0.2\%$ for all finite $\beta$ tested ($\beta=1$--$80$), with vacuum ratio $1.010$. This is the finite-temperature CFT interval weight at centre, $w(0)=\beta_T\tanh(\pi R/\beta_T)$ in $v=1$ units.
+
+\section{2+1D checks}
+$\pi$-flux Dirac dispersion $E=2\sqrt{\cos^2k_x+\cos^2k_y}$ is isotropic near $(\pi/2,\pi/2)$ ($v\to2$, $<0.1\%$ anisotropy at $k=0.1$). Square-lattice scalar velocities agree to $<0.1\%$ at $k=0.1$ over angles. Half-plane modular bond weights are linear in depth near the cut ($t(d)/d\approx2.87$ for $d\le4$, stable for $L_y=16$--$32$), with kernel quasi-locality (mean $|K|$ falling $10.9\to0.32\to0.077$ at separations $1,3,5$ lattice units). At finite temperature the near-cut slope crosses over $2.76\to2.58\to1.88\to0.75\to0.13\to0.02$ for $\beta=\infty,20,10,5,2,1$, approaching the local thermal form $K\approx\beta H_A$.
+
+\section{Interacting velocities from twist stiffness}
+For periodic XXZ chains ($N=16$, $H=\sum[\tfrac12(S^+S^-+\mathrm{h.c.})+\Delta S^zS^z]$), twist curvature gives $\rho_s$ ($0.320,0.313,0.283$) and the $S^z=1$ gap gives $v=\sqrt{2N\Delta E_1\rho_s}$:
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+$\Delta$ & $v$ (twist+gap) & Bethe \(v\) & error \\
+\midrule
+0   & 1.005 & 1.000 & $+0.5\%$ \\
+0.5 & 1.304 & 1.299 & $+0.4\%$ \\
+1.0 & 1.564 & 1.571 & $-0.4\%$ \\
+\bottomrule
+\end{tabular}
+\caption{XXZ velocities. \(N=20\) periodic values are unchanged (\(1.302,1.564\)). Open-chain gap extrapolation is log-correction dominated and is not used.}
+\end{table}
+
+Modular operator spreading in XXZ at $N=18$--$20$ is $\Delta$-independent at accessible sizes (Pauli-support weights within radius 3 $\approx0.51$ for $\Delta=0,0.5,1$ after trace centering; $S^z$ HS weight saturates similarly), with no interacting anomaly detected.
+
+\section{General criterion and counterexamples}
+\textbf{Criterion.} If a lattice net's scaling limit (Buchholz--Verch) satisfies locality, spectrum condition, and geometric BW modular action, the limit is a Lorentz-covariant AQFT; spinor fibers then carry $SL(2,\mathbb C)$ via the Hopf/projective light-cone identification $\mathbb{CP}^1\cong S^2$. Anisotropic velocities ($v_x\ne v_y$), Lifshitz scaling ($z\ne1$), and thermal rest frames are counterexamples showing each hypothesis is necessary. Half-sided modular inclusions (Borchers--Wiesbrock) provide the AQFT mechanism generating boosts/null translations from nested algebras.
+
+\section{Extended derivations}
+
+\subsection{Thermal interval weight}
+For a CFT$_2$ interval $[-R,R]$ at inverse temperature $\beta$, conformal mapping to the cylinder gives modular weight
+$w(x)=\beta\,\sinh(\pi(R-x)/\beta)\sinh(\pi(R+x)/\beta)/\sinh(2\pi R/\beta)$ (in $v=1$ units, up to convention factors), hence $w(0)=\beta\tanh(\pi R/\beta)$. With lattice Fermi velocity $v_F$ the kernel velocity is $v(\beta)=v_F\beta\tanh(\pi R/(v_F\beta))$, interpolating between $\pi R$ (vacuum) and $v_F\beta$ (high temperature). Table~\ref{tab:thermal} verifies this to $<0.2\%$.
+
+\subsection{Twist stiffness relations}
+For periodic XXZ chains $H(\phi)$ with boundary twist $\phi$, $E(\phi)-E(0)=\rho_s\phi^2/(2N)+O(\phi^4)$ defines $\rho_s$. Luttinger-liquid relations $\rho_s=vK/\pi$ and $\Delta E_{S^z=1}=\pi v/(2KN)$ (conformal tower) combine to $v=\sqrt{2N\Delta E_1\rho_s}$, used in Table~\ref{tab:xxz}.
+
+\section{Numerical compendium}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_bw_traj.pdf}
+\caption{Modular-flow wavepacket trajectory (XX, $\sigma=7$, $L=80$): lattice mean (dots) vs continuum flow (dashed), sign by convention.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_thermal.pdf}
+\caption{Thermal kernel velocity vs $v_F\beta\tanh(\pi R/(v_F\beta))$ (Phase 29).}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\label{tab:thermal}
+\begin{tabular}{llll}
+\toprule
+$\beta$ & $v_{\rm kernel}$ & formula & rel.\ err \\
+\midrule
+$\infty$ & 126.858 & 125.664 & $9.5\times10^{-3}$ \\
+80 & 104.826 & 104.927 & $9.7\times10^{-4}$ \\
+60 & 93.509 & 93.686 & $1.9\times10^{-3}$ \\
+40 & 73.266 & 73.372 & $1.5\times10^{-3}$ \\
+30 & 58.160 & 58.207 & $8.2\times10^{-4}$ \\
+20 & 39.839 & 39.851 & $2.9\times10^{-4}$ \\
+15 & 29.984 & 29.986 & $8.8\times10^{-5}$ \\
+10 & 20.000 & 20.000 & $4\times10^{-6}$ \\
+5 & 10.000 & 10.000 & $3\times10^{-10}$ \\
+\bottomrule
+\end{tabular}
+\caption{Thermal kernel velocity ($L=80$, $v_F=2$).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+$\sigma/R$ & $L=80$ & $L=120$ & $L=240$ \\
+\midrule
+0.050 & 0.500 & 0.500 & 0.502 \\
+0.100 & 0.821 & 0.824 & 0.838 \\
+0.175 & 0.968 & 0.974 & 1.006 \\
+0.250 & 0.970 & 0.977 & 1.012 \\
+\bottomrule
+\end{tabular}
+\caption{Velocity-ratio scaling collapse (Phase 9).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\label{tab:xxz}
+\begin{tabular}{lllll}
+\toprule
+$\Delta$ & $\rho_s$ & $\Delta E_1$ & $v$ & Bethe \\
+\midrule
+0   & 0.320 & 0.0985 & 1.005 & 1.000 \\
+0.5 & 0.313 & 0.1699 & 1.304 & 1.299 \\
+1.0 & 0.283 & 0.2702 & 1.564 & 1.571 \\
+\bottomrule
+\end{tabular}
+\caption{XXZ velocities from twist stiffness + $S^z=1$ gap ($N=16$ periodic; $N=20$ values $1.302,1.564$).}
+\end{table}
+
+\appendix
+\section{Script compendium (Paper II)}
+Key scripts:
+\begin{itemize}
+\item \texttt{phase22\_scaling.py} (correlator convergence);
+\item \texttt{phase4\_wavepacket.py}, \texttt{phase5\_all.py} (BW flow, block tests);
+\item \texttt{phase6\_all.py}, \texttt{phase6\_fix.py} (Hermite windows);
+\item \texttt{phase8\_lorentz2d.py} ($\pi$-flux);
+\item \texttt{phase9\_all.py} (\(\sigma/R\) collapse);
+\item \texttt{phase17\_all.py} (kernel velocity vs \(L\));
+\item \texttt{phase18\_all.py} (kernel velocity vs \(N\));
+\item \texttt{phase28\_thermal.py}, \texttt{phase29\_thermal\_formula.py} (thermal crossover);
+\item \texttt{phase30\_xxz.py}, \texttt{phase33\_xxzflow.py}, \texttt{phase63\_xxz\_velocity.py} (interacting checks);
+\item \texttt{phase65\_twist\_noise.py}, \texttt{phase66\_twist20\_bottleneck2.py} (twist velocities).
+\end{itemize}
+
+\section{Extended tables and hypotheses}
+
+The general scaling-limit criterion used in Section 5 is: a Buchholz--Verch scaling limit satisfying (i) locality/microcausality, (ii) spectrum condition, (iii) geometric BW modular action for wedges/diamonds, implies a Lorentz-covariant AQFT limit (standard AQFT reconstruction then gives PCT and spin-statistics). Anisotropic-velocity lattices ($v_x\ne v_y$), Lifshitz fixed points ($z\ne1$), and thermal rest frames are counterexamples showing (i)--(iii) cannot be dropped. Half-sided modular inclusions provide the mechanism generating boosts/null translations from nested algebras when the inclusions are half-sided.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+\(L\) & \(v_{\rm kernel}\) & \(\pi R\) & ratio \\
+\midrule
+40 & 62.84 & 62.83 & 1.000 \\
+80 & 126.59 & 125.66 & 1.007 \\
+120 & 191.39 & 188.50 & 1.015 \\
+240 & 400.16 & 376.99 & 1.061 \\
+\bottomrule
+\end{tabular}
+\caption{Kernel velocity vs interval length (\(N=1000\) fixed, Phase 17).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+\(N\) (\(L=240\)) & \(v_{\rm kernel}\) & ratio to \(\pi R\) & Phase \\
+\midrule
+1000 & 400.16 & 1.061 & 17 \\
+2000 & 383.44 & 1.017 & 18 \\
+3000 & 380.18 & 1.008 & 18 \\
+\bottomrule
+\end{tabular}
+\caption{Finite-fraction effect removed as \(L/N\to0\).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+\(\beta\) & near-cut slope & profile \(d=1..4\) \\
+\midrule
+$\infty$ & 2.759 & 2.87, 5.74, 8.57, 11.12 \\
+20 & 2.576 & 2.85, 5.64, 8.28, 10.56 \\
+10 & 1.882 & 2.80, 5.34, 7.29, 8.42 \\
+5 & 0.748 & 2.57, 4.09, 4.64, 4.88 \\
+2 & 0.128 & 1.59, 1.94, 1.99, 2.00 \\
+1 & 0.021 & 0.93, 1.00, 1.00, 1.00 \\
+\bottomrule
+\end{tabular}
+\caption{\(\pi\)-flux half-plane modular bond slope vs temperature (Phase 67). High-\(T\) limit approaches \(\beta H_A\) (constant profile).}
+\end{table}
+
+\appendix
+\section{Script compendium for Paper II}
+\begin{tabular}{p{5.8cm}p{10.0cm}}
+\toprule
+Script & Purpose / key result \\
+\midrule
+\texttt{phase22\_scaling.py} & XX correlator \(O(1/N)\) convergence \\
+\texttt{phase4\_wavepacket.py} & BW wavepacket trajectories \\
+\texttt{phase5\_all.py} & block BW tests, wide-\(N\) 4D \\
+\texttt{phase6\_all.py} / \texttt{phase6\_fix.py} & Hermite-window leakage \\
+\texttt{phase8\_lorentz2d.py} & \(\pi\)-flux cone + half-plane \(K\) \\
+\texttt{phase9\_all.py} & \(\sigma/R\) collapse \\
+\texttt{phase17\_all.py} & kernel velocity vs \(L\) \\
+\texttt{phase18\_all.py} & kernel velocity vs \(N\) \\
+\texttt{phase28\_thermal.py} & thermal crossover \\
+\texttt{phase29\_thermal\_formula.py} & \(\tanh\) formula verification \\
+\texttt{phase30\_xxz.py} & XXZ ED locality (corrected) \\
+\texttt{phase63\_xxz\_velocity.py} & gap extrapolation (log-dominated) \\
+\texttt{phase65\_twist\_noise.py} & twist+gap velocities \\
+\texttt{phase66\_twist20\_\allowbreak bottleneck2.py} & \(N=20\) twist velocities \\
+\bottomrule
+\end{tabular}
+
+\section{Full script compendium}
+\input{compendium}
+\begin{thebibliography}{9}
+\bibitem{bw} Bisognano, Wichmann, On the duality condition for a Hermitian scalar field, \emph{Nuovo Cimento A} (1975); \emph{J. Math. Phys.} (1976).
+\bibitem{bv} Buchholz, Verch, Scaling algebras and scaling limits, \emph{Ann. Henri Poincar\'e} (2001).
+\bibitem{bwies} Borchers, Wiesbrock, On the generation of translations by modular inclusions, \emph{Commun. Math. Phys.} (1995).
+\bibitem{hopf} Hopf, \"Uber die Sehnenscheiben, \emph{Math. Ann.} (1931) [fibration $S^3\to S^2$].
+\end{thebibliography}
+\end{document}

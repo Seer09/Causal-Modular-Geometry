@@ -1,0 +1,73 @@
+\documentclass[12pt,a4paper]{article}
+\input{cmg_preamble}
+\title{Causal Modular Geometry, Part VI:\\ Homology, Persistence, and Stability}
+\author{Seer09}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test intrinsic homology recovery from causal sets. Thickened-antichain nerve complexes reach stable plateaus for interval and $S^1$ slices; $T^2$ slices show separated persistence bars in both spatial and stacked-graph distances; 3D interval slices plateau at $(1,0)$. Raw star intersections are not contractible good covers ($b_1\approx1$ persists), so stability is correctly formulated through persistence: bottleneck distances under thinning ($0.09$--$0.32$) and jitter ($\le0.081$) are well below worst-case stability bounds, with bar separation lost exactly where median Hausdorff distance predicts. A $T^3$ test shows the expected $(3,3,1)$ longest bars weakly separated at accessible density.
+\end{abstract}
+
+\section{Constructions}
+For an inextendible antichain $A$ (intrinsic analogue of a Cauchy surface) and thickening radius $r$ in height units, stars $U_a=\{p:\ p\preceq a\text{ or }a\preceq p\}$ within the thickened subposet define a nerve complex; homology is computed by GF(2) boundary ranks. Periodic slices use \v{C}ech complexes of graph-distance balls and Ripser Vietoris--Rips persistence. Bottleneck distances use threshold bipartite matching with diagonal allocation at persistence$/2$.
+
+\section{Interval and circle slices}
+Interval 2D slices: nerve homology reaches $(b_0,b_1)=(1,0)$ at $r=1$--$2$ height units (seeds 902--904) and remains stable; thinning to $25\%$ preserves the plateau (onset $r=2$ at keep fractions $1,\tfrac12,\tfrac14$). Periodic $S^1$ slices (past-symmetric-difference \v{C}ech): $(1,1)$ plateaus at $R/d_1\approx3.4$--$5$ for all seeds (extending to $8$ in 2/3 seeds), collapsing at large radius as expected.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Seed & \((b_0,b_1)\) at \(R/d_1=1.6,1.9,2.2,2.5,2.9,3.4\) & Phase \\
+\midrule
+555 & (13,1) (2,5) (2,6) (1,3) (1,0) (1,0) & 11 \\
+556 & (17,0) (5,3) (2,6) (1,4) (1,0) (1,0) & 11 \\
+557 & (6,1) (1,5) (1,4) (1,2) (1,0) (1,0) & 11 \\
+\bottomrule
+\end{tabular}
+\caption{Dense \(S^1\) \v{C}ech homology (\(M=64\)).}
+\end{table}
+
+\section{Higher-dimensional slices}
+3D interval slices (2D spatial balls) plateau at $(1,0)$ from $r\approx8$ height units (transient $b_1=1$ in one seed). Spatial $T^2$ (3D spacetime): Ripser persistence on stacked-graph distance gives two dominant $H_1$ bars (gap ratio $2.40$ at $\rho=120$, $k=10$) and one dominant $H_2$ bar (gap $2.06$); spatial-distance persistence is cleaner still ($H_1$ gap $\approx3.5$). Spatial $T^3$ (4D spacetime, 420-point subsample): top bars are $(0.615,0.591,0.561)$ in $H_1$, $(0.325,0.295,0.285)$ in $H_2$, $0.238$ in $H_3$ --- the expected $(3,3,1)$ signature present but weakly separated at this density.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_persist.pdf}
+\caption{\(T^2\) persistence bars, dense configuration (Phase 13).}
+\end{figure}
+
+\section{Stability: Hausdorff, bottleneck, jitter}
+Thinning Hausdorff distances (graph metric): mean $\varepsilon=0.38$--$0.44$ ($p=\tfrac12$), $0.58$--$0.59$ ($p=\tfrac14$), $0.68$--$0.72$ ($p=\tfrac18$); medians $0.043,0.171,0.265$. Bottleneck distances: nested masks $0.181,0.242,0.319$; independent masks $0.094,0.172$; jitter ($\sigma=0.3$--$1.0\,\ell$) $0.064$--$0.081$. Worst-case stability ($4\varepsilon$) exceeds bar lengths, yet top bars shift by $\le0.13$ --- typical-case stability beyond worst-case guarantees, with separation lost exactly where $4\varepsilon_{\rm median}$ crosses bar lengths.
+
+\section{Good-cover failure}
+Order complexes of random rectangles have $(b_0,b_1)=(1,0)$ in only $27$--$47\%$ of trials at occupations $10$--$40$ (mean $b_1\approx1.1$), despite $b_0=1$ in $87$--$93\%$. Literal nerve-lemma contractibility therefore fails; the plateau is a persistence phenomenon (scale-separated bars), consistent with Major--Rideout--Surya recovery under faithful embedding and with the stability theorem given a continuum limit.
+
+\section{Conclusion}
+Intrinsic homology recovery works in the persistence formulation across dimensions $2$--$4$ and topologies interval/$S^1$/$T^2$/$T^3$ (the last weakly separated). The remaining input is a proof that homogeneity implies the required scale separation in general---the intrinsic converse of the embedding theorem.
+
+\section{Formal statements}
+\begin{definition}[Thickened nerve]
+For inextendible antichain $A$ and radius $r$ (height units), $A^{(r)}=\{p:d(p,A)\le r\}$ with $d$ = height-difference to $A$ over comparable pairs; stars $U_a=\{p\in A^{(r)}:p\preceq a\text{ or }a\preceq p\}$; nerve simplices are finite sets with nonempty intersection.
+\end{definition}
+\begin{theorem}[Stability]
+$d_{\rm bottle}(\mathrm{Dgm}(f),\mathrm{Dgm}(g))\le2\|f-g\|_\infty$ for tame $f,g$; hence $>4\varepsilon$ bars persist under $\varepsilon$-Hausdorff thinning.
+\end{theorem}
+\begin{lemma}[Cone]
+Interval order complexes are contractible.
+\end{lemma}
+\begin{proof}
+Least element cones every simplex.
+\end{proof}
+
+\section{Denser \(T^3\) persistence}
+At higher density ($\rho=160$, 500-point Ripser subsample, threshold $1.3$), the top $H_1$ persistences are $0.652,0.590,0.580$ versus next $0.430$ (gap ratio $1.35$), and $H_2$ top bars are $0.376,0.372,0.364$ versus $0.325$ (Phase 74). The expected $(3,3,1)$ longest-bar pattern is present with improved $H_1$ separation; $H_3$ requires larger thresholds.
+
+\begin{thebibliography}{9}
+\bibitem{mrs07} Major, Rideout, Surya, \emph{J. Math. Phys.} \textbf{48}, 032501 (2007).
+\bibitem{mrs09} Major, Rideout, Surya, \emph{Class. Quantum Grav.} \textbf{26}, 175008 (2009).
+\bibitem{cseh} Cohen-Steiner, Edelsbrunner, Harer, \emph{Discrete Comput. Geom.} (2007).
+\bibitem{ripser} Bauer, Ripser (2021).
+\end{thebibliography}
+\end{document}

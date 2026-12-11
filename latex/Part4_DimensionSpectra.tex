@@ -1,0 +1,67 @@
+\documentclass[12pt,a4paper]{article}
+\input{cmg_preamble}
+\title{Causal Modular Geometry, Part IV:\\ Dimension and Spectral Emergence}
+\author{Seer09}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+We measure emergent dimension in $2$, $3$, and $4$ spacetime dimensions. Longest-chain, relation-fraction, and interval-count estimators agree after fluctuation/log corrections are included: $d=2.019$ (2D, Ulam intercept $1.997$), $d\approx3.14$ (3D wide-range), and $L\approx N^{1/4}(\ln N)^{0.302}$ in 4D. Stacked-slice graph spectra give $d_s\approx1.81$--$1.86$ in 2D. Narrow-range fits are shown to be biased (holdout), locating the reliable scaling windows.
+\end{abstract}
+
+\section{Estimators}
+For an interval with $N$ sprinkled points: longest chain $L_{\max}(N)\sim c_d N^{1/d}$ (with corrections); comparable fraction $F=N_{\rm comp}/\binom N2\to F_d$ (scale-invariant constant per dimension: measured $0.51,0.23,0.10$ for $d=2,3,4$); interval counts $N(I)\approx\rho V(I)$ recover proper times ($\operatorname{corr}=0.9976$ in 2D).
+
+\section{2D results}
+Wide-range ($N=250$--$8000$): $L/\sqrt N$ rises $1.72\to1.89$; pure-power fit gives $d=1.886$ (biased). Ulam-corrected fit $L/\sqrt N=a+bN^{-1/3}$ gives $a=1.997$, $b=-1.727$---the exact asymptotic constant $2$. Holdout 3-point fit gives $1.708$ (narrow-range bias demonstrated).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_dim2.pdf}
+\caption{2D Ulam-corrected scaling (Phase 27).}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+$N$ & $\langle L_{\max}\rangle$ & \(L/\sqrt N\) & seeds \\
+\midrule
+250 & 28.0 & 1.771 & 30, 26 \\
+500 & 38.5 & 1.722 & 39, 38 \\
+1000 & 55.5 & 1.755 & 57, 54 \\
+2000 & 87.0 & 1.945 & 87, 87 \\
+4000 & 120.5 & 1.905 & 120, 121 \\
+8000 & 169.0 & 1.889 & 168, 170 \\
+\bottomrule
+\end{tabular}
+\caption{2D longest chains (Phase 27; values are per-seed maxima).}
+\end{table}
+
+\section{3D results}
+Wide-range fits ($T=2$--$7$, $\rho=150$) give $d_{\rm chain}=3.141$ with comparable fraction $0.2295\pm0.0030$. Fixed-shape wide-\(N\) runs ($N=500$--$20000$, \(T=5\)) give ratio \(L/N^{1/3}\approx2.0\) at large \(N\) with a small-\(N\) transient (\(\alpha\approx0.31\) in a fixed-\(1/3\) log fit). Holdout narrow fits give \(2.775\), again showing range bias.
+
+\section{4D results}
+Wide-\(N\) (fixed shape): \(L\approx N^{1/4}(\ln N)^{0.302}\), corrected ratio \(0.976\)--\(1.010\) for \(N=2000\)--\(30000\). Multi-seed means at fixed density: \(L/N^{1/4}=1.72,1.90,1.89,1.95\) for \(T=3,4,5,6\), approaching constancy. Comparable fraction \(\approx0.100\) stable across seeds and densities.
+
+\section{Slice spectra}
+Stacked-slice graphs (height layers, spatial nearest edges within layers, temporal nearest edges between layers) have mean degree \(\approx4.9\) and one component. Heat-trace return probabilities fit spectral dimensions \(1.807\pm0.042\) (\(L=3\)) and \(1.860\pm0.047\) (\(L=4\)) over three seeds each (Phase 2). By contrast, full comparability/Hasse graphs mix in \(\lesssim40\) lazy-walk steps (return probability saturates at \(1/N\)), giving spurious dimensions \(3.6\)--\(4.5\): the slice construction is essential.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_sliced.pdf}
+\caption{Slice spectral dimensions per seed (Phase 2).}
+\end{figure}
+
+\section{Discussion}
+Dimension emerges only after fluctuation corrections are modeled: pure-power fits on narrow ranges systematically underestimate \(d\). With corrections, three independent estimator families (chain scaling, relation fraction, interval counting) agree in each dimension. This consistency is the operational content of ``manifold-like'': any one estimator alone can be fooled by transients (holdout), the triple cannot simultaneously over wide ranges.
+
+\section{Estimator definitions}
+Longest-chain estimator: fit $\log L_{\max}=a+\beta\log N$ (pure) or $L_{\max}=c_dN^{1/d}(\ln N)^{\alpha_d}$ (corrected); dimension $d=1/\beta$ in pure fits, $d$ fixed in corrected fits with $\alpha_d$ measured. Relation fraction: $F=N_{\rm comp}/\binom N2$ with $N_{\rm comp}$ counted by BIT sweeps. Slice spectral dimension: $p_t\sim t^{-d_s/2}$ from lazy-walk return probabilities $\widehat{p_t}=N^{-1}\operatorname{Tr}P^t$ (Hutchinson probes), fitted in pre-saturation windows ($p_t\gg1/N$).
+
+\begin{thebibliography}{9}
+\bibitem{ulam} Ulam, Monte Carlo problems (1961); Hammersley (1972) [longest increasing subsequences].
+\bibitem{myr} Myrheim, Statistical mechanics of causal sets (1978); Meyer (2005) [dimension estimators].
+\bibitem{blms} Bombelli et al. (1987).
+\end{thebibliography}
+\end{document}
