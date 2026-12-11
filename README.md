@@ -86,3 +86,8 @@ Coherent conditional framework anchored in proven theorems
 (Tomita–Takesaki, Bisognano–Wichmann, Malament, Jacobson, Faulkner et al.)
 and extensive numerical support. Not yet a proven fundamental theory.
 
+## A.I. use
+
+I used
+DeepSeek V4.1 flash & Muse ember 1.1 for some basic python script writing
+and some .tex file writing.
