@@ -48,17 +48,17 @@ Dependencies: `numpy`, `scipy`; `ripser` only for persistence scripts
 (`phase12_ripser.py`, `phase13_torus.py`, `phase15_persist.py`,
 `phase16_persist_dense.py`).
 
-Key entry points (run from this directory):
+Key entry points (run from the repository root; scripts live in `scripts/`):
 
 ```bash
-python phase22_scaling.py   # XX scaling-limit correlators
-python phase_eta.py         # spin-puncture eta saddle
-python phase1_2d.py         # 2D estimators, slice D, homology, links
-python phase26_holdout.py   # fresh-seed replication battery
-python -m compileall -q .   # syntax check all scripts
+python scripts/phase22_scaling.py   # XX scaling-limit correlators
+python scripts/phase_eta.py         # spin-puncture eta saddle
+python scripts/phase1_2d.py         # 2D estimators, slice D, homology, links
+python scripts/phase26_holdout.py   # fresh-seed replication battery
+python -m compileall -q scripts     # syntax check all scripts
 ```
 
-Longer explorations: `phase2_all.py` (multi-seed upgrades), `phase3_all.py`
+Longer explorations (all in `scripts/`): `phase2_all.py` (multi-seed upgrades), `phase3_all.py`
 (4D + free-field), `phase4_all.py` / `phase4_wavepacket.py` (BW flow),
 `phase5_all.py` (block BW + wide-N 4D), `phase8_all.py` (velocity
 convergence, thinning, flat ball), `phase9_all.py` ($\sigma/R$ collapse,
