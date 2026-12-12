@@ -46,7 +46,7 @@ of null directions and the $SL(2,\mathbb C)$ action.
 
 Dependencies: `numpy`, `scipy`; `ripser` only for persistence scripts
 (`phase12_ripser.py`, `phase13_torus.py`, `phase15_persist.py`,
-`phase16_persist_dense.py`).
+`phase16_persist_dense.py`); `matplotlib` only for `scripts/make_figures.py`.
 
 Key entry points (run from the repository root; scripts live in `scripts/`):
 
@@ -55,6 +55,7 @@ python scripts/phase22_scaling.py   # XX scaling-limit correlators
 python scripts/phase_eta.py         # spin-puncture eta saddle
 python scripts/phase1_2d.py         # 2D estimators, slice D, homology, links
 python scripts/phase26_holdout.py   # fresh-seed replication battery
+python scripts/make_figures.py      # regenerate latex/figs/*.pdf + results/figdata/*.csv
 python -m compileall -q scripts     # syntax check all scripts
 ```
 
