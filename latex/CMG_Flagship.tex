@@ -1,0 +1,261 @@
+% CANONICAL FLAGSHIP PAPER (Phase 1): merged version of Papers I and II ---
+% foundations -> Bisognano-Wichmann scaling collapse, in one document.
+% Cite this PDF for the merged foundations/modular-flow narrative.
+% Detailed expansions: CMG_Paper1_Foundations.tex, CMG_Paper2_ModularFlow.tex.
+% Complete manuscript (Parts I-IX): papers/CMG_All.pdf. Manifest: DOCUMENTS.md.
+% Build: python scripts/build_papers.py
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\linespread{1.3}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage{longtable}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Causal Modular Geometry: Foundations, Modular Flow, and the Bisognano-Wichmann Scaling Collapse}, pdfauthor={Seer09}, pdfsubject={Causal Modular Geometry flagship paper (merged Papers I and II)}, pdfkeywords={causal sets, modular theory, Bisognano-Wichmann, scaling limit, spectral dimension, persistence homology}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newmdenv[backgroundcolor=gray!8,innertopmargin=6pt,innerbottommargin=6pt]{statusbox}
+\newcommand{\theorembox}[1]{\begin{mdframed}[backgroundcolor=green!6,innertopmargin=6pt,innerbottommargin=6pt]\textbf{Theorem.} #1\end{mdframed}}
+\newcommand{\conjecturebox}[1]{\begin{mdframed}[backgroundcolor=orange!8,innertopmargin=6pt,innerbottommargin=6pt]\textbf{Conjecture (open).} #1\end{mdframed}}
+\newcommand{\numericsbox}[1]{\begin{mdframed}[backgroundcolor=blue!6,innertopmargin=6pt,innerbottommargin=6pt]\textbf{Numerically supported (finite models).} #1\end{mdframed}}
+\title{Causal Modular Geometry: Foundations, Modular Flow,\\ and the Bisognano--Wichmann Scaling Collapse}
+\author{Seer09}
+\date{\today}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Causal Modular Geometry (CMG) is a conditional emergence framework in which spacetime geometry is derived from a causal poset with counting measure and a quantum state on a local algebra net: causal order plus counting give geometry, modular flow gives temperature and time, and entropy equilibrium gives gravity. This flagship paper merges the foundational and modular-flow threads into a single narrative. We state the repaired axioms precisely; assemble proven ingredients (Tomita--Takesaki modular theory, Bisognano--Wichmann, Malament reconstruction, Lieb--Robinson bounds, persistence stability, Buchholz--Verch scaling algebras) into conditional emergence results; and test the load-bearing claims in finite models. Numerically, Poisson-sprinkled causal sets in $2$, $3$ and $4$ dimensions reproduce dimension estimators (including the exact Ulam intercept $2$), slice spectral dimensions approaching $2$, and thickened-antichain homology plateaus including a $T^2$ persistence test; in the half-filled XX chain the scaling limit to a massless Dirac field is derived analytically ($O(1/N)$ correlator convergence) and Bisognano--Wichmann geometric modular flow is verified quantitatively (kernel velocity $\to\pi R$, $\sigma/R$ scaling collapse, wavepacket trajectories, and the finite-temperature crossover $v(\beta)=v_F\beta\tanh(\pi R/(v_F\beta))$ to $<0.2\%$). Interacting XXZ velocities from twist stiffness and the $S^z=1$ gap agree with the Bethe ansatz to $<0.5\%$. Three lemmas remain open --- the relativistic scaling limit in general models, the intrinsic homology plateau, and the microscopic entropy density (Paper~III) --- and are isolated explicitly throughout, with theorem/conjecture/numerical-support status boxes and counterexamples showing the hypotheses are necessary. CMG is not yet a proven fundamental theory; it is a mathematically anchored scaffold with sharp, falsifiable next steps.
+\end{abstract}
+
+\section{Introduction}
+Can distance, duration and temperature be derived rather than assumed? CMG proposes that they are: a locally finite causal order with counting measure determines the conformal geometry (Malament) and, with the counting density, the full metric; a faithful state on a local algebra net carries modular flow, whose exchange rate with physical time is temperature; and entropy equilibrium of modular flow yields gravitational dynamics in the Jacobson sense (developed in Paper~III). This paper is the merged foundations-plus-modular-flow account. Paper~I of the earlier three-paper split laid the foundations and geometry-from-order results; Paper~II tested modular flow and Lorentz emergence in lattice models. Here the two threads are presented as one argument --- axioms $\to$ dimension/spectral/homology emergence $\to$ XX scaling limit $\to$ Bisognano--Wichmann (BW) scaling collapse $\to$ general criterion and open lemmas --- followed by a novelty-versus-literature table, a consolidated status table, and reproducibility notes. Parts~I--IX of the complete manuscript (\texttt{CMG\_All}) and the detailed Papers~I--III remain the archival record; this flagship is the canonical short version of the merged thread. Throughout, boxed statements mark epistemic status: \textbf{Theorem} (proved, possibly conditional on stated hypotheses), \textbf{Conjecture (open)}, or \textbf{Numerically supported} in finite models.
+
+\section{Proven ingredients}
+We use the following established results, without re-proof.
+\begin{itemize}
+\item \textbf{Tomita--Takesaki modular theory.} A faithful normal state $\omega$ on a von Neumann algebra defines a modular automorphism group $\sigma_\lambda^\omega$ satisfying the KMS condition.
+\item \textbf{Bisognano--Wichmann theorem.} In Wightman quantum field theory, the modular group of a Rindler wedge acts as Lorentz boosts; the modular conjugation implements PCT. Corollary: Unruh temperature $T_U=\hbar a/(2\pi c k_B)$.
+\item \textbf{Malament reconstruction.} For distinguishing spacetimes, causal structure determines the conformal metric; the Alexandrov topology gives the manifold topology.
+\item \textbf{Lieb--Robinson bounds.} Local lattice Hamiltonians have quasi-local propagation with finite velocity \cite{lr} (as a hypothesis on lattice nets).
+\item \textbf{Entanglement first law.} For $\rho_A$ with $K_A=-\log\rho_A$, $\delta S_A=\delta\langle K_A\rangle$ at first order; under local equilibrium $K_A\simeq\beta(H_A-F)$ this becomes Clausius' relation.
+\item \textbf{Persistence stability} (Cohen-Steiner--Edelsbrunner--Harer \cite{cseh}). Bottleneck distance between persistence diagrams is bounded by twice the sup-norm perturbation of the filtration function.
+\item \textbf{Scaling algebras} (Buchholz--Verch \cite{bv}). Lattice nets admit scaling-algebra limits; if the limit satisfies locality, spectrum condition and geometric modular action, it is a Lorentz-covariant AQFT.
+\item \textbf{Half-sided modular inclusions} (Borchers--Wiesbrock \cite{bwies}). Nested wedge algebras with half-sided modular inclusions generate translations/boosts --- the AQFT mechanism behind geometric modular action.
+\end{itemize}
+
+\section{Axioms}
+The primitive data (repaired version~3) are: (i) a locally finite poset $\mathcal P$ with counting measure $\mu$ and no background manifold; (ii) local von Neumann algebras $\mathcal A(I)$ for intervals, satisfying isotony and microcausality for incomparable intervals; (iii) a faithful state $\omega$ (vacuum/KMS-like in the limit); (iv) a material flow $\alpha_s$ generated by energy, with local temperature from $\sigma_\lambda=\alpha_{-\beta\lambda}$; (v) slice-wise Dirac/Laplacian operators built on antichain bands, not the raw Hasse/comparability graph (shown numerically to be small-world); (vi) manifold-like scale windows with estimator consistency ($d_{\rm chain}=d_{\rm rel}=d_{\rm hom}$); (vii) a relativistic fixed point with geometric modular action, spectrum condition, and spinor fibers carrying $SL(2,\mathbb C)$ via the Hopf map $S^3\to S^2=\mathbb{CP}^1$, $\xi\mapsto\xi^\dagger\sigma\xi$; (viii) generalized entropy $S_{\rm gen}=S_{\rm Wald}+S_{\rm out}$ with $\eta$ from microscopic counting (Paper~III).
+
+\begin{lemma}[Finite modular scaling]
+For $\rho_\beta=e^{-\beta H}/Z$ and $\sigma_\lambda(A)=\rho_\beta^{i\lambda}A\rho_\beta^{-i\lambda}$, $\sigma_\lambda=\alpha_{-\beta\lambda}$ where $\alpha_s(A)=e^{isH}Ae^{-isH}$. Hence $\beta=|ds/d\lambda|$: temperature is the exchange rate between dimensionless modular flow and physical time. Numerically verified to $3\times10^{-13}$ on random observables.
+\end{lemma}
+\begin{lemma}[Entanglement first law]
+$\delta S_A=\operatorname{Tr}(\delta\rho_A K_A)$, $K_A=-\log\rho_A$. Verified to $9\times10^{-9}$ relative error on an 8-qubit chain.
+\end{lemma}
+
+\section{Geometry from order and counting}
+Malament's theorem gives the conformal metric $\tilde g$ from causal order. Counting fixes the conformal factor: choosing $\Omega$ with $\sqrt{-g}=\Omega^4\sqrt{-\tilde g}=\mu$ yields $g=\Omega^2\tilde g$. Proper time is recovered from interval counts, since Alexandrov interval volume scales as $\tau^n$ ($V=\pi\tau^4/24$ in 4D). Numerically in 2D (250 random pairs), $\operatorname{corr}(\tau,\sqrt{N_{\rm interval}})=0.9976$ and $\operatorname{corr}(\tau,L_{\rm chain})=0.9838$, with $L_{\rm chain}/\sqrt{N_{\rm interval}}=1.835\pm0.096$ approaching the Ulam constant $2$.
+
+\theorembox{Conditional emergence of metric (theorem given the axioms). If a sequence of finite posets has a manifold-like scaling limit --- estimator consistency (vi), shape-regular slice complexes converging in Gromov--Hausdorff sense, and spectral convergence of slice Laplacians with uniform heat-kernel bounds --- then the limit metric is the Malament conformal metric rescaled by counting density, Connes distances from slice Dirac operators converge to $d_g$, and heat traces converge with small-$t$ coefficients $\operatorname{Vol}(M)$ and $\int_M R$. The convergence hypotheses are proven for Euclidean random geometric graphs; for causal order complexes they are the open scaling-limit input isolated in \S\ref{sec:open}.}
+
+\section{Dimension emergence}
+Three estimators are used on Poisson sprinklings: longest-chain scaling $L_{\max}\sim N^{1/d}$ (with fluctuation/log corrections), comparable-pair fraction (Myrheim--Meyer), and thickened-antichain homology (\S\ref{sec:homology}). Wide-range fits are essential: narrow-range and 3-point holdout fits are biased (holdout $d_{\rm chain}=1.708$ in 2D, Phase~26), a cautionary result we retain.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_dim2.pdf}
+\caption{2D longest-chain scaling: $L_{\max}/\sqrt N$ vs $N^{-1/3}$ is linear with intercept $1.997$, the exact Ulam constant $2$ (Phase~27, $N=250$--$8000$). Regenerated by \texttt{scripts/make\_figures.py}; data in \texttt{results/figdata/fig\_dim2.csv}.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lllll}
+\toprule
+Dim & Fit & Range & Result & Phase \\
+\midrule
+2D & pure power & wide & \(d=2.019\) & 1 \\
+2D & Ulam-corrected & \(250\)--\(8000\) & intercept \(1.997\) & 27 \\
+2D & holdout 3-pt & narrow & \(1.708\) (biased) & 26 \\
+3D & pure power & wide & \(d=3.141\) & 2 \\
+4D & pure power & wide & \(d\approx3.4\) & 5 \\
+4D & log-corrected & \(2000\)--\(30000\) & \(\alpha=0.302\), ratio \(0.976\)--\(1.010\) & 5 \\
+\bottomrule
+\end{tabular}
+\caption{Dimension emergence. Narrow-range chain fits are biased; wide-range fits with fluctuation/log corrections are required. Comparable fractions: $0.5095$ in 2D (expectation $0.5$), $0.2295\pm0.0030$ in 3D, $\approx0.100$ in 4D.}
+\end{table}
+
+\numericsbox{Dimension emergence in sprinklings: 2D Ulam intercept $1.997$ (exact $2$), 2D comparable fraction $0.5095$ (expectation $0.5$), 3D $d_{\rm chain}=3.141$, 4D $L_{\max}\approx N^{1/4}(\ln N)^{0.302}$ with corrected ratio $0.976$--$1.010$ for $N=2000$--$30000$ (Phases~1, 2, 5, 26, 27). Pure-power fits without corrections are biased high in 4D ($d\approx3.4$) and must not be used.}
+
+\section{Slice spectra and homology}\label{sec:homology}
+Operators are built on antichain bands (height layers of the longest-chain function), not on the full comparability graph, whose unweighted distance correlates only $0.33$ with proper time (small-world failure). The stacked-slice graph --- spatial edges within layers (with a median-gap cut), nearest temporal edges between layers, mean degree $\approx4.9$ --- gives return probabilities whose fitted spectral dimension is $d_s=1.807\pm0.042$ ($L=3$) and $1.860\pm0.047$ ($L=4$) over multiple seeds in 2D, approaching the expected $2$ (Phase~2; exact-software values in \texttt{results/tables/table\_slice\_spectral.csv}).
+
+For an inextendible antichain $A$ and thickening scale $r$, Major--Rideout--Surya thickened-antichain nerve complexes $\mathcal N_{N,r}$ \cite{mrs07,mrs09} are formed from past/future stars. Interval slices reach $(b_0,b_1)=(1,0)$ at $r=1$--$2$ height units and remain stable; thinning to $25\%$ preserves the plateau. A periodic $S^1$ slice shows $(1,1)$ plateaus at $R/d_1\approx3.4$--$5$ for all seeds, collapsing at large radius as expected for a \v{C}ech-type complex. For a spatial $T^2$ (3D spacetime), Ripser persistence on stacked-graph distance gives two dominant $H_1$ bars (gap ratio $2.40$ at $\rho=120$) and one dominant $H_2$ bar (gap $2.06$) (Phase~13). Measured bottleneck distances under thinning are $0.181, 0.242, 0.319$ at keep fractions $1/2, 1/4, 1/8$, well below worst-case stability bounds, with median Hausdorff distances ($0.043, 0.171, 0.265$) explaining bar survival/failure quantitatively.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.60\textwidth]{figs/fig_sliced.pdf}
+\includegraphics[width=0.60\textwidth]{figs/fig_persist.pdf}
+\caption{Left: stacked-slice spectral dimensions per seed (Phase~2). Right: $T^2$ persistence bars, dense configuration (Phase~13): two dominant $H_1$ bars, one dominant $H_2$ bar.}
+\end{figure}
+
+Two counterexamples delimit the claims. (i) The face poset of $S^2\vee S^3$ has order-complex homology in degrees $2$ and $3$ with no single dimension, proving homogeneity/link hypotheses are necessary. (ii) Raw star intersections are \emph{not} contractible ($b_1\approx1$ persists at occupation $40$ in 2D rectangles, $(b_0,b_1)=(1,0)$ in only $47\%$ of trials), so the naive good-cover hypothesis of the nerve theorem is literally false at finite density: plateau stability is a \emph{persistence} phenomenon, and the intrinsic statement must be formulated with scale-separated persistence.
+
+\conjecturebox{Homology plateau (Lemma~T2, persistence form). Given the continuum slice limit (Lemma~T3 below), Cohen-Steiner--Edelsbrunner--Harer stability implies bars longer than $4\varepsilon$ survive thinning to Hausdorff distance $\varepsilon$, making the plateau a theorem conditional on that limit; measured typical-case bottleneck distances lie well inside worst-case bounds. The unconditional intrinsic converse (homogeneity $\Rightarrow$ plateau) remains open, and the naive contractible-star form is false (counterexample above).}
+
+\section{Scaling limit: the XX derivation}
+The half-filled XX chain is the solvable model in which the relativistic fixed point is derived, not assumed. With modes $\phi_m(j)=\sqrt{2/(N+1)}\sin(\pi mj/(N+1))$, occupied $m\le N/2$, the Fermi-sea correlator at fixed lattice separation $r$ obeys
+\[
+C_N(r)\longrightarrow \frac1\pi\int_0^{\pi/2}\cos(kr)\,dk=\frac{\sin(\pi r/2)}{\pi r}\quad(r\ne0),\qquad C_N(0)\to\tfrac12,
+\]
+a Riemann-sum limit with measured max error $2.58\times10^{-3}, 1.27\times10^{-3}, 6.29\times10^{-4}, 3.13\times10^{-4}, 1.56\times10^{-4}$ for $N=200, 400, 800, 1600, 3200$ (clean $O(1/N)$; \texttt{cmg.modular}). Near $k_F=\pi/2$ the dispersion $\varepsilon(k)=-2\cos k$ linearizes with $v_F=2$; rescaling time by $v_F$ gives a massless Dirac field with chiral correlators $\langle\psi_R(x)\psi_R^\dagger(0)\rangle=(2\pi i x)^{-1}$ --- Lorentz covariance emerges in the scaling limit for this model. At operator level, smooth Hermite-window coarse-graining reduces modular leakage $0.888$ (top-hat) $\to 0.637, 0.291, 0.199, 0.158$ for $1$--$4$ modes/block, and projected dynamics tracks full mean position to $<0.1$ site. The BW property for intervals then follows from the CFT modular Hamiltonian formula and is tested numerically next.
+
+\theorembox{Relativistic scaling limit in the XX model (theorem). The half-filled XX chain's scaling limit is a massless Dirac field with linear dispersion $\varepsilon=\pm|q|$ ($v_F=2$ before rescaling), with $O(1/N)$ correlator convergence to $C_\infty(r)$ above. General interacting/matter scaling limits remain open (Lemma~T3).}
+
+\section{Bisognano--Wichmann flow: kernel velocity and scaling collapse}
+For an interval of half-length $R$, continuum modular flow follows $\dot x=\pi(R^2-x^2)/R$, i.e.\ $x(\tau)=R\tanh(\operatorname{artanh}(x_0/R)-\pi\tau)$ (sign by convention). Three quantitative lattice tests:
+\begin{itemize}
+\item \textbf{Kernel velocity.} From the centre row of the single-particle modular Hamiltonian $K$: $v/(\pi R)=1.000, 1.007, 1.015, 1.061$ for $L=40, 80, 120, 240$ at fixed $N=1000$; at fixed $L=240$, ratios $1.061, 1.017, 1.008$ for $N=1000, 2000, 3000$ (Phases~17--18) --- the finite-fraction effect is removed as $L/N\to0$, leaving $v\to\pi R$ as BW requires.
+\item \textbf{Wavepackets.} Smooth Fermi-point wavepackets ($\sigma=7$) track the continuum trajectory within $\approx8\%$ with negligible dispersion (Fig.~\ref{fig:bw}, Phase~4); site-delta packets split into both Fermi points, as expected.
+\item \textbf{Scaling collapse.} The velocity ratio is a universal function of $\sigma/R$ across $L=80, 120, 240$: $0.50, 0.83, 0.97$--$1.01$ at $\sigma/R=0.05, 0.10, 0.175$--$0.25$ (Phase~9), with a fresh-seed holdout ratio $1.020$ at $N=1500$, $L=200$ (Phase~26).
+\end{itemize}
+A negative result sharpens the observable: bare nearest-neighbour bond fits to the parabolic boost weight fail quantitatively ($24$--$32\%$ residual); the derivative kernel / flow trajectory is the correct observable (operator renormalization), a pattern also seen in the thermal crossover below.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_bw_traj.pdf}
+\caption{Modular-flow wavepacket trajectory (XX, $\sigma=7$, $L=80$, Phase~4): lattice $|\langle x\rangle|$ vs continuum flow magnitude.}
+\label{fig:bw}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lllll}
+\toprule
+$L$ ($N=1000$) & $v_{\rm kernel}$ & $\pi R$ & ratio & \\
+$N$ ($L=240$) & $v_{\rm kernel}$ & ratio & Phase & \\
+\midrule
+40 & 62.84 & 62.83 & 1.000 & \\
+80 & 126.59 & 125.66 & 1.007 & \\
+120 & 191.39 & 188.50 & 1.015 & \\
+240 & 400.16 & 376.99 & 1.061 & 17 \\
+1000 ($L{=}240$) & 400.16 & 1.061 & & 17 \\
+2000 ($L{=}240$) & 383.44 & 1.017 & & 18 \\
+3000 ($L{=}240$) & 380.18 & 1.008 & & 18 \\
+\bottomrule
+\end{tabular}
+\caption{Kernel velocity convergence $v/(\pi R)\to1$ as $L/N\to0$ (Phases~17--18).}
+\end{table}
+
+\numericsbox{BW geometric modular action in the XX model: kernel velocity $\to\pi R$ (ratio $1.008$ at $N=3000$), $\sigma/R$ scaling collapse across three decades of $L$, wavepacket tracking within $\approx8\%$, Hermite leakage $0.888\to0.158$ (Phases~4, 9, 17--18, 26). This is numerical evidence in a free-field model whose scaling limit is derived (\S7); BW action in general interacting models is Lemma~T3.}
+
+\section{Thermal deformation}
+At inverse temperature $\beta$, the kernel velocity interpolates exactly between the vacuum and thermal limits:
+\[
+v(\beta)=v_F\beta\tanh\!\left(\frac{\pi R}{v_F\beta}\right),
+\]
+the finite-temperature CFT interval weight at centre ($w(0)=\beta\tanh(\pi R/\beta)$ in $v=1$ units, from conformal mapping to the cylinder). Lattice measurement matches to $<0.2\%$ for all finite $\beta$ tested ($\beta=1$--$80$, $v_F\beta$ high-temperature limit included), with vacuum ratio $1.010$ at $L=80$ (Phases~28--29; data in \texttt{results/tables/table\_thermal\_velocity.csv}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_thermal.pdf}
+\caption{Thermal kernel velocity vs $v_F\beta\tanh(\pi R/(v_F\beta))$ (Phase~29).}
+\end{figure}
+
+\section{2+1D checks and interacting velocities}
+The $\pi$-flux Dirac dispersion $E=2\sqrt{\cos^2k_x+\cos^2k_y}$ is isotropic near $(\pi/2,\pi/2)$ ($v\to2$, $<0.1\%$ anisotropy at $k=0.1$; square-lattice scalar velocities likewise $<0.1\%$). Half-plane modular bond weights are linear in depth near the cut ($t(d)/d\approx2.87$ for $d\le4$, stable for $L_y=16$--$32$), the kernel is quasi-local (mean $|K|$ falling $10.9\to0.32\to0.077$ at separations $1,3,5$), and at finite temperature the near-cut slope crosses over $2.76\to2.58\to1.88\to0.75\to0.13\to0.02$ for $\beta=\infty,20,10,5,2,1$, approaching the local thermal form $K\approx\beta H_A$.
+
+For interacting periodic XXZ chains ($N=16$, $H=\sum[\tfrac12(S^+S^-+\mathrm{h.c.})+\Delta S^zS^z]$), boundary-twist curvature gives stiffness $\rho_s$ and the $S^z=1$ gap gives $v=\sqrt{2N\Delta E_1\rho_s}$ via Luttinger-liquid relations $\rho_s=vK/\pi$, $\Delta E_1=\pi v/(2KN)$:
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llll}
+\toprule
+$\Delta$ & $v$ (twist+gap) & Bethe \(v\) & error \\
+\midrule
+0   & 1.005 & 1.000 & $+0.5\%$ \\
+0.5 & 1.304 & 1.299 & $+0.4\%$ \\
+1.0 & 1.564 & 1.571 & $-0.4\%$ \\
+\bottomrule
+\end{tabular}
+\caption{XXZ velocities (Phases~65--66; $N=20$ values $1.302, 1.564$ unchanged). Open-chain gap extrapolation is log-correction dominated and is not used.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_xxzvel.pdf}
+\caption{XXZ spin velocities from twist stiffness plus $S^z=1$ gap vs Bethe ansatz ($N=16$; Phase~65).}
+\end{figure}
+
+Modular-operator spreading in XXZ at $N=18$--$20$ is $\Delta$-independent at accessible sizes (Pauli-support weights within radius $3$ $\approx0.51$ for $\Delta=0,0.5,1$ after trace centering, Phase~30), with no interacting anomaly detected --- encouraging, but at sizes where central-charge fits remain parity-biased, so this is not yet an interacting scaling-limit test.
+
+\section{General criterion and counterexamples}
+\theorembox{Scaling-limit criterion (conditional theorem, Buchholz--Verch + BW). If a lattice net's scaling limit satisfies locality, the spectrum condition, and geometric (BW) modular action, then the limit is a Lorentz-covariant AQFT; spinor fibers then carry $SL(2,\mathbb C)$ via the Hopf/projective identification $\mathbb{CP}^1\cong S^2$ of null directions \cite{hopf}. Half-sided modular inclusions \cite{bwies} are the mechanism generating boosts/null translations from nested algebras. Each hypothesis is necessary: anisotropic velocities ($v_x\ne v_y$), Lifshitz scaling ($z\ne1$), and thermal rest frames are lattice fixed points violating exactly one hypothesis at a time. Verifying the hypotheses in a given interacting model is Lemma~T3.}
+
+\section{Three open lemmas}\label{sec:open}
+\begin{enumerate}
+\item \textbf{(T3) Relativistic scaling limit with BW modular action in general models.} Derived here for XX (\S7) and supported numerically in free-field and small interacting systems; the general criterion is conditional (\S11). Closing it means proving the Buchholz--Verch hypotheses (plus geometric modular action) for at least one interacting net beyond Bethe-ansatz input, or finding a controlled counterexample.
+\item \textbf{(T2) Intrinsic homology plateau from homogeneity.} Robust numerically; persistence-form stability is proved conditional on the continuum slice limit, but the unconditional intrinsic statement is open and the naive good-cover form is false (\S6).
+\item \textbf{(T$_\eta$) Microscopic entropy density.} $\eta$ with independently fixed degeneracy/elementary scale $\ell_0$ --- an incorrect or circular identification would collapse the gravity link. This is Paper~III's subject (height-1 link counting gives $C_1\simeq2.0$ diamond / $1.42$ flat per interface, prescription-dependent at the $\sim40\%$ level; Palm-integral closure remains open).
+\end{enumerate}
+
+\conjecturebox{The three lemmas above are the decisive open problems of CMG. Progress on any one --- a proof of BW action in an interacting scaling limit, an unconditional persistence-plateau theorem, or an independent microscopic fixing of $\eta$ --- would materially change the framework's status; a counterexample to any one would falsify the corresponding emergence claim. Pre-registered held-out tests (new sizes/geometries/seeds with predictions recorded before running) are the immediate falsification route.}
+
+\section{Conclusion}
+CMG assembles proven operator-algebra and geometry theorems into a single conditional emergence narrative and tests its finite identities in $2$--$4$D causal sets and free-field/interacting lattice models: dimension estimators (exact Ulam intercept $2$), slice spectra ($d_s\to2$), homology plateaus (with explicit counterexamples delimiting them), an analytically derived Dirac scaling limit in XX, and quantitative BW modular flow including its thermal crossover and $\sigma/R$ collapse. What remains is exactly the three lemmas above. The framework's value at this stage is that each lemma is now a concrete mathematical target with numerical evidence, failure modes, and criteria for resolution --- not a qualitative slogan.
+
+\appendix
+\section{Novelty versus literature}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{3.1cm}p{5.2cm}p{5.6cm}}
+\toprule
+Approach & What it already provides & What CMG adds / how it differs \\
+\midrule
+Causal set theory (Bombelli et al.\ \cite{blms}; Major--Rideout--Surya \cite{mrs07,mrs09}) & Order+counting kinematics, dimension estimators, thickened-antichain homology recovery & Adds the algebra-net/modular layer: slice-$D$ operators from antichain bands, modular-flow temperature, and BW scaling tests in the same finite models; inherits MRS homology results and stress-tests them with counterexamples (raw good-cover failure). \\
+AQFT scaling algebras (Buchholz--Verch \cite{bv}; Borchers--Wiesbrock \cite{bwies}) & General theory of scaling limits and half-sided modular inclusions generating spacetime symmetries & Instantiates the criterion in explicit finite lattice/causet models with quantitative observables (kernel velocity $\to\pi R$, $\sigma/R$ collapse, thermal crossover); derives the XX fixed point analytically rather than positing it. \\
+Jacobson thermodynamics / entanglement equilibrium \cite{jac95,jac16} & Einstein equation from $\delta Q=TdS$ with $S=\eta A$, and from entanglement equilibrium (first order, conformal fields) & Supplies microscopic candidates for $\eta$ (height-1 link counting, spin-puncture saddle) and exposes their prescription dependence honestly (Paper~III); the equilibrium derivation itself is assumed, not re-proved. \\
+Holographic first laws (Faulkner et al.) & Ball first laws $\Rightarrow$ linearized Einstein equations assuming $S=A/4G_N$ and a holographic dual & Works in non-holographic finite models; no dual geometry is assumed. The CMG analogue of the first-law step is the finite-model entanglement first law plus local-equilibrium identification. \\
+LQG spin-puncture counting & $\eta=1/4$ fixing $\gamma$ in specific ensembles (known ensemble dependence $0.2375$--$0.2741$) & Cross-checks $\eta$ against an independent causal-set link-counting prescription ($C_1 s_1/\ell_0^2$); agreement is conditional because $\ell_0$ is not yet independently fixed. \\
+Persistence homology (Cohen-Steiner--Edelsbrunner--Harer \cite{cseh}) & Stability theorem for persistence diagrams & Applies stability to slice samples with measured Hausdorff/bottleneck quantiles (typical-case bounds well inside worst-case), and formulates the plateau intrinsically in persistence form after the good-cover form fails. \\
+\bottomrule
+\end{tabular}
+\caption{Positioning of CMG relative to neighbouring frameworks. CMG's claim is the unified finite-model chain --- order+counting $\to$ slice spectra/homology $\to$ modular scaling limits --- with explicit failure modes, not any single ingredient, all of which are established results cited above.}
+\end{table}
+
+\section{Status summary}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{6.2cm}p{3.4cm}p{4.6cm}}
+\toprule
+Claim & Status & Basis / gap \\
+\midrule
+Modular/material flow scaling $\sigma_\lambda=\alpha_{-\beta\lambda}$ & Theorem (finite) & Direct computation; verified $3\times10^{-13}$. \\
+Entanglement first law $\delta S=\delta\langle K\rangle$ & Theorem (finite) & Relative-entropy derivative; verified $9\times10^{-9}$. \\
+Metric from order+counting (Malament $+$ density) & Conditional theorem & Hypotheses: manifold-like scaling limit (\S4). \\
+Dimension emergence ($d_{\rm chain}, d_{\rm rel}, d_{\rm hom}$ consistent) & Numerically supported & Phases~1, 2, 5, 26, 27; Ulam intercept $1.997$. \\
+Slice spectral dimension $d_s\to2$ & Numerically supported & Phase~2 means $1.807\pm0.042$, $1.860\pm0.047$; convergence conditional. \\
+Homology plateau $(1,0)$ / $(1,1)$ / $T^2$ bars & Numerically supported; persistence-form conditional theorem & Phases~2, 6, 13; naive good-cover form false. \\
+XX scaling limit to Dirac field & Theorem (XX model) & Riemann-sum convergence, $O(1/N)$ errors (\S7). \\
+BW geometric modular flow (kernel $v\to\pi R$, collapse, wavepackets) & Numerically supported (XX); theorem in continuum QFT & Phases~4, 9, 17--18, 26; general interacting case open (T3). \\
+Thermal crossover $v(\beta)=v_F\beta\tanh(\pi R/v_F\beta)$ & Numerically supported & Phases~28--29, $<0.2\%$ for $\beta=1$--$80$. \\
+XXZ velocity $v=\sqrt{2N\Delta E_1\rho_s}$ & Numerically supported & Bethe agreement $<0.5\%$ (Phases~65--66); not a scaling-limit proof. \\
+General scaling-limit criterion (BV $+$ BW $+$ spectrum) & Conditional theorem & Hypotheses necessary (counterexamples, \S11); verification in interacting models open. \\
+Microscopic $\eta$ (entropy density) & Conjecture (open) & Paper~III: $C_1$ prescription-dependent; $\ell_0$ not independently fixed (T$_\eta$). \\
+\bottomrule
+\end{tabular}
+\caption{Consolidated status of CMG claims in this merged thread.}
+\end{table}
+
+\section{Reproducibility}
+All figures are regenerated from computation by \texttt{scripts/make\_figures.py} (data: \texttt{results/figdata/*.csv}); publication tables are aggregated by \texttt{scripts/make\_tables.py} (\texttt{results/tables/*.csv}, \texttt{results/manifest.json}). Canonical implementations live in the \texttt{cmg/} package (causets, estimators, homology, modular, xxz, persistence, graphs); the 74 numbered phase scripts in \texttt{scripts/} are the historical analysis record. Known-limit tests (\texttt{tests/test\_known\_limits.py}) check the Ulam intercept $2$, comparable fraction $1/2$, $C_\infty(r)$ convergence, and kernel velocity $\to\pi R$; CI runs compileall, the test suite, and reproduce entry points. Builds: \texttt{python scripts/build\_papers.py}. Key scripts for this paper: \texttt{phase1\_2d.py}, \texttt{phase2\_all.py}, \texttt{phase4\_wavepacket.py}, \texttt{phase9\_all.py}, \texttt{phase13\_torus.py}, \texttt{phase17--18} (via \texttt{cmg.modular}), \texttt{phase22\_scaling.py}, \texttt{phase26\_holdout.py}, \texttt{phase27\_dimfit.py}, \texttt{phase28--29} (thermal), \texttt{phase65--66} (XXZ velocities). Full audit trail: \texttt{CMG\_status.md}; document manifest: \texttt{DOCUMENTS.md}.
+
+\nocite{bw,malament,lr,mrs07,mrs09,cseh,bv,bwies,hopf}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

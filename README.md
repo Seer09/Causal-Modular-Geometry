@@ -9,9 +9,10 @@ tested numerically in 2D/3D/4D causal sets and free-field lattice models.
 Full details: `CMG_status.md`.
 
 **Which PDF to read/cite:** `papers/CMG_All.pdf` is the canonical complete
-manuscript (Parts I–IX); `papers/CMG_Paper1–3_*.pdf` are the canonical
-short papers. The `Part*.pdf` files are supplementary excerpts of
-`CMG_All`. See `DOCUMENTS.md` for the full manifest and build commands.
+manuscript (Parts I–IX); `papers/CMG_Flagship.pdf` is the canonical merged
+foundations/modular-flow paper (Papers I+II) and `papers/CMG_Paper3_*.pdf`
+covers entropy density. The `Part*.pdf` files are supplementary excerpts
+of `CMG_All`. See `DOCUMENTS.md` for the full manifest and build commands.
 
 ## Core relations
 
@@ -70,7 +71,7 @@ Build the papers (requires latexmk/pdflatex/bibtex; sources in `latex/`,
 shared bibliography in `latex/refs.bib`, outputs copied to `papers/`):
 
 ```bash
-python scripts/build_papers.py          # Papers I-III + compendium
+python scripts/build_papers.py          # Flagship + Papers I-III + compendium
 python scripts/build_papers.py --parts  # Parts I-IX
 python scripts/build_papers.py --all    # everything
 ```

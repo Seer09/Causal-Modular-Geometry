@@ -21,7 +21,7 @@ LATEX = ROOT / "latex"
 BUILD = LATEX / "build"
 OUT = ROOT / "papers"
 
-PAPERS = ["CMG_Paper1_Foundations", "CMG_Paper2_ModularFlow", "CMG_Paper3_Entropy", "CMG_All"]
+PAPERS = ["CMG_Flagship", "CMG_Paper1_Foundations", "CMG_Paper2_ModularFlow", "CMG_Paper3_Entropy", "CMG_All"]
 PARTS = [f"Part{i}_{name}" for i, name in enumerate(
     ["ProvenIngredients", "AxiomsTheorems", "NumericalMethods", "DimensionSpectra",
      "BW_Lorentz", "Homology", "Entropy", "HeightField", "Appendices"], start=1)]

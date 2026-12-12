@@ -1,24 +1,30 @@
 # Documents — which PDF to read and cite
 
-The repository contains 13 PDFs built from 13 LaTeX documents in `latex/`
-(outputs in `papers/`). They are **not** 13 independent papers. The
-canonical hierarchy (established in Audit 3) is:
+The repository contains 14 PDFs built from 14 LaTeX documents in `latex/`
+(outputs in `papers/`). They are **not** 14 independent papers. The
+canonical hierarchy (established in Audit 3, extended in Phase 1) is:
 
 - **Canonical complete manuscript:** `CMG_All` — Parts I–IX bound in one
   volume. Cite this for the full framework.
-- **Canonical short papers:** Papers I–III — condensed, standalone
-  journal-style rewrites. Cite these for the individual results.
+- **Canonical flagship paper:** `CMG_Flagship` — the merged Papers I+II
+  narrative (foundations → Bisognano–Wichmann scaling collapse), with
+  novelty-vs-literature and theorem/conjecture/numerical-support status
+  tables. Cite this for the merged foundations/modular-flow thread.
+- **Canonical short papers:** Paper III (entropy/height fields — not part
+  of the flagship merge) and, as detailed expansions, Papers I–II.
+  Cite the Flagship for the merged I+II thread, Paper III for entropy.
 - **Supplementary excerpts:** Parts I–IX as separate PDFs — chapter-length
   excerpts of `CMG_All`, kept for easy per-topic reading and building.
-  Do not cite the excerpts; cite `CMG_All` or the relevant Paper.
+  Do not cite the excerpts; cite `CMG_All`, the Flagship, or Paper III.
 
 ## Manifest
 
 | PDF (`papers/`) | Source (`latex/`) | Pages | Status and role |
 |---|---|---|---|
 | `CMG_All.pdf` | `CMG_All.tex` | 40 | **Canonical complete manuscript** (Parts I–IX). Start here for everything. |
-| `CMG_Paper1_Foundations.pdf` | `CMG_Paper1_Foundations.tex` | 12 | **Canonical Paper I** — condensed rewrite drawing on Parts I, II, IV, VI: axioms, dimension emergence, slice spectra, homology. |
-| `CMG_Paper2_ModularFlow.pdf` | `CMG_Paper2_ModularFlow.tex` | 11 | **Canonical Paper II** — condensed rewrite/expansion of Part V (plus the scaling-limit criterion of Part II): BW modular flow, Lorentz emergence, thermal deformation, XXZ velocities. |
+| `CMG_Flagship.pdf` | `CMG_Flagship.tex` | 15 | **Canonical flagship paper** — merged Papers I+II: foundations → dimension/slice/homology emergence → XX scaling limit → BW scaling collapse → general criterion + three open lemmas; novelty and status tables included. |
+| `CMG_Paper1_Foundations.pdf` | `CMG_Paper1_Foundations.tex` | 12 | Detailed expansion of Flagship §§2–6 (merged into the Flagship in Phase 1) — Parts I, II, IV, VI material: axioms, dimension emergence, slice spectra, homology. |
+| `CMG_Paper2_ModularFlow.pdf` | `CMG_Paper2_ModularFlow.tex` | 11 | Detailed expansion of Flagship §§7–11 (merged into the Flagship in Phase 1) — Part V material: BW modular flow, Lorentz emergence, thermal deformation, XXZ velocities. |
 | `CMG_Paper3_Entropy.pdf` | `CMG_Paper3_Entropy.tex` | 11 | **Canonical Paper III** — condensed rewrite of Parts VII–VIII: microscopic entropy density, Palm attempts, height field and KPZ fluctuations. |
 | `Part1_ProvenIngredients.pdf` | `Part1_ProvenIngredients.tex` | 8 | Supplementary excerpt of `CMG_All` Part I. |
 | `Part2_AxiomsTheorems.pdf` | `Part2_AxiomsTheorems.tex` | 5 | Supplementary excerpt of `CMG_All` Part II. |
@@ -45,12 +51,12 @@ Page counts as built in Audit 3; they may drift by a page as sources evolve.
 ## Build
 
 ```bash
-python scripts/build_papers.py          # Papers I-III + CMG_All -> papers/
+python scripts/build_papers.py          # Flagship + Papers I-III + CMG_All -> papers/
 python scripts/build_papers.py --parts  # Parts I-IX -> papers/
 python scripts/build_papers.py --all    # everything
 python scripts/make_figures.py          # regenerate latex/figs/*.pdf first if data changed
 ```
 
-Suggested citation practice: cite `CMG_All` for the framework as a whole
-and the relevant Paper (I, II, or III) for specific results on foundations,
-modular flow, or entropy density respectively.
+Suggested citation practice: cite `CMG_All` for the framework as a whole,
+`CMG_Flagship` for the merged foundations/modular-flow results, and
+Paper III for entropy-density/height-field results.
