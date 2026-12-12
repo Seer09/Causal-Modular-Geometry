@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "causal-modular-geometry"
+version = "0.1.0"
+description = "Causal Modular Geometry (CMG): conditional emergence of geometry, modular flow and entropy density from causal order, counting and modular theory"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Seer09" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "ripser>=0.6",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+include = ["cmg*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

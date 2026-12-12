@@ -57,6 +57,16 @@ python scripts/phase1_2d.py         # 2D estimators, slice D, homology, links
 python scripts/phase26_holdout.py   # fresh-seed replication battery
 python scripts/make_figures.py      # regenerate latex/figs/*.pdf + results/figdata/*.csv
 python -m compileall -q scripts     # syntax check all scripts
+python -m pytest -q                 # library + reproducibility test suite (tests/)
+```
+
+Build the papers (requires latexmk/pdflatex/bibtex; sources in `latex/`,
+shared bibliography in `latex/refs.bib`, outputs copied to `papers/`):
+
+```bash
+python scripts/build_papers.py          # Papers I-III + compendium
+python scripts/build_papers.py --parts  # Parts I-IX
+python scripts/build_papers.py --all    # everything
 ```
 
 Longer explorations (all in `scripts/`): `phase2_all.py` (multi-seed upgrades), `phase3_all.py`

@@ -1,6 +1,7 @@
 \documentclass[12pt,a4paper]{article}
 \input{cmg_preamble}
 \title{Causal Modular Geometry, Part III:\\ Numerical Methods}
+\hypersetup{pdftitle={Causal Modular Geometry, Part III: Numerical Methods}}
 \author{Seer09}
 \date{\today}
 \begin{document}
@@ -77,10 +78,7 @@ Causal homology & \(N\approx10^3\)--\(3\times10^3\) & \(\rho=60\)--\(120\) & 2--
 \textbf{ED.} Bit-basis sparse Hamiltonians; Lanczos (`eigsh`) for ground/excited states; twist phases on boundary bonds; reduced density matrices by tensor reshape with interleaved $(i_k,o_k)$ axes.
 \textbf{Palm MC.} Uniform/importance samples in $\ell_0$ units ($\rho=1$); empirical conditional tables with step/linear/log-linear interpolation as stated; shell volumes by top-cap quadrature.
 
-\begin{thebibliography}{9}
-\bibitem{mrs} Major, Rideout, Surya (2007, 2009).
-\bibitem{cseh} Cohen-Steiner, Edelsbrunner, Harer (2007).
-\bibitem{dinic} Dinic, Algorithm for solution of a problem of maximum flow in networks (1970).
-\bibitem{ripser} Bauer, Ripser: efficient computation of Vietoris--Rips persistence barcodes (2021).
-\end{thebibliography}
+\nocite{mrs07,mrs09,cseh,dinic,ripser}
+\bibliographystyle{unsrt}
+\bibliography{refs}
 \end{document}

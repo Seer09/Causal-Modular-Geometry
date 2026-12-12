@@ -1,0 +1,5 @@
+# latexmk configuration for CMG documents.
+# Build with: python scripts/build_papers.py   (or: latexmk -pdf <doc>.tex)
+$pdf_mode = 1;
+$pdflatex = 'pdflatex -interaction=nonstopmode %O %S';
+$bibtex_use = 2;

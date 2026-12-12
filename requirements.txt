@@ -1,0 +1,8 @@
+# Runtime dependencies (see also pyproject.toml).
+# ripser is only needed by the persistence scripts
+# (phase12_ripser.py, phase13_torus.py, cmg/persistence.py, ...);
+# matplotlib is only needed by scripts/make_figures.py.
+numpy>=1.26
+scipy>=1.11
+ripser>=0.6
+matplotlib>=3.8

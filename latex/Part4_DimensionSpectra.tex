@@ -1,6 +1,7 @@
 \documentclass[12pt,a4paper]{article}
 \input{cmg_preamble}
 \title{Causal Modular Geometry, Part IV:\\ Dimension and Spectral Emergence}
+\hypersetup{pdftitle={Causal Modular Geometry, Part IV: Dimension and Spectral Emergence}}
 \author{Seer09}
 \date{\today}
 \begin{document}
@@ -59,9 +60,7 @@ Dimension emerges only after fluctuation corrections are modeled: pure-power fit
 \section{Estimator definitions}
 Longest-chain estimator: fit $\log L_{\max}=a+\beta\log N$ (pure) or $L_{\max}=c_dN^{1/d}(\ln N)^{\alpha_d}$ (corrected); dimension $d=1/\beta$ in pure fits, $d$ fixed in corrected fits with $\alpha_d$ measured. Relation fraction: $F=N_{\rm comp}/\binom N2$ with $N_{\rm comp}$ counted by BIT sweeps. Slice spectral dimension: $p_t\sim t^{-d_s/2}$ from lazy-walk return probabilities $\widehat{p_t}=N^{-1}\operatorname{Tr}P^t$ (Hutchinson probes), fitted in pre-saturation windows ($p_t\gg1/N$).
 
-\begin{thebibliography}{9}
-\bibitem{ulam} Ulam, Monte Carlo problems (1961); Hammersley (1972) [longest increasing subsequences].
-\bibitem{myr} Myrheim, Statistical mechanics of causal sets (1978); Meyer (2005) [dimension estimators].
-\bibitem{blms} Bombelli et al. (1987).
-\end{thebibliography}
+\nocite{ulam,myr,blms}
+\bibliographystyle{unsrt}
+\bibliography{refs}
 \end{document}

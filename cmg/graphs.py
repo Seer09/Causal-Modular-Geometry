@@ -98,8 +98,10 @@ def homology_from_U(U):
                     parent[rj] = ri
     b0 = len(set(find(i) for i in range(M)))
     E = len(edges)
-    if E == M * (M - 1) // 2:
-        return b0, 0, E
+    # NOTE (Audit 3): the original phase10 code short-circuited complete
+    # graphs to b1=0.  That is wrong when the 1-skeleton is complete but
+    # some triple has empty common intersection (hollow triangle: b1=1).
+    # Always build the triangle columns instead; cost is O(M^3) bitmask ops.
     cols = []
     for i in range(M):
         for j in range(i + 1, M):
