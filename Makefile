@@ -3,6 +3,7 @@
 PY ?= python
 
 .PHONY: all reproduce figures tables papers parts check test clean
+# (tables target below)
 
 all: figures papers
 
@@ -13,6 +14,9 @@ reproduce:
 
 figures:
 	$(PY) scripts/make_figures.py
+
+tables:
+	$(PY) scripts/make_tables.py
 
 papers:
 	$(PY) scripts/build_papers.py

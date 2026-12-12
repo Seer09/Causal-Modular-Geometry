@@ -61,6 +61,7 @@ python scripts/phase_eta.py         # spin-puncture eta saddle
 python scripts/phase1_2d.py         # 2D estimators, slice D, homology, links
 python scripts/phase26_holdout.py   # fresh-seed replication battery
 python scripts/make_figures.py      # regenerate latex/figs/*.pdf + results/figdata/*.csv
+python scripts/make_tables.py       # aggregate figdata -> results/tables/*.csv + results/manifest.json
 python -m compileall -q scripts     # syntax check all scripts
 python -m pytest -q                 # library + reproducibility test suite (tests/)
 ```

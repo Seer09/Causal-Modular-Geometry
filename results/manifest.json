@@ -1,0 +1,47 @@
+{
+  "generated_by": "scripts/make_tables.py (from results/figdata/*.csv produced by scripts/make_figures.py)",
+  "headline_values": {
+    "dim2_pure_power_d": 1.8863390616040274,
+    "dim3_L_over_N13_largest": 2.1351308634618786,
+    "dim3_pure_power_d": 2.6115787303902516,
+    "dim4_ratio_largest": 0.940698129094634,
+    "dim4_ratio_mean": 0.983023571910052,
+    "direct_diamond_C1": 1.928933332031928,
+    "direct_flat_C1": 1.3332599827107998,
+    "kpz_beta_fit_Tge2": 0.35150930059585217,
+    "kpz_beta_fit_Tge4": 0.3052792834488785,
+    "slice_ds_mean_L3": 1.8068635013335108,
+    "slice_ds_mean_L4": 1.8595099085306106,
+    "slice_ds_std_L3": 0.0418162959574118,
+    "slice_ds_std_L4": 0.04672280547160141,
+    "thermal_max_rel_err": 0.0018830267088632857,
+    "ulam_intercept_a": 1.9974580714336803,
+    "ulam_slope_b": -1.7274485070939125,
+    "xxz_max_rel_err_vs_bethe": 0.004809601216495318
+  },
+  "sources": {
+    "fig_ballcoeff": "Phases 21/23; diamond seed 8600 (+T*100), flat seed 8600",
+    "fig_bw_traj": "Phase 4; deterministic (XX chain N=800, L=80, sigma=7)",
+    "fig_dim2": "Phase 27; seeds 31000,31001 (+N offset), exact-N 2D sprinklings",
+    "fig_dim3": "Phase 27; seeds 32000+N//100+sd, exact-N 3D diamonds",
+    "fig_dim4": "Phases 5/27; seed 33000+N per size, 4D diamonds",
+    "fig_heightcorr": "Phases 38/40; flat seed 8600, diamond seed 9500",
+    "fig_kpz": "Phase 50; seeds 61000+10*T*1000+s for s in 0..299",
+    "fig_kpz2": "Phase 50; same data as fig_kpz plus KPZ T^(1/3) reference",
+    "fig_palm": "Summary of Phases 36-73 (Paper III table); Direct bars recomputed in fig_ballcoeff",
+    "fig_persist": "Phase 13; seed 555, rho=120, hw=2, k=10",
+    "fig_sliced": "Phase 2; seeds 310-312 (L=3), 410-412 (L=4), rho=120, walk RNG 99",
+    "fig_thermal": "Phase 29; deterministic (XX chain N=800, L=80)",
+    "fig_xxzvel": "Phase 65; deterministic ED (periodic XXZ, N=16)"
+  },
+  "tables": {
+    "table_ballcoeff": "fig_ballcoeff",
+    "table_dimension_estimators": "derived fits from fig_dim2/fig_dim3/fig_dim4",
+    "table_heightcorr": "fig_heightcorr",
+    "table_kpz_ensemble": "fig_kpz",
+    "table_palm": "fig_palm plus per-method phase sources",
+    "table_slice_spectral": "fig_sliced per-seed values",
+    "table_thermal_velocity": "fig_thermal plus derived rel_err",
+    "table_xxz_velocities": "fig_xxzvel plus derived rel_err"
+  }
+}

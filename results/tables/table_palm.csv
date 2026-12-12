@@ -1,0 +1,6 @@
+method,flat_C1,diamond_C1,source
+Gaussian indep.,2.15,,Phase 36
+Joint step-binned,1.5,0.99,"Phases 57, 68 (corrected)"
+m=0 factorized,1.53,,Phase 73
+Synthetic height field,2.26,1.39,"Phases 70, 67 (full slab)"
+Direct,1.3332599827107998,1.928933332031928,Phases 21-23 / recomputed in fig_ballcoeff

@@ -81,3 +81,21 @@ def test_fig_kpz_std_grows():
     rows = _rows("fig_kpz")
     stds = [float(r["std_H"]) for r in rows]
     assert stds[-1] > stds[0]
+
+
+def test_tables_and_manifest():
+    import json
+
+    tables = sorted(p.stem for p in (ROOT / "results" / "tables").glob("*.csv"))
+    assert tables == [
+        "table_ballcoeff", "table_dimension_estimators", "table_heightcorr",
+        "table_kpz_ensemble", "table_palm", "table_slice_spectral",
+        "table_thermal_velocity", "table_xxz_velocities",
+    ]
+    manifest = json.loads((ROOT / "results" / "manifest.json").read_text(encoding="utf-8"))
+    hv = manifest["headline_values"]
+    assert hv["ulam_intercept_a"] == pytest.approx(2.0, abs=0.05)
+    assert hv["thermal_max_rel_err"] < 0.01
+    assert hv["xxz_max_rel_err_vs_bethe"] < 0.01
+    assert hv["slice_ds_mean_L3"] == pytest.approx(1.807, abs=0.02)
+    assert hv["slice_ds_mean_L4"] == pytest.approx(1.860, abs=0.02)
