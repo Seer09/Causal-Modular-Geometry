@@ -1,0 +1,26 @@
+# YAML 1.2 citation metadata.  When a Zenodo DOI is minted for a
+# release, add it under `identifiers` below.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Causal Modular Geometry (CMG)"
+abstract: >-
+  Conditional emergence framework in which spacetime geometry is derived
+  from causal order and counting, modular flow gives temperature/time,
+  and entropy equilibrium gives gravity.  Includes the manuscript
+  (canonical compendium and Papers I-III), the shared cmg/ Python
+  library, 74 numbered phase scripts, figure/table generation, and a
+  test suite checking the framework's known limits.
+authors:
+  - name: "Seer09"
+version: 0.1.0
+date-released: 2026-12-12
+license: MIT
+url: "https://github.com/Seer09/Causal-Modular-Geometry"
+repository-code: "https://github.com/Seer09/Causal-Modular-Geometry"
+keywords:
+  - causal sets
+  - modular theory
+  - Bisognano-Wichmann
+  - entropy density
+  - persistence homology
+  - spectral dimension

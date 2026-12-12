@@ -2,9 +2,14 @@
 # in README.md; this Makefile is a convenience for Unix-like shells.
 PY ?= python
 
-.PHONY: all figures papers parts check test clean
+.PHONY: all reproduce figures tables papers parts check test clean
 
 all: figures papers
+
+reproduce:
+	$(PY) scripts/phase22_scaling.py
+	$(PY) scripts/phase_eta.py
+	$(PY) scripts/phase26_holdout.py
 
 figures:
 	$(PY) scripts/make_figures.py

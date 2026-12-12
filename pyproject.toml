@@ -7,7 +7,7 @@ name = "causal-modular-geometry"
 version = "0.1.0"
 description = "Causal Modular Geometry (CMG): conditional emergence of geometry, modular flow and entropy density from causal order, counting and modular theory"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Seer09" }]
 dependencies = [

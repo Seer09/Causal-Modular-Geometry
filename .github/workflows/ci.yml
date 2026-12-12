@@ -29,6 +29,7 @@ jobs:
         run: |
           python scripts/phase22_scaling.py
           python scripts/phase_eta.py
+          python scripts/phase26_holdout.py
           python scripts/make_figures.py --only fig_dim2,fig_thermal
 
   latex:
