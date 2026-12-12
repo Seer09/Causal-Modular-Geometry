@@ -34,7 +34,9 @@ import numpy as np
 
 import sys as _cmg_sys
 _cmg_sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from cmg.causets import gen2, gen4, heights_longest, heights_nd  # noqa: E402
+from cmg.causets import gen2_exact, gen3_exact, gen4, heights_nd  # noqa: E402
+from cmg.estimators import longest_chain_2d, stacked_spectral_dimension, ulam_fit  # noqa: E402
+from cmg.modular import wavepacket_trajectory, xx_kernel_velocity  # noqa: E402
 from cmg.xxz import bethe_v, build_periodic  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -66,28 +68,18 @@ def save(fig, name, rows, header):
 
 # ---------------------------------------------------------------- dim2 (Ph.27)
 def fig_dim2():
-    def longest2d(u, v):
-        return heights_longest(u, v)[1]
-
-    def gen2_exact(Lbox, Nt, seed):
-        r = np.random.default_rng(seed)
-        pts = r.random((Nt, 2)) * Lbox
-        idx = np.lexsort((pts[:, 1], pts[:, 0]))
-        pts = pts[idx]
-        return pts[:, 0].copy(), pts[:, 1].copy()
-
     rows, Ns, Lms, per_seed = [], [], [], []
     for Nt in [250, 500, 1000, 2000, 4000, 8000]:
         Ls = []
         for sd in [31000, 31001]:
             u, v = gen2_exact(4.0, Nt, sd + Nt)
-            Ls.append(longest2d(u, v))
+            Ls.append(longest_chain_2d(u, v))
         per_seed.append(Ls)
         Ns.append(Nt); Lms.append(float(np.mean(Ls)))
         rows.append([Nt, Ls[0], Ls[1], float(np.mean(Ls))])
     Ns = np.array(Ns, float); Lms = np.array(Lms, float)
     x = Ns ** (-1 / 3); y = Lms / np.sqrt(Ns)
-    b, a = np.polyfit(x, y, 1)
+    a, b, _pure = ulam_fit(Ns, Lms)
     print(f"fig_dim2: L/sqrtN = {a:.3f} + {b:.3f} N^(-1/3)")
     fig, ax = plt.subplots(figsize=(5, 3.5))
     xs = np.array([p[0] for p in per_seed]); ys = np.array(per_seed) / np.sqrt(Ns)[:, None]
@@ -100,20 +92,6 @@ def fig_dim2():
 
 # ---------------------------------------------------------------- dim3 (Ph.27)
 def fig_dim3():
-    def gen3_exact(T, Nt, seed):
-        r = np.random.default_rng(seed)
-        pts = []; got = 0
-        while got < Nt:
-            m = 16384
-            t = r.random(m) * T
-            xy = (r.random((m, 2)) - 0.5) * T
-            rad2 = np.sum(xy * xy, axis=1)
-            lim = np.minimum(t, T - t)
-            keep = rad2 <= lim * lim
-            pts.append(np.column_stack([t[keep], xy[keep]])); got += int(np.sum(keep))
-        P = np.vstack(pts)[:Nt]
-        return P[np.argsort(P[:, 0])]
-
     rows, Ns, Lms = [], [], []
     for Nt, nseed in [(500, 2), (1500, 2), (4000, 2), (10000, 1)]:
         Ls = []
@@ -157,60 +135,7 @@ def fig_dim4():
 
 # ---------------------------------------------------------------- sliced (Ph.2)
 def fig_sliced():
-    def stacked_ds(L, rho, seed):
-        u, v, N = gen2(L, rho, seed)
-        h, hmax = heights_longest(u, v)
-        x = (u - v) / 2
-        dh = 4
-        layer = h // dh
-        nl = int(layer.max()) + 1
-        layers = [np.where(layer == k)[0] for k in range(nl)]
-        rws = []; cls = []
-        for idxs in layers:
-            if len(idxs) < 2:
-                continue
-            order = idxs[np.argsort(x[idxs])]; xs = x[order]
-            for a, b in zip(order[:-1], order[1:]):
-                rws.append(a); cls.append(b)
-        for k in range(nl - 1):
-            A = layers[k]; B = layers[k + 1]
-            if len(A) == 0 or len(B) == 0:
-                continue
-            oa = np.argsort(x[A]); ob = np.argsort(x[B])
-            A = A[oa]; B = B[ob]; xa = x[A]; xb = x[B]
-            pos = np.searchsorted(xa, xb)
-            for jj, p in enumerate(B):
-                cand = []
-                if pos[jj] < len(A):
-                    cand.append(A[pos[jj]])
-                if pos[jj] > 0:
-                    cand.append(A[pos[jj] - 1])
-                q = min(cand, key=lambda qq: abs(x[qq] - x[p])); rws.append(p); cls.append(q)
-            pos = np.searchsorted(xb, xa)
-            for ii, p in enumerate(A):
-                cand = []
-                if pos[ii] < len(B):
-                    cand.append(B[pos[ii]])
-                if pos[ii] > 0:
-                    cand.append(B[pos[ii] - 1])
-                q = min(cand, key=lambda qq: abs(x[qq] - x[p])); rws.append(p); cls.append(q)
-        rws = np.array(rws); cls = np.array(cls)
-        Amat = sp.csr_matrix((np.ones(len(rws)), (rws, cls)), shape=(N, N))
-        Amat = Amat + Amat.T; Amat.data[:] = 1.0; Amat.setdiag(0); Amat.eliminate_zeros()
-        deg = np.asarray(Amat.sum(axis=1)).ravel(); deg[deg == 0] = 1
-        Dm12 = sp.diags(1 / np.sqrt(deg))
-        R = 24
-        r = np.random.default_rng(99)
-        Z = r.choice([-1.0, 1.0], size=(N, R)); V = Z.copy(); traces = {}
-        rec = [5, 8, 12, 20, 30, 50, 80, 120]
-        for step in range(1, 121):
-            V = (V + Dm12 @ (Amat @ (Dm12 @ V))) / 2
-            if step in rec:
-                traces[step] = float(np.mean(np.sum(Z * V, axis=0)) / N)
-        steps = np.array(rec, float); pt = np.array([traces[int(s)] for s in rec])
-        sel = pt > 5.0 / N
-        slope = np.polyfit(np.log(steps[sel]), np.log(pt[sel]), 1)[0]
-        return -2 * slope
+    stacked_ds = stacked_spectral_dimension  # cmg.estimators (Phase 2)
 
     rows = []
     fig, ax = plt.subplots(figsize=(5, 3.5))
@@ -229,31 +154,9 @@ def fig_sliced():
 
 # ---------------------------------------------------------------- bw_traj (Ph.4)
 def fig_bw_traj():
-    def xx_K(N, L):
-        start = (N - L) // 2
-        H1 = np.zeros((N, N)); idx = np.arange(N - 1)
-        H1[idx, idx + 1] = -1; H1[idx + 1, idx] = -1
-        ev, vec = np.linalg.eigh(H1); occ = vec[:, :N // 2]; C = occ @ occ.T
-        A = np.arange(start, start + L); CA = C[np.ix_(A, A)]
-        nu, V = np.linalg.eigh(CA); nuc = np.clip(nu, 1e-13, 1 - 1e-13)
-        return V @ np.diag(np.log((1 - nuc) / nuc)) @ V.T
-
-    N = 800; L = 80; K = xx_K(N, L); evals, V = np.linalg.eigh(K)
-    R = L / 2; xs = np.arange(L) - (L - 1) / 2; j0 = L // 2; x0 = xs[j0]
-    sigma = 7.0; kF = np.pi / 2
-    psi0 = np.exp(-(xs - x0) ** 2 / (2 * sigma * sigma)) * np.exp(1j * kF * np.arange(L))
-    psi0 = psi0 / np.linalg.norm(psi0); coeff = V.T @ psi0
-    rows = []
-    taus = np.array([0, 0.02, 0.04, 0.06, 0.08, 0.10, 0.14])
-    means = []
-    for tau in taus:
-        psi = V @ (np.exp(1j * tau * evals) * coeff)
-        p = np.abs(psi) ** 2; p = p / p.sum()
-        mean = float(np.sum(p * xs)); means.append(abs(mean))
-        pred = abs(R * np.tanh(np.pi * tau + np.arctanh(x0 / R)))
-        rows.append([tau, abs(mean), pred])
-    means = np.array(means)
-    cont = np.abs(R * np.tanh(np.pi * taus + np.arctanh(x0 / R)))
+    # cmg.modular.wavepacket_trajectory (Phase 4), sigma=7, kF=+pi/2.
+    taus, means, cont = wavepacket_trajectory()
+    rows = [[float(t), float(m), float(c)] for t, m, c in zip(taus, means, cont)]
     fig, ax = plt.subplots(figsize=(5, 3.5))
     ax.plot(taus, means, "o-", label=r"$|\langle x\rangle|$ lattice")
     ax.plot(taus, cont, "--", label="continuum flow (magnitude)")
@@ -263,24 +166,13 @@ def fig_bw_traj():
 
 # ---------------------------------------------------------------- thermal (Ph.29)
 def fig_thermal():
+    # cmg.modular.xx_kernel_velocity (Phase 29), N=800, L=80, vF=2.
     N = 800; L = 80; R = L / 2; vF = 2.0
-    H1 = np.zeros((N, N)); idx = np.arange(N - 1)
-    H1[idx, idx + 1] = -1; H1[idx + 1, idx] = -1
-    evals, vec = np.linalg.eigh(H1)
-    start = (N - L) // 2; A = np.arange(start, start + L); j0 = L // 2
     rows = []
     betas = [80.0, 60.0, 40.0, 30.0, 20.0, 15.0, 10.0, 7.0, 5.0, 3.0, 2.0, 1.0]
     vs = []
     for beta in betas:
-        f = 1.0 / (np.exp(np.clip(beta * evals, -60, 60)) + 1.0)
-        pred = vF * beta * np.tanh(np.pi * R / (vF * beta))
-        C = (vec * f) @ vec.T; CA = C[np.ix_(A, A)]
-        nu, V = np.linalg.eigh(CA); nuc = np.clip(nu, 1e-12, 1 - 1e-12)
-        K = V @ np.diag(np.log((1 - nuc) / nuc)) @ V.T
-        v = 0.0
-        for d in range(1, L, 2):
-            if j0 + d < L:
-                v += -2 * d * K[j0, j0 + d] * np.sin(d * np.pi / 2)
+        v, pred = xx_kernel_velocity(N, L, beta=beta)
         vs.append(v); rows.append([beta, v, pred])
         print(f"fig_thermal: beta={beta} v={v:.3f} pred={pred:.3f}")
     betas = np.array(betas); vs = np.array(vs)

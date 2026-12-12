@@ -180,3 +180,37 @@ def stacked_edges(u, v, rho_seed=0):
             q = min(cand, key=lambda qq: abs(x[qq] - x[p]))
             edges.add((int(min(p, q)), int(max(p, q))))
     return sorted(edges), layer, nl, h
+
+
+def gen2_exact(Lbox, Nt, seed):
+    """Exactly Nt uniform points in [0, Lbox]^2, sorted lexicographically.
+
+    From phase27_dimfit.py (wide-N Ulam fits use fixed-N ensembles,
+    unlike gen2 which Poissonises N).
+    """
+    r = np.random.default_rng(seed)
+    pts = r.random((Nt, 2)) * Lbox
+    idx = np.lexsort((pts[:, 1], pts[:, 0]))
+    pts = pts[idx]
+    return pts[:, 0].copy(), pts[:, 1].copy()
+
+
+def gen3_exact(T, Nt, seed):
+    """Exactly Nt points in a 3D diamond (2 spatial dims) by rejection.
+
+    From phase27_dimfit.py.
+    """
+    r = np.random.default_rng(seed)
+    pts = []
+    got = 0
+    while got < Nt:
+        m = 16384
+        t = r.random(m) * T
+        xy = (r.random((m, 2)) - 0.5) * T
+        rad2 = np.sum(xy * xy, axis=1)
+        lim = np.minimum(t, T - t)
+        keep = rad2 <= lim * lim
+        pts.append(np.column_stack([t[keep], xy[keep]]))
+        got += int(np.sum(keep))
+    P = np.vstack(pts)[:Nt]
+    return P[np.argsort(P[:, 0])]
