@@ -10,8 +10,9 @@ canonical hierarchy (established in Audit 3, extended in Phase 1) is:
   narrative (foundations → Bisognano–Wichmann scaling collapse), with
   novelty-vs-literature and theorem/conjecture/numerical-support status
   tables. Cite this for the merged foundations/modular-flow thread.
-- **Canonical short papers:** Paper III (entropy/height fields — not part
-  of the flagship merge) and, as detailed expansions, Papers I–II.
+- **Other short papers:** Paper III (canonical; entropy/height fields —
+  not part of the flagship merge) and Papers I–II as detailed expansions
+  of Flagship §§2–6 and §§7–11 respectively.
   Cite the Flagship for the merged I+II thread, Paper III for entropy.
 - **Supplementary excerpts:** Parts I–IX as separate PDFs — chapter-length
   excerpts of `CMG_All`, kept for easy per-topic reading and building.
@@ -36,7 +37,7 @@ canonical hierarchy (established in Audit 3, extended in Phase 1) is:
 | `Part8_HeightField.pdf` | `Part8_HeightField.tex` | 4 | Supplementary excerpt of `CMG_All` Part VIII. |
 | `Part9_Appendices.pdf` | `Part9_Appendices.tex` | 7 | Supplementary excerpt of `CMG_All` Part IX (appendices). |
 
-Page counts as built in Audit 3; they may drift by a page as sources evolve.
+Page counts as built in Audit 3 / Phase 1; they may drift by a page as sources evolve.
 
 ## Non-document files in `latex/`
 
