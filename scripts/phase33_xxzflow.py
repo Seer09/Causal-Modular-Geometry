@@ -1,7 +1,7 @@
 import numpy as np
 from pathlib import Path
 from scipy.sparse.linalg import eigsh
-exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase30_xxz.py')).read().split("\nN=18")[0])
+exec(open(Path(__file__).with_name('phase30_xxz.py')).read().split("\nN=18")[0])
 
 N=18; Lsub=9; center=4
 dim=1<<Lsub

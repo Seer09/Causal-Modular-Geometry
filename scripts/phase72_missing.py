@@ -45,7 +45,7 @@ for dim in [1,2,3]:
     print(f' dim{dim} top persistences={[round(float(pers[i]),3) for i in o[:5]]}')
 
 print('\n=== B. XXZ modular spreading at N=20 (Delta=0.5) ===')
-exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase30_xxz.py')).read().split("\nN=18")[0])
+exec(open(Path(__file__).with_name('phase30_xxz.py')).read().split("\nN=18")[0])
 N20=20; Lsub=10; center=4; dim=1<<Lsub
 idx=np.arange(dim); bitc=(idx>>(Lsub-1-center))&1
 Szc=np.diag(np.where(bitc==1,0.5,-0.5)).astype(float)

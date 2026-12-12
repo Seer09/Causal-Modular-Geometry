@@ -3,7 +3,7 @@ import scipy.sparse as sp
 from scipy.sparse.csgraph import dijkstra
 from ripser import ripser
 from pathlib import Path
-exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
+exec(open(Path(__file__).with_name('phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
 
 print('=== Holdout replication (fresh seeds) ===')
 # --- 2D dimension ---

@@ -1756,7 +1756,7 @@ if False:  # archived verbatim: phase26_holdout.py
     from scipy.sparse.csgraph import dijkstra
     from ripser import ripser
     from pathlib import Path
-    exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
+    exec(open(Path(__file__).with_name('phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
 
     print('=== Holdout replication (fresh seeds) ===')
     # --- 2D dimension ---
@@ -2339,7 +2339,7 @@ if False:  # archived verbatim: phase33_xxzflow.py
     import numpy as np
     from pathlib import Path
     from scipy.sparse.linalg import eigsh
-    exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase30_xxz.py')).read().split("\nN=18")[0])
+    exec(open(Path(__file__).with_name('phase30_xxz.py')).read().split("\nN=18")[0])
 
     N=18; Lsub=9; center=4
     dim=1<<Lsub
@@ -2744,7 +2744,7 @@ if False:  # archived verbatim: phase3_xx2.py
 if False:  # archived verbatim: phase40_diamondcorr.py
     import numpy as np
     from pathlib import Path
-    exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
+    exec(open(Path(__file__).with_name('phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
 
     T=9.0; rho=15000/(np.pi*T**4/24); ell=rho**-0.25
     P,N=gen4(T,rho,9500); H=heights_nd(P)
@@ -4232,7 +4232,7 @@ if False:  # archived verbatim: phase66_twist20_bottleneck2.py
     from scipy.sparse.csgraph import maximum_bipartite_matching
     from ripser import ripser
     from pathlib import Path
-    exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase65_twist_noise.py')).read().split("\nN=16\n")[0])
+    exec(open(Path(__file__).with_name('phase65_twist_noise.py')).read().split("\nN=16\n")[0])
 
     print('=== Gap1: XXZ twist velocity at N=20 (periodic) ===')
     def bethe_v(Delta):
@@ -4252,7 +4252,7 @@ if False:  # archived verbatim: phase66_twist20_bottleneck2.py
         print(f'Delta={Delta} N=20: rho_s={rho_s:.3f} gap={gap:.4f} v={v:.3f} Bethe={bethe_v(Delta):.3f} (N=16 gave v={1.304 if Delta==0.5 else 1.564})')
 
     print('\n=== Gap2: bottleneck with independent thinning masks ===')
-    exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase64_bottleneck.py')).read().split("Dg=slab_Dg(555)")[0])
+    exec(open(Path(__file__).with_name('phase64_bottleneck.py')).read().split("Dg=slab_Dg(555)")[0])
     Dg=slab_Dg(555); Dfull=diagram(Dg); M=Dg.shape[0]
     for p in [0.5,0.25]:
         r=np.random.default_rng(9100+int(p*1000)); keep=r.random(M)<p
@@ -4863,7 +4863,7 @@ if False:  # archived verbatim: phase72_missing.py
         print(f' dim{dim} top persistences={[round(float(pers[i]),3) for i in o[:5]]}')
 
     print('\n=== B. XXZ modular spreading at N=20 (Delta=0.5) ===')
-    exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase30_xxz.py')).read().split("\nN=18")[0])
+    exec(open(Path(__file__).with_name('phase30_xxz.py')).read().split("\nN=18")[0])
     N20=20; Lsub=10; center=4; dim=1<<Lsub
     idx=np.arange(dim); bitc=(idx>>(Lsub-1-center))&1
     Szc=np.diag(np.where(bitc==1,0.5,-0.5)).astype(float)
@@ -5002,7 +5002,7 @@ if False:  # archived verbatim: phase74_campaigns.py
         print(f' dim{dim} top={[round(float(pers[i]),3) for i in o[:5]]}')
 
     print('\n=== B. XXZ modular spreading N=20 (Delta=0.5) ===')
-    exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase30_xxz.py')).read().split("\nN=18")[0])
+    exec(open(Path(__file__).with_name('phase30_xxz.py')).read().split("\nN=18")[0])
     N20=20; Lsub=10; center=4; dim=1<<Lsub
     idx=np.arange(dim); bitc=(idx>>(Lsub-1-center))&1
     Szc=np.diag(np.where(bitc==1,0.5,-0.5)).astype(float)
@@ -5020,7 +5020,7 @@ if False:  # archived verbatim: phase74_campaigns.py
         print(f' tau={tau}: weights R0..4={ws}')
 
     print('\n=== C. Full-slab joint Palm (diamond, correct volumes) ===')
-    exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
+    exec(open(Path(__file__).with_name('phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
     T=9.0; rho_d=15000/(np.pi*T**4/24); ell_d=rho_d**-0.25
     P,N=gen4(T,rho_d,9500); Hd=heights_nd(P)
     td=P[:,0]; Xd=P[:,1:]; taud=np.sqrt(np.maximum(td**2-np.sum(Xd*Xd,axis=1),0.0))

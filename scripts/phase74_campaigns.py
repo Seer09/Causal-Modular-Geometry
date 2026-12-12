@@ -41,7 +41,7 @@ for dim in [1,2,3]:
     print(f' dim{dim} top={[round(float(pers[i]),3) for i in o[:5]]}')
 
 print('\n=== B. XXZ modular spreading N=20 (Delta=0.5) ===')
-exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase30_xxz.py')).read().split("\nN=18")[0])
+exec(open(Path(__file__).with_name('phase30_xxz.py')).read().split("\nN=18")[0])
 N20=20; Lsub=10; center=4; dim=1<<Lsub
 idx=np.arange(dim); bitc=(idx>>(Lsub-1-center))&1
 Szc=np.diag(np.where(bitc==1,0.5,-0.5)).astype(float)
@@ -59,7 +59,7 @@ for tau in [0.0,0.25,0.5,1.0,2.0]:
     print(f' tau={tau}: weights R0..4={ws}')
 
 print('\n=== C. Full-slab joint Palm (diamond, correct volumes) ===')
-exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
+exec(open(Path(__file__).with_name('phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
 T=9.0; rho_d=15000/(np.pi*T**4/24); ell_d=rho_d**-0.25
 P,N=gen4(T,rho_d,9500); Hd=heights_nd(P)
 td=P[:,0]; Xd=P[:,1:]; taud=np.sqrt(np.maximum(td**2-np.sum(Xd*Xd,axis=1),0.0))

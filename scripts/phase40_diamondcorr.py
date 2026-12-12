@@ -1,6 +1,6 @@
 import numpy as np
 from pathlib import Path
-exec(open(Path(r'D:\Projects\PHYSICS\Entanglement\phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
+exec(open(Path(__file__).with_name('phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
 
 T=9.0; rho=15000/(np.pi*T**4/24); ell=rho**-0.25
 P,N=gen4(T,rho,9500); H=heights_nd(P)
