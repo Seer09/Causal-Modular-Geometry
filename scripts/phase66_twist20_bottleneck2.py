@@ -4,7 +4,10 @@ from scipy.sparse.linalg import eigsh
 from scipy.sparse.csgraph import maximum_bipartite_matching
 from ripser import ripser
 from pathlib import Path
-exec(open(Path(__file__).with_name('phase65_twist_noise.py')).read().split("\nN=16\n")[0])
+import sys as _cmg_sys
+from pathlib import Path as _cmg_Path
+_cmg_sys.path.insert(0, str(_cmg_Path(__file__).resolve().parent.parent))
+from cmg.xxz import bethe_v, build_periodic
 
 print('=== Gap1: XXZ twist velocity at N=20 (periodic) ===')
 def bethe_v(Delta):
@@ -24,7 +27,10 @@ for Delta in [0.5,1.0]:
     print(f'Delta={Delta} N=20: rho_s={rho_s:.3f} gap={gap:.4f} v={v:.3f} Bethe={bethe_v(Delta):.3f} (N=16 gave v={1.304 if Delta==0.5 else 1.564})')
 
 print('\n=== Gap2: bottleneck with independent thinning masks ===')
-exec(open(Path(__file__).with_name('phase64_bottleneck.py')).read().split("Dg=slab_Dg(555)")[0])
+import sys as _cmg_sys
+from pathlib import Path as _cmg_Path
+_cmg_sys.path.insert(0, str(_cmg_Path(__file__).resolve().parent.parent))
+from cmg.persistence import bottleneck, diagram, slab_Dg
 Dg=slab_Dg(555); Dfull=diagram(Dg); M=Dg.shape[0]
 for p in [0.5,0.25]:
     r=np.random.default_rng(9100+int(p*1000)); keep=r.random(M)<p

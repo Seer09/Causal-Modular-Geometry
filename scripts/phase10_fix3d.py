@@ -1,6 +1,10 @@
 import numpy as np, sys
 sys.setrecursionlimit(100000)
-from pathlib import Path as _P; exec(open(_P(__file__).with_name('phase10_all.py')).read().split("print('=== A.")[0].split("print('=== B.")[0])
+import sys as _cmg_sys
+from pathlib import Path as _cmg_Path
+_cmg_sys.path.insert(0, str(_cmg_Path(__file__).resolve().parent.parent))
+from cmg.causets import gen_diamond, heights_nd
+from cmg.graphs import Dinic, gf2_rank, homology_from_U
 
 for seed in [8501,8502,8503]:
     T=4.0; rho=150.0; P,N=gen_diamond(T,rho,seed,2); H=heights_nd(P)

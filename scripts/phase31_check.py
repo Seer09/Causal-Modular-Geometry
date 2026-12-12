@@ -1,6 +1,9 @@
 import numpy as np
 from pathlib import Path
-exec(open(Path(__file__).with_name('phase30_xxz.py')).read().split("\nN=18")[0])
+import sys as _cmg_sys
+from pathlib import Path as _cmg_Path
+_cmg_sys.path.insert(0, str(_cmg_Path(__file__).resolve().parent.parent))
+from cmg.xxz import build_H, entropy_profile, interval_weight
 
 I2=np.eye(2); Xp=np.array([[0,1],[1,0]],float); Zp=np.diag([1.0,-1.0])
 def string_op(L,ops):

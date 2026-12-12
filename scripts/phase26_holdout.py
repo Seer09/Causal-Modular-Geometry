@@ -3,7 +3,10 @@ import scipy.sparse as sp
 from scipy.sparse.csgraph import dijkstra
 from ripser import ripser
 from pathlib import Path
-exec(open(Path(__file__).with_name('phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
+import sys as _cmg_sys
+from pathlib import Path as _cmg_Path
+_cmg_sys.path.insert(0, str(_cmg_Path(__file__).resolve().parent.parent))
+from cmg.causets import gen4, heights_nd
 
 print('=== Holdout replication (fresh seeds) ===')
 # --- 2D dimension ---

@@ -1,6 +1,10 @@
 import numpy as np, sys
 sys.setrecursionlimit(100000)
-from pathlib import Path as _P; exec(open(_P(__file__).with_name('phase7_slice_mincut.py')).read().split("rho=120.0")[0])
+import sys as _cmg_sys
+from pathlib import Path as _cmg_Path
+_cmg_sys.path.insert(0, str(_cmg_Path(__file__).resolve().parent.parent))
+from cmg.causets import BITMax, gen2, heights_longest, stacked_edges
+from cmg.graphs import Dinic
 
 def stacked_edges_dh(u,v,dh):
     N=len(u); h,hmax=heights_longest(u,v); x=(u-v)/2

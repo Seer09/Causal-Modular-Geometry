@@ -1,7 +1,10 @@
 import numpy as np
 from pathlib import Path
 from scipy import stats
-exec(open(Path(__file__).with_name('phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
+import sys as _cmg_sys
+from pathlib import Path as _cmg_Path
+_cmg_sys.path.insert(0, str(_cmg_Path(__file__).resolve().parent.parent))
+from cmg.causets import gen4, heights_nd
 
 print('=== Flat box height residuals ===')
 seed=8600; r=np.random.default_rng(seed); Tt=12.0; C=10.0; N=20000

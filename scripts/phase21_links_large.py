@@ -1,6 +1,9 @@
 import numpy as np
 from scipy.spatial import cKDTree
-from pathlib import Path as _P; exec(open(_P(__file__).with_name('phase19_links.py')).read().split("T=6.0; rho=70.0")[0])
+import sys as _cmg_sys
+from pathlib import Path as _cmg_Path
+_cmg_sys.path.insert(0, str(_cmg_Path(__file__).resolve().parent.parent))
+from cmg.causets import gen4, heights_nd
 
 for (T,Ntarget,radii) in [(9.0,15000,[1.2,1.8,2.4,3.0]),(12.0,15000,[1.6,2.4,3.2,4.0])]:
     V=np.pi*T**4/24; rho=Ntarget/V; ell=rho**-0.25
