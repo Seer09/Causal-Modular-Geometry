@@ -11,7 +11,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12"]
+        # Pinned scipy==1.18.1 requires Python >=3.12 (see requirements.txt);
+        # test the two oldest supported CPython series that satisfy all pins.
+        python-version: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

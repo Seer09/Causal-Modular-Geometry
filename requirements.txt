@@ -1,4 +1,5 @@
-# Pinned, tested dependency versions (Python 3.14, 2026-12).
+# Pinned, tested dependency versions (tested on Python 3.14, 2026-12;
+# requires Python >=3.12 because scipy==1.18.1 does).
 # pyproject.toml declares compatible ranges for library users;
 # this file pins the exact versions the test suite and figures were
 # verified with, for reproducible environments:
