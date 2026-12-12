@@ -174,8 +174,8 @@ and the microscopic degeneracy rule. Ensemble dependence is the known
 LQG counting subtlety (values $0.2375$–$0.2741$ in the literature).
 
 ## 6. Verdict (updated after Phases 8–27)
-
-CMG-v3 is a coherent conditional framework whose finite identities,
+(some suggestions by ember made it to v3)
+CMG is a coherent conditional framework whose finite identities,
 slice-$D$ spectra, homology plateaus, modular-flow trajectories, and
 dimension estimators have now been tested numerically in 2D/3D/4D and in
 free-field lattice models. It is not yet a proven fundamental theory.
