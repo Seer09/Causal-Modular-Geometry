@@ -78,7 +78,7 @@ Raw full comparability/Hasse graphs mix too fast and fail.
 - XX-chain interval: $K$ quasi-local (odd-distance decay, even distances vanish
   by parity, diagonal $\approx0$).
 - Smooth Fermi-point wavepackets track continuum modular trajectory
-  $x(\tau)=R\tanh(\operatorname{artanh}(x_0/R)-\pi\tau)$ within $\approx8\%$
+  $x(\tau)=R\tanh(\mathrm{artanh}(x_0/R)-\pi\tau)$ within $\approx8\%$
   for $\sigma=7$; kernel velocity $127.06$ vs $\pi R=125.66$.
 - Smooth Hermite-window coarse-graining: leakage $0.888$ (top-hat)
   $\to0.637,0.291,0.199,0.158$ for $1,2,3,4$ modes/block; projected dynamics
@@ -175,6 +175,7 @@ LQG counting subtlety (values $0.2375$–$0.2741$ in the literature).
 
 ## 6. Verdict (updated after Phases 8–27)
 (some suggestions by ember made it to v3)
+
 CMG is a coherent conditional framework whose finite identities,
 slice-$D$ spectra, homology plateaus, modular-flow trajectories, and
 dimension estimators have now been tested numerically in 2D/3D/4D and in
