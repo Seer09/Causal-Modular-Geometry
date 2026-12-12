@@ -8,6 +8,11 @@ tested numerically in 2D/3D/4D causal sets and free-field lattice models.
 
 Full details: `CMG_status.md`.
 
+**Which PDF to read/cite:** `papers/CMG_All.pdf` is the canonical complete
+manuscript (Parts I–IX); `papers/CMG_Paper1–3_*.pdf` are the canonical
+short papers. The `Part*.pdf` files are supplementary excerpts of
+`CMG_All`. See `DOCUMENTS.md` for the full manifest and build commands.
+
 ## Core relations
 
 $$
